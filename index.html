@@ -187,6 +187,19 @@
 
 
 
+    
+    .gallery-section{max-width:1180px;margin:auto;padding:4px 22px 72px;scroll-margin-top:88px}
+    .gallery-head{text-align:center;max-width:760px;margin:0 auto 25px}
+    .gallery-head h2{font:700 clamp(28px,4vw,40px)/1.1 Georgia,serif;color:var(--green);margin:9px 0}
+    .gallery-head p{color:var(--muted);margin:0;font-size:14px}
+    .gallery-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+    .gallery-card{margin:0;background:var(--paper);border:1px solid #eadbc2;border-radius:17px;overflow:hidden;box-shadow:0 8px 22px rgba(40,59,43,.06);transition:.2s}
+    .gallery-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+    .gallery-card img{width:100%;aspect-ratio:1/1;display:block;object-fit:cover;background:#f0eadf}
+    .gallery-card figcaption{padding:10px 12px 12px;font-size:13px;font-weight:800;color:#36523e;min-height:44px}
+    @media(max-width:850px){.gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(max-width:560px){.gallery-section{padding:0 16px 55px}.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gallery-card figcaption{font-size:12px;padding:8px 9px}}
+
     .featured-product{display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:26px;align-items:center;background:linear-gradient(120deg,#16452f,#235f40 64%,#8f432e 135%);border:1px solid #d6a34d;border-radius:22px;padding:17px;margin:22px 0 30px;color:#fff;box-shadow:0 18px 42px rgba(29,66,42,.14)}
     .featured-product img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;border-radius:16px;border:2px solid #efca7a}
     .featured-kicker{color:#ffd47b;font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
@@ -258,6 +271,7 @@
         <a href="#home">Trang chủ</a>
         <a href="#menu">Thực đơn</a>
         <a href="#story">Về cửa hàng</a>
+        <a href="#hinh-anh-mon-que">Hình ảnh món quê</a>
         <a href="#contact">Liên hệ</a>
       </div>
       <div class="nav-actions">
@@ -328,6 +342,38 @@
       <div class="menu-banner">
         <div><strong>Nhớ vị quê Thanh? Chọn món ngon, để cửa hàng chuẩn bị!</strong><p>Tham khảo thực đơn, thêm món vào giỏ rồi gửi danh sách qua Zalo. Cửa hàng sẽ trao đổi lại về số lượng, lịch trả hàng và cách giao nhận.</p></div>
         <a class="btn btn-gold" href="https://zalo.me/g/tdfhni023" target="_blank" rel="noopener">Vào nhóm Zalo ↗</a>
+      </div>
+    </section>
+
+    
+    <section class="gallery-section" id="hinh-anh-mon-que">
+      <div class="gallery-head">
+        <div class="section-kicker">Hình ảnh món quê</div>
+        <h2>Ngắm món ngon xứ Thanh</h2>
+        <p>Một góc hình ảnh các món bánh, món ăn và thức quà quê mà cửa hàng giới thiệu. Ảnh giúp bạn dễ hình dung món trước khi chọn đặt.</p>
+      </div>
+      <div class="gallery-grid">
+        <figure class="gallery-card"><img src="assets/banh-cuon-khay.webp" alt="Bánh cuốn Thanh Hoá trên khay" loading="lazy" width="360" height="360"><figcaption>Bánh cuốn Thanh Hoá</figcaption></figure>
+        <figure class="gallery-card"><img src="assets/banh-cuon-la.webp" alt="Bánh cuốn gói lá chuối" loading="lazy" width="360" height="360"><figcaption>Bánh cuốn gói lá</figcaption></figure>
+        <figure class="gallery-card"><img src="assets/banh-cuon-thanh-hoa.webp" alt="Bánh cuốn Thanh Hoá cuộn nhân và nước chấm" loading="lazy" width="360" height="360"><figcaption>Bánh cuốn tôm thịt</figcaption></figure>
+        <figure class="gallery-card"><img src="assets/banh-da-thanh-hoa.webp" alt="Bánh đa Thanh Hoá" loading="lazy" width="360" height="360"><figcaption>Bánh đa Thanh Hoá</figcaption></figure>
+        <figure class="gallery-card"><img src="assets/banh-mi-thanh-hoa.webp" alt="Bánh mì Thanh Hoá" loading="lazy" width="360" height="360"><figcaption>Bánh mì Thanh Hoá</figcaption></figure>
+        <figure class="gallery-card"><img src="assets/banh-gai-tu-tru.webp" alt="Bánh quê gói lá" loading="lazy" width="360" height="360"><figcaption>Bánh quê gói lá</figcaption></figure>
+        <figure class="gallery-card"><img src="assets/banh-que-goi-la.webp" alt="Thức bánh quê gói lá" loading="lazy" width="360" height="360"><figcaption>Bánh truyền thống</figcaption></figure>
+        <figure class="gallery-card"><img src="assets/banh-que-goi-la-cat.webp" alt="Bánh gói lá quê Thanh" loading="lazy" width="360" height="360"><figcaption>Bánh gói lá quê Thanh</figcaption></figure>
+        <figure class="gallery-card"><img src="assets/banh-rang-bua-me.webp" alt="Bánh răng bừa Thanh Hoá" loading="lazy" width="360" height="360"><figcaption>Bánh răng bừa</figcaption></figure>
+        <figure class="gallery-card"><img src="assets/poster-banh-rang-bua.webp" alt="Giới thiệu bánh răng bừa Thanh Hoá" loading="lazy" width="360" height="360"><figcaption>Đặc sản bánh răng bừa</figcaption></figure>
+        <figure class="gallery-card"><img src="assets/banh-nep-tom-thit.webp" alt="Bánh nếp tôm thịt" loading="lazy" width="360" height="360"><figcaption>Bánh nếp tôm thịt</figcaption></figure>
+        <figure class="gallery-card"><img src="assets/banh-nep-nhan-dau-thit.webp" alt="Bánh nếp nhân đỗ thịt" loading="lazy" width="360" height="360"><figcaption>Bánh nếp nhân đỗ thịt</figcaption></figure>
+        <figure class="gallery-card"><img src="assets/chao-canh-thanh-hoa.webp" alt="Bát cháo canh Thanh Hoá" loading="lazy" width="360" height="360"><figcaption>Cháo canh Thanh Hoá</figcaption></figure>
+        <figure class="gallery-card"><img src="assets/mon-nuong-la-chuoi.webp" alt="Món nướng gói lá chuối" loading="lazy" width="360" height="360"><figcaption>Món nướng gói lá</figcaption></figure>
+        <figure class="gallery-card"><img src="assets/sot-me-duong-phen.webp" alt="Hũ sốt me đường phèn" loading="lazy" width="360" height="360"><figcaption>Sốt me đường phèn · 60.000đ/hũ 900g</figcaption></figure>
+        <figure class="gallery-card"><img src="assets/mam-ba-lang-la-dang.webp" alt="Các loại mắm Ba Làng và lá đắng" loading="lazy" width="360" height="360"><figcaption>Mắm Ba Làng & lá đắng</figcaption></figure>
+        <figure class="gallery-card"><img src="assets/nem-chua-que-thanh.webp" alt="Nem chua quê Thanh" loading="lazy" width="360" height="360"><figcaption>Nem chua quê Thanh</figcaption></figure>
+        <figure class="gallery-card"><img src="assets/nem-vuong-thanh-hoa.webp" alt="Nem vuông Thanh Hoá" loading="lazy" width="360" height="360"><figcaption>Nem vuông Thanh Hoá</figcaption></figure>
+        <figure class="gallery-card"><img src="assets/nem-la-que-thanh.webp" alt="Nem quê gói lá" loading="lazy" width="360" height="360"><figcaption>Nem quê gói lá</figcaption></figure>
+        <figure class="gallery-card"><img src="assets/mam-co-que-thanh.webp" alt="Mâm món quê Thanh Hoá" loading="lazy" width="360" height="360"><figcaption>Mâm món quê Thanh</figcaption></figure>
+        <figure class="gallery-card"><img src="assets/anh-nguoi-lam-que-thanh.webp" alt="Hình ảnh người giới thiệu thức quà quê Thanh" loading="lazy" width="360" height="360"><figcaption>Câu chuyện thức quà quê</figcaption></figure>
       </div>
     </section>
 
@@ -453,7 +499,7 @@
     const ZALO_GROUP = 'https://zalo.me/g/tdfhni023';
     const categories = ['Tất cả','Bánh cuốn & món kèm','Các loại nem','Bánh truyền thống','Đặc sản quê','Bún chả & giò chả'];
     const products = [
-      {id:1,cat:'Bánh cuốn & món kèm',name:'Bánh cuốn tôm thịt',price:75000,unit:'Hộp 500g · 15 cái',emoji:'🥢',desc:'Nhân tôm thịt truyền thống'},
+      {id:1,cat:'Bánh cuốn & món kèm',name:'Bánh cuốn tôm thịt',price:75000,unit:'Hộp 500g · 15 cái',emoji:'🥢',image:'assets/banh-cuon-thanh-hoa.webp',desc:'Nhân tôm thịt truyền thống'},
       {id:2,cat:'Bánh cuốn & món kèm',name:'Bánh cuốn tôm thịt nhiều nhân',price:85000,unit:'Hộp 500g · 15 cái',emoji:'🥢',desc:'Phần nhân đầy đặn hơn'},
       {id:3,cat:'Bánh cuốn & món kèm',name:'Bánh cuốn tôm',price:85000,unit:'Hộp 500g · 15 cái',emoji:'🦐',desc:'Vị tôm thơm ngon'},
       {id:4,cat:'Bánh cuốn & món kèm',name:'Bánh cuốn tôm nhiều nhân',price:95000,unit:'Hộp 500g · 15 cái',emoji:'🦐',desc:'Nhiều nhân tôm'},
@@ -463,34 +509,34 @@
       {id:8,cat:'Bánh cuốn & món kèm',name:'Hành khô',price:60000,unit:'Hộp 200g',emoji:'🧅',desc:'Hành phi thơm giòn'},
       {id:9,cat:'Bánh cuốn & món kèm',name:'Chả tôm Thanh Hoá',price:130000,unit:'Set 50 cái',emoji:'🦐',desc:'Món ngon đặc trưng xứ Thanh'},
       {id:10,cat:'Các loại nem',name:'Nem nướng Thọ Xuân',price:27000,unit:'1 cái',emoji:'🍢',desc:'Nem nhà làm · gần 200g/chiếc',tag:'Được yêu thích'},
-      {id:11,cat:'Các loại nem',name:'Nem chua vuông',price:65000,unit:'Set 10 cái',emoji:'🌶️',desc:'Nem chua truyền thống'},
-      {id:12,cat:'Các loại nem',name:'Nem chua dài',price:60000,unit:'Set 10 cái',emoji:'🌶️',desc:'Vị chua dịu, dễ thưởng thức'},
+      {id:11,cat:'Các loại nem',name:'Nem chua vuông',price:65000,unit:'Set 10 cái',emoji:'🌶️',image:'assets/nem-vuong-thanh-hoa.webp',desc:'Nem chua truyền thống'},
+      {id:12,cat:'Các loại nem',name:'Nem chua dài',price:60000,unit:'Set 10 cái',emoji:'🌶️',image:'assets/nem-chua-que-thanh.webp',desc:'Vị chua dịu, dễ thưởng thức'},
       {id:13,cat:'Các loại nem',name:'Nem cuốn Hạnh Kinh',price:120000,unit:'Set 10 cái · Có theo tuần',emoji:'🥬',desc:'Món theo đợt, vui lòng hỏi trước'},
       {id:14,cat:'Các loại nem',name:'Nem chua quả núi Hạnh Kinh',price:150000,unit:'Set 10 cái',emoji:'🌶️',desc:'Đặc sản Hạnh Kinh'},
-      {id:15,cat:'Bánh truyền thống',name:'Bánh mì Thanh Hoá vị truyền thống',price:260000,unit:'Theo menu cửa hàng',emoji:'🥖',desc:'Bánh mì vị truyền thống'},
+      {id:15,cat:'Bánh truyền thống',name:'Bánh mì Thanh Hoá vị truyền thống',price:260000,unit:'Theo menu cửa hàng',emoji:'🥖',image:'assets/banh-mi-thanh-hoa.webp',desc:'Bánh mì vị truyền thống'},
       {id:16,cat:'Bánh truyền thống',name:'Bánh bao Thanh Hoá',price:180000,unit:'Set 10 cái',emoji:'🥟',desc:'Bánh bao truyền thống'},
       {id:17,cat:'Bánh truyền thống',name:'Ốc hút Thanh Hoá',price:80000,unit:'Set 500g',emoji:'🐚',desc:'Món ăn vặt xứ Thanh'},
       {id:18,cat:'Bánh truyền thống',name:'Bánh khoái truyền thống',price:165000,unit:'Set 10 cái',emoji:'🥞',desc:'Vị truyền thống'},
       {id:19,cat:'Bánh truyền thống',name:'Bánh khoái trứng',price:210000,unit:'Set 10 cái',emoji:'🥞',desc:'Bánh khoái thêm trứng'},
       {id:20,cat:'Bánh truyền thống',name:'Bánh đúc sốt',price:75000,unit:'Hộp 500g',emoji:'🍚',desc:'Món quà quê dân dã'},
-      {id:21,cat:'Bánh truyền thống',name:'Bánh gai Tứ Trụ',price:100000,unit:'Set 10 cái',emoji:'🍃',desc:'Đặc sản Tứ Trụ'},
+      {id:21,cat:'Bánh truyền thống',name:'Bánh gai Tứ Trụ',price:100000,unit:'Set 10 cái',emoji:'🍃',image:'assets/banh-gai-tu-tru.webp',desc:'Đặc sản Tứ Trụ'},
       {id:22,cat:'Bánh truyền thống',name:'Bánh mật làng Mía',price:50000,unit:'Set 10 cái',emoji:'🍯',desc:'Bánh ngọt truyền thống'},
       {id:23,cat:'Bánh truyền thống',name:'Bánh nhãn Thanh Hoá',price:165000,unit:'1kg',emoji:'🍘',desc:'Thức quà giòn thơm'},
-      {id:24,cat:'Bánh truyền thống',name:'Bánh răng bừa Thanh Hoá',price:40000,unit:'Set 10 cái',emoji:'🍃',desc:'Theo menu: set 10 cái'},
+      {id:24,cat:'Bánh truyền thống',name:'Bánh răng bừa Thanh Hoá',price:40000,unit:'Set 10 cái',emoji:'🍃',image:'assets/banh-rang-bua-me.webp',desc:'Theo menu: set 10 cái'},
       {id:25,cat:'Bánh truyền thống',name:'Bánh bột lọc tôm thịt Thanh Hoá',price:80000,unit:'Set 10 cái',emoji:'🥟',desc:'Nhân tôm thịt'},
-      {id:26,cat:'Bánh truyền thống',name:'Bánh nếp tôm thịt',price:120000,unit:'Set 5 cái',emoji:'🍙',desc:'Bánh nếp nhân tôm thịt'},
-      {id:27,cat:'Bánh truyền thống',name:'Bánh nếp đỗ thịt',price:140000,unit:'Set 10 cái',emoji:'🍙',desc:'Bánh nếp nhân đỗ thịt'},
+      {id:26,cat:'Bánh truyền thống',name:'Bánh nếp tôm thịt',price:120000,unit:'Set 5 cái',emoji:'🍙',image:'assets/banh-nep-tom-thit.webp',desc:'Bánh nếp nhân tôm thịt'},
+      {id:27,cat:'Bánh truyền thống',name:'Bánh nếp đỗ thịt',price:140000,unit:'Set 10 cái',emoji:'🍙',image:'assets/banh-nep-nhan-dau-thit.webp',desc:'Bánh nếp nhân đỗ thịt'},
       {id:28,cat:'Bánh truyền thống',name:'Bánh nếp mè',price:120000,unit:'Set 5 cái',emoji:'🍙',desc:'Bánh nếp mè'},
-      {id:29,cat:'Bánh truyền thống',name:'Bánh lá mềm',price:120000,unit:'Set 5 cái',emoji:'🍃',desc:'Bánh gói lá truyền thống'},
-      {id:30,cat:'Bánh truyền thống',name:'Bánh lá chác',price:100000,unit:'Set 5 cái',emoji:'🍃',desc:'Theo tên trên menu cửa hàng'},
+      {id:29,cat:'Bánh truyền thống',name:'Bánh lá mềm',price:120000,unit:'Set 5 cái',emoji:'🍃',image:'assets/banh-que-goi-la.webp',desc:'Bánh gói lá truyền thống'},
+      {id:30,cat:'Bánh truyền thống',name:'Bánh lá chác',price:100000,unit:'Set 5 cái',emoji:'🍃',image:'assets/banh-que-goi-la-cat.webp',desc:'Theo tên trên menu cửa hàng'},
       {id:31,cat:'Bánh truyền thống',name:'Bánh đa Thanh Hoá',price:100000,unit:'Set 10 cái',emoji:'🫓',image:'assets/banh-da-thanh-hoa.webp',desc:'Giòn thơm, bùi ngậy · Nướng trên than hoa'},
       {id:32,cat:'Đặc sản quê',name:'Cháo lươn',price:160000,unit:'Set chia 3 bát',emoji:'🥣',desc:'Set cháo lươn'},
-      {id:33,cat:'Đặc sản quê',name:'Cháo canh',price:75000,unit:'Hộp 500g',emoji:'🍜',desc:'Món ăn thân thuộc'},
+      {id:33,cat:'Đặc sản quê',name:'Cháo canh',price:75000,unit:'Hộp 500g',emoji:'🍜',image:'assets/chao-canh-thanh-hoa.webp',desc:'Món ăn thân thuộc'},
       {id:34,cat:'Đặc sản quê',name:'Khoai xéo',price:75000,unit:'1kg',emoji:'🍠',desc:'Món quê dân dã'},
-      {id:35,cat:'Đặc sản quê',name:'Mắm tôm Ba Làng',price:40000,unit:'Hũ 600g',emoji:'🫙',desc:'Đặc sản Ba Làng'},
+      {id:35,cat:'Đặc sản quê',name:'Mắm tôm Ba Làng',price:40000,unit:'Hũ 600g',emoji:'🫙',image:'assets/mam-ba-lang-la-dang.webp',desc:'Đặc sản Ba Làng'},
       {id:36,cat:'Đặc sản quê',name:'Mắm tép Ba Làng',price:35000,unit:'Hũ 400g',emoji:'🫙',desc:'Đặc sản Ba Làng'},
       {id:37,cat:'Đặc sản quê',name:'Lá đắng',price:20000,unit:'1 bó',emoji:'🌿',desc:'Đặc sản miền quê Thanh'},
-      {id:38,cat:'Đặc sản quê',name:'Sốt me',price:60000,unit:'Hũ 900g',emoji:'🥫',desc:'Sốt me chấm món ngon'},
+      {id:38,cat:'Đặc sản quê',name:'Sốt me',price:60000,unit:'Hũ 900g',emoji:'🥫',image:'assets/sot-me-duong-phen.webp',desc:'Sốt me chấm món ngon'},
       {id:39,cat:'Đặc sản quê',name:'Mật mía',price:50000,unit:'Chai 850ml',emoji:'🍯',desc:'Vị ngọt từ mía'},
       {id:40,cat:'Đặc sản quê',name:'Miến khô (bún khô)',price:100000,unit:'3kg',emoji:'🍜',desc:'Theo quy cách trên menu'},
       {id:41,cat:'Đặc sản quê',name:'Cá chỉ vàng',price:250000,unit:'250g',emoji:'🐟',desc:'Món khô ăn cùng cơm'},
