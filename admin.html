@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123f2d">
+<title>Quản trị cửa hàng | Đặc Sản Thanh Hoá</title>
+<style>
+:root{--g:#123f2d;--g2:#1e5b3e;--gold:#e8bd65;--bg:#f5f2e9;--card:#fffdf7;--ink:#26352c;--muted:#748077;--line:#e7e0d1;--red:#a84432;--shadow:0 12px 34px #183d2810}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 80% 15%,#e8bd6533,transparent 28%),linear-gradient(135deg,#103a29,#245f42)}
+.login-card{width:min(420px,100%);background:var(--card);border-radius:24px;padding:32px;box-shadow:0 24px 70px #061e1466;text-align:center}
+.logo{width:60px;height:60px;border-radius:50%;margin:0 auto 14px;background:var(--g);color:var(--gold);display:grid;place-items:center;font:32px Georgia,serif;border:2px solid var(--gold)}
+.login-card h1{font:700 27px Georgia,serif;color:var(--g);margin:8px 0}.login-card p{color:var(--muted);margin:0 0 23px}
+.field{text-align:left;margin-bottom:14px}.field label{display:block;font-size:12px;font-weight:800;color:#526257;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:#fffefa;color:var(--ink);outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:#6d9b77;box-shadow:0 0 0 3px #4d8b6018}
+.btn{border:0;border-radius:11px;padding:11px 15px;font-weight:800}.primary{background:var(--g);color:#fff}.gold{background:var(--gold);color:#173e2b}.soft{background:#edf2e9;color:var(--g)}.danger{background:#f8eae6;color:#943d2c}.btn:hover{filter:brightness(1.04);transform:translateY(-1px)}.full{width:100%}.login-error{color:var(--red);min-height:20px;font-size:12px;margin-top:9px}
+#dashboard{display:none}.top{background:var(--g);color:#fff}.top-inner{max-width:1250px;margin:auto;padding:17px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}.top h1{font:700 21px Georgia,serif;margin:0}.top small{color:#d9e4d9}.top-actions{display:flex;gap:9px;flex-wrap:wrap}.top .soft{background:#ffffff18;color:#fff;border:1px solid #ffffff35}
+.layout{max-width:1250px;margin:auto;padding:22px;display:grid;grid-template-columns:220px 1fr;gap:20px}.sidebar{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:12px;height:max-content;position:sticky;top:15px}.navbtn{width:100%;text-align:left;background:transparent;border:0;padding:12px;border-radius:10px;color:#526257;font-weight:750;margin:2px 0}.navbtn.active,.navbtn:hover{background:#eaf0e7;color:var(--g)}.main{min-width:0}.section{display:none}.section.active{display:block}.title-row{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:2px 0 18px}.title-row h2{font:700 28px Georgia,serif;color:var(--g);margin:0}.muted{color:var(--muted)}.small{font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:17px}.metric{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:16px;box-shadow:var(--shadow)}.metric .label{font-size:12px;color:var(--muted);font-weight:750}.metric .value{font:800 23px Georgia,serif;color:var(--g);margin-top:8px;word-break:break-word}.metric .hint{font-size:11px;color:var(--muted);margin-top:5px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px;margin-bottom:16px;box-shadow:var(--shadow)}.panel h3{font:700 19px Georgia,serif;color:var(--g);margin:0 0 14px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.row .fit{flex:0 0 auto}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 13px}.form-grid .wide{grid-column:1/-1}.form-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:700px}th,td{text-align:left;padding:11px 10px;border-bottom:1px solid #eee8dc;vertical-align:middle}th{font-size:11px;letter-spacing:.4px;text-transform:uppercase;color:#68776c;background:#faf7ef}td{font-size:13px}td strong{color:#294633}.amount{font-weight:850;color:#a34732;white-space:nowrap}.status{border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:white;font-size:12px;max-width:145px}.empty{text-align:center;color:var(--muted);padding:26px}
+.month-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.month-card{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fffefa}.month-head{display:flex;justify-content:space-between;gap:6px;font-weight:800;color:#526257;font-size:12px}.bar{height:8px;background:#edf0e8;border-radius:20px;overflow:hidden;margin:10px 0 6px}.bar span{display:block;height:100%;background:linear-gradient(90deg,#225e40,#d4ad5e);border-radius:20px}.month-total{font-weight:900;color:var(--g);font-size:14px}.filter{max-width:190px}
+.note{font-size:12px;color:#786f5d;background:#f8f0dd;border:1px solid #ead9af;border-radius:11px;padding:11px 13px;margin-bottom:16px}
+.backup-row{display:flex;gap:9px;flex-wrap:wrap}.backup-row input{display:none}.danger-link{color:#a84432;background:transparent;border:0;font-size:12px;font-weight:800}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto;gap:5px}.navbtn{white-space:nowrap;width:auto;flex:none}.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.top-inner{align-items:flex-start;flex-direction:column;padding:15px}.layout{padding:13px;gap:13px}.cards{gap:8px}.metric{padding:12px}.metric .value{font-size:19px}.month-grid{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}.title-row h2{font-size:24px}.panel{padding:13px}}
+</style>
+</head>
+<body>
+<div class="login-wrap" id="loginView">
+  <form class="login-card" id="loginForm">
+    <div class="logo">✿</div>
+    <div class="small" style="letter-spacing:2px;color:#66816c;font-weight:900">KHU VỰC RIÊNG</div>
+    <h1>Quản trị cửa hàng</h1>
+    <p>Đặc Sản Thanh Hoá Tại Hà Nội</p>
+    <div class="field"><label for="pin">MẬT KHẨU QUẢN TRỊ</label><input id="pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Nhập mật khẩu" required autofocus></div>
+    <button class="btn primary full" type="submit">Đăng nhập</button>
+    <div class="login-error" id="loginError" aria-live="polite"></div>
+    <div class="small muted">Trang dành cho chủ cửa hàng</div>
+  </form>
+</div>
+
+<div id="dashboard">
+  <header class="top"><div class="top-inner">
+    <div><h1>✿ Quản trị · Đặc Sản Thanh Hoá</h1><small>Quản lý đơn hàng, chi phí và doanh thu</small></div>
+    <div class="top-actions"><a class="btn soft" href="index.html">← Về trang bán hàng</a><button class="btn soft" id="logout">Đăng xuất</button></div>
+  </div></header>
+  <div class="layout">
+    <aside class="sidebar">
+      <button class="navbtn active" data-tab="overview">▦ Tổng quan</button>
+      <button class="navbtn" data-tab="orders">🧾 Đơn hàng</button>
+      <button class="navbtn" data-tab="expenses">💸 Chi phí</button>
+      <button class="navbtn" data-tab="reports">📊 Báo cáo tháng</button>
+      <button class="navbtn" data-tab="backup">⚙ Sao lưu dữ liệu</button>
+    </aside>
+    <main class="main">
+      <section class="section active" id="tab-overview">
+        <div class="title-row"><div><h2>Tổng quan kinh doanh</h2><div class="muted small">Chỉ tính doanh thu từ đơn đã giao/hoàn thành.</div></div><input class="status filter" type="month" id="overviewMonth" aria-label="Chọn tháng"></div>
+        <div class="cards">
+          <div class="metric"><div class="label">DOANH THU THÁNG</div><div class="value" id="mRevenue">0đ</div><div class="hint">Đơn đã giao / hoàn thành</div></div>
+          <div class="metric"><div class="label">SỐ ĐƠN ĐÃ GIAO</div><div class="value" id="mDone">0</div><div class="hint">Trong tháng đang chọn</div></div>
+          <div class="metric"><div class="label">CHI PHÍ THÁNG</div><div class="value" id="mExpense">0đ</div><div class="hint">Các khoản đã ghi nhận</div></div>
+          <div class="metric"><div class="label">LÃI TẠM TÍNH</div><div class="value" id="mProfit">0đ</div><div class="hint">Doanh thu trừ chi phí đã nhập</div></div>
+        </div>
+        <div class="cards">
+          <div class="metric"><div class="label">ĐƠN ĐANG XỬ LÝ</div><div class="value" id="mPending">0</div><div class="hint">Chưa tính vào doanh thu</div></div>
+          <div class="metric"><div class="label">GIÁ TRỊ ĐƠN CHỜ</div><div class="value" id="mWaiting">0đ</div><div class="hint">Đơn chưa hoàn thành</div></div>
+          <div class="metric"><div class="label">TỔNG ĐƠN THÁNG</div><div class="value" id="mAllOrders">0</div><div class="hint">Không tính đơn đã huỷ</div></div>
+          <div class="metric"><div class="label">KHÁCH HÀNG</div><div class="value" id="mCustomers">0</div><div class="hint">Số khách khác nhau theo tên/số điện thoại</div></div>
+        </div>
+        <div class="panel"><h3>Doanh thu theo từng tháng</h3><div class="month-grid" id="overviewMonths"></div></div>
+        <div class="note">Lưu ý: lãi tạm tính = doanh thu đơn đã giao trừ các chi phí bạn nhập. Đây chưa phải lợi nhuận kế toán đầy đủ nếu còn thiếu giá vốn, công làm, phí vận chuyển hoặc các khoản khác.</div>
+      </section>
+
+      <section class="section" id="tab-orders">
+        <div class="title-row"><div><h2>Sổ đơn hàng</h2><div class="muted small">Nhập các đơn nhận từ điện thoại, Facebook hoặc Zalo.</div></div><button class="btn primary" id="newOrderBtn">＋ Thêm đơn hàng</button></div>
+        <div class="panel" id="orderFormPanel" hidden>
+          <h3>Ghi nhận đơn mới</h3>
+          <form id="orderForm">
+            <div class="form-grid">
+              <div class="field"><label>TÊN KHÁCH HÀNG *</label><input name="customer" required placeholder="Tên khách"></div>
+              <div class="field"><label>SỐ ĐIỆN THOẠI</label><input name="phone" inputmode="tel" placeholder="Số điện thoại"></div>
+              <div class="field"><label>NGÀY ĐẶT *</label><input name="date" type="date" required></div>
+              <div class="field"><label>TỔNG TIỀN (VNĐ) *</label><input name="total" type="number" min="0" step="1000" required placeholder="Ví dụ: 250000"></div>
+              <div class="field wide"><label>MÓN KHÁCH ĐẶT</label><textarea name="items" rows="2" placeholder="Ví dụ: 2 hộp bánh cuốn, 5 nem nướng..."></textarea></div>
+              <div class="field"><label>TRẠNG THÁI</label><select name="status"><option value="Mới nhận">Mới nhận</option><option value="Đã xác nhận">Đã xác nhận</option><option value="Đang giao">Đang giao</option><option value="Đã giao">Đã giao / hoàn thành</option><option value="Đã huỷ">Đã huỷ</option></select></div>
+              <div class="field"><label>NGUỒN ĐƠN</label><select name="source"><option>Điện thoại</option><option>Facebook</option><option>Zalo</option><option>Khách quen</option><option>Khác</option></select></div>
+            </div>
+            <div class="form-actions"><button type="button" class="btn soft" id="cancelOrder">Đóng</button><button class="btn primary" type="submit">Lưu đơn hàng</button></div>
+          </form>
+        </div>
+        <div class="panel">
+          <div class="row" style="margin-bottom:13px"><h3 style="margin:0">Danh sách đơn</h3><select class="status fit" id="orderFilter"><option value="">Tất cả trạng thái</option><option>Mới nhận</option><option>Đã xác nhận</option><option>Đang giao</option><option>Đã giao</option><option>Đã huỷ</option></select><input class="status fit" type="month" id="orderMonth" aria-label="Lọc tháng"></div>
+          <div class="table-wrap"><table><thead><tr><th>Ngày</th><th>Khách hàng</th><th>Món đặt</th><th>Giá trị</th><th>Trạng thái</th><th>Nguồn</th><th></th></tr></thead><tbody id="ordersBody"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="section" id="tab-expenses">
+        <div class="title-row"><div><h2>Sổ chi phí</h2><div class="muted small">Ghi tiền nguyên liệu, bao bì, vận chuyển và khoản chi khác.</div></div></div>
+        <div class="panel">
+          <h3>Thêm khoản chi</h3>
+          <form id="expenseForm">
+            <div class="form-grid">
+              <div class="field"><label>NGÀY CHI *</label><input name="date" type="date" required></div>
+              <div class="field"><label>SỐ TIỀN (VNĐ) *</label><input name="amount" type="number" min="0" step="1000" required placeholder="Ví dụ: 500000"></div>
+              <div class="field"><label>LOẠI CHI PHÍ</label><select name="category"><option>Nguyên liệu</option><option>Bao bì</option><option>Vận chuyển</option><option>Nhân công</option><option>Quảng cáo</option><option>Điện nước / mặt bằng</option><option>Khác</option></select></div>
+              <div class="field"><label>GHI CHÚ</label><input name="note" placeholder="Ví dụ: mua thịt, tôm..."></div>
+            </div>
+            <div class="form-actions"><button class="btn primary" type="submit">＋ Lưu khoản chi</button></div>
+          </form>
+        </div>
+        <div class="panel">
+          <div class="row" style="margin-bottom:13px"><h3 style="margin:0">Các khoản đã ghi</h3><input class="status fit" type="month" id="expenseMonth" aria-label="Lọc chi phí theo tháng"></div>
+          <div class="table-wrap"><table><thead><tr><th>Ngày</th><th>Loại chi</th><th>Ghi chú</th><th>Số tiền</th><th></th></tr></thead><tbody id="expensesBody"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="section" id="tab-reports">
+        <div class="title-row"><div><h2>Báo cáo doanh thu</h2><div class="muted small">Tổng hợp theo tháng và theo năm.</div></div><select class="status filter" id="reportYear"></select></div>
+        <div class="cards">
+          <div class="metric"><div class="label">DOANH THU CẢ NĂM</div><div class="value" id="yRevenue">0đ</div></div>
+          <div class="metric"><div class="label">CHI PHÍ CẢ NĂM</div><div class="value" id="yExpense">0đ</div></div>
+          <div class="metric"><div class="label">LÃI TẠM TÍNH</div><div class="value" id="yProfit">0đ</div></div>
+          <div class="metric"><div class="label">ĐƠN ĐÃ HOÀN THÀNH</div><div class="value" id="yOrders">0</div></div>
+        </div>
+        <div class="panel"><h3>Bảng doanh thu 12 tháng</h3><div class="table-wrap"><table><thead><tr><th>Tháng</th><th>Đơn hoàn thành</th><th>Doanh thu</th><th>Chi phí</th><th>Lãi tạm tính</th></tr></thead><tbody id="reportBody"></tbody></table></div></div>
+      </section>
+
+      <section class="section" id="tab-backup">
+        <div class="title-row"><div><h2>Sao lưu & dữ liệu</h2><div class="muted small">Giữ an toàn sổ đơn hàng và chi phí của cửa hàng.</div></div></div>
+        <div class="note"><strong>Quan trọng:</strong> dữ liệu hiện lưu trong bộ nhớ của trình duyệt trên thiết bị này. Xoá dữ liệu trình duyệt, đổi máy hoặc dùng trình duyệt khác có thể làm mất dữ liệu. Hãy tải bản sao lưu định kỳ.</div>
+        <div class="panel"><h3>Sao lưu dữ liệu</h3><p class="muted">Tải đơn hàng và chi phí thành một tệp JSON để lưu lại hoặc chuyển sang thiết bị khác.</p><div class="backup-row"><button class="btn primary" id="exportJson">↓ Tải bản sao lưu</button><button class="btn soft" id="exportCsv">↓ Xuất đơn hàng CSV</button><label class="btn soft" for="importFile">↑ Khôi phục từ bản sao lưu</label><input id="importFile" type="file" accept="application/json"></div></div>
+        <div class="panel"><h3>Thông tin lưu trữ</h3><div class="muted small" id="storageInfo"></div></div>
+      </section>
+    </main>
+  </div>
+</div>
+<script>
+const PIN_HASH='c3c1dfd483107bb5b688e7b9094568f83be48c99d9373d92facac82db5adbf77';
+const KEYS={orders:'thanhhoa_admin_orders_v1',expenses:'thanhhoa_admin_expenses_v1'};
+const $=id=>document.getElementById(id);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const monthNow=()=>today().slice(0,7);
+const money=n=>new Intl.NumberFormat('vi-VN').format(Number(n)||0)+'đ';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function read(key){try{return JSON.parse(localStorage.getItem(key)||'[]')}catch{return []}}
+function write(key,value){localStorage.setItem(key,JSON.stringify(value))}
+let orders=read(KEYS.orders),expenses=read(KEYS.expenses);
+function signedIn(){return sessionStorage.getItem('thanhhoa_admin_ok')==='yes'}
+function showDashboard(){ $('loginView').style.display='none';$('dashboard').style.display='block';init()}
+$('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();$('loginError').textContent='';
+  const value=$('pin').value;
+  try{
+    const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value));
+    const hash=Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,'0')).join('');
+    if(hash===PIN_HASH){sessionStorage.setItem('thanhhoa_admin_ok','yes');showDashboard()}
+    else{$('loginError').textContent='Mật khẩu chưa đúng. Bạn thử lại nhé.';$('pin').value='';$('pin').focus()}
+  }catch{$('loginError').textContent='Trình duyệt không hỗ trợ đăng nhập bảo vệ. Hãy mở trang bằng HTTPS.'}
+});
+$('logout').addEventListener('click',()=>{sessionStorage.removeItem('thanhhoa_admin_ok');location.reload()});
+document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.navbtn').forEach(x=>x.classList.toggle('active',x===b));
+  document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id==='tab-'+b.dataset.tab));
+  renderAll();
+}));
+function monthRows(month){const ord=orders.filter(o=>o.date&&o.date.startsWith(month)&&o.status==='Đã giao');const exp=expenses.filter(x=>x.date&&x.date.startsWith(month));return {orders:ord,expenses:exp,revenue:ord.reduce((s,o)=>s+Number(o.total||0),0),cost:exp.reduce((s,x)=>s+Number(x.amount||0),0)}}
+function addMonthsForYear(year){return Array.from({length:12},(_,i)=>String(year)+'-'+String(i+1).padStart(2,'0'))}
+function init(){
+  if(!$('overviewMonth').value)$('overviewMonth').value=monthNow();
+  if(!$('orderMonth').value)$('orderMonth').value=monthNow();
+  if(!$('expenseMonth').value)$('expenseMonth').value=monthNow();
+  const years=[...new Set([new Date().getFullYear(),...orders.map(x=>Number((x.date||'').slice(0,4))),...expenses.map(x=>Number((x.date||'').slice(0,4)))])].filter(Boolean).sort((a,b)=>b-a);
+  $('reportYear').innerHTML=years.map(y=>'<option value="'+y+'">'+y+'</option>').join('');
+  $('reportYear').value=String(new Date().getFullYear());
+  renderAll();
+}
+function renderOverview(){
+  const m=$('overviewMonth').value||monthNow(),d=monthRows(m),pending=orders.filter(o=>o.date&&o.date.startsWith(m)&&!['Đã giao','Đã huỷ'].includes(o.status)),all=orders.filter(o=>o.date&&o.date.startsWith(m)&&o.status!=='Đã huỷ');
+  $('mRevenue').textContent=money(d.revenue);$('mDone').textContent=d.orders.length;$('mExpense').textContent=money(d.cost);$('mProfit').textContent=money(d.revenue-d.cost);
+  $('mPending').textContent=pending.length;$('mWaiting').textContent=money(pending.reduce((s,o)=>s+Number(o.total||0),0));$('mAllOrders').textContent=all.length;
+  const customers=new Set(all.map(o=>(o.phone||o.customer||'').trim().toLowerCase()).filter(Boolean));$('mCustomers').textContent=customers.size;
+  const year=Number(m.slice(0,4)),rows=addMonthsForYear(year).map((k,i)=>({...monthRows(k),label:'Tháng '+(i+1)})),max=Math.max(1,...rows.map(x=>x.revenue));
+  $('overviewMonths').innerHTML=rows.map(x=>'<div class="month-card"><div class="month-head"><span>'+x.label+'</span><span>'+x.orders.length+' đơn</span></div><div class="bar"><span style="width:'+(x.revenue/max*100)+'%"></span></div><div class="month-total">'+money(x.revenue)+'</div></div>').join('');
+}
+function renderOrders(){
+  const month=$('orderMonth').value,filter=$('orderFilter').value;
+  const list=orders.filter(o=>(!month||o.date?.startsWith(month))&&(!filter||o.status===filter)).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  $('ordersBody').innerHTML=list.length?list.map(o=>'<tr><td>'+esc(o.date)+'</td><td><strong>'+esc(o.customer)+'</strong><br><span class="muted small">'+esc(o.phone||'')+'</span></td><td>'+esc(o.items||'—')+'</td><td class="amount">'+money(o.total)+'</td><td><select class="status" data-status="'+o.id+'">'+['Mới nhận','Đã xác nhận','Đang giao','Đã giao','Đã huỷ'].map(s=>'<option '+(o.status===s?'selected':'')+'>'+s+'</option>').join('')+'</select></td><td>'+esc(o.source||'')+'</td><td><button class="danger-link" data-delete-order="'+o.id+'">Xoá</button></td></tr>').join(''):'<tr><td colspan="7" class="empty">Chưa có đơn hàng trong bộ lọc này.</td></tr>';
+  $('ordersBody').querySelectorAll('[data-status]').forEach(el=>el.addEventListener('change',()=>{const o=orders.find(x=>x.id===el.dataset.status);if(o){o.status=el.value;save();renderAll()}}));
+  $('ordersBody').querySelectorAll('[data-delete-order]').forEach(el=>el.addEventListener('click',()=>{if(confirm('Bạn chắc chắn muốn xoá đơn hàng này?')){orders=orders.filter(o=>o.id!==el.dataset.deleteOrder);save();renderAll()}}));
+}
+function renderExpenses(){
+  const month=$('expenseMonth').value;
+  const list=expenses.filter(x=>!month||x.date?.startsWith(month)).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  $('expensesBody').innerHTML=list.length?list.map(x=>'<tr><td>'+esc(x.date)+'</td><td>'+esc(x.category)+'</td><td>'+esc(x.note||'—')+'</td><td class="amount">'+money(x.amount)+'</td><td><button class="danger-link" data-delete-exp="'+x.id+'">Xoá</button></td></tr>').join(''):'<tr><td colspan="5" class="empty">Chưa có khoản chi trong bộ lọc này.</td></tr>';
+  $('expensesBody').querySelectorAll('[data-delete-exp]').forEach(el=>el.addEventListener('click',()=>{if(confirm('Xoá khoản chi này?')){expenses=expenses.filter(x=>x.id!==el.dataset.deleteExp);save();renderAll()}}));
+}
+function renderReport(){
+  const y=Number($('reportYear').value||new Date().getFullYear()),months=addMonthsForYear(y);
+  const rows=months.map((m,i)=>({...monthRows(m),label:'Tháng '+(i+1)}));
+  const rev=rows.reduce((s,x)=>s+x.revenue,0),cost=rows.reduce((s,x)=>s+x.cost,0),count=rows.reduce((s,x)=>s+x.orders.length,0);
+  $('yRevenue').textContent=money(rev);$('yExpense').textContent=money(cost);$('yProfit').textContent=money(rev-cost);$('yOrders').textContent=count;
+  $('reportBody').innerHTML=rows.map(x=>'<tr><td><strong>'+x.label+'</strong></td><td>'+x.orders.length+'</td><td class="amount">'+money(x.revenue)+'</td><td>'+money(x.cost)+'</td><td style="font-weight:850;color:'+(x.revenue-x.cost>=0?'#24633e':'#a84432')+'">'+money(x.revenue-x.cost)+'</td></tr>').join('');
+}
+function renderStorage(){$('storageInfo').textContent='Hiện có '+orders.length+' đơn hàng và '+expenses.length+' khoản chi trong bộ nhớ của trình duyệt này.'}
+function renderAll(){if(!signedIn())return;orders=read(KEYS.orders);expenses=read(KEYS.expenses);renderOverview();renderOrders();renderExpenses();renderReport();renderStorage()}
+function save(){write(KEYS.orders,orders);write(KEYS.expenses,expenses)}
+$('newOrderBtn').addEventListener('click',()=>{$('orderFormPanel').hidden=!$('orderFormPanel').hidden;if(!$('orderFormPanel').hidden){$('orderForm').elements.date.value=today();$('orderForm').elements.customer.focus()}});
+$('cancelOrder').addEventListener('click',()=>$('orderFormPanel').hidden=true);
+$('orderForm').addEventListener('submit',e=>{
+  e.preventDefault();const f=new FormData(e.currentTarget),total=Number(f.get('total'));
+  if(!Number.isFinite(total)||total<0){alert('Vui lòng nhập tổng tiền hợp lệ.');return}
+  orders.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random(),customer:String(f.get('customer')).trim(),phone:String(f.get('phone')).trim(),date:f.get('date'),total,items:String(f.get('items')).trim(),status:f.get('status'),source:f.get('source')});
+  save();e.currentTarget.reset();$('orderFormPanel').hidden=true;$('orderMonth').value='';renderAll();
+});
+$('expenseForm').addEventListener('submit',e=>{
+  e.preventDefault();const f=new FormData(e.currentTarget),amount=Number(f.get('amount'));
+  if(!Number.isFinite(amount)||amount<0){alert('Vui lòng nhập số tiền hợp lệ.');return}
+  expenses.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random(),date:f.get('date'),amount,category:f.get('category'),note:String(f.get('note')).trim()});
+  save();e.currentTarget.reset();renderAll();
+});
+['overviewMonth','orderMonth','orderFilter','expenseMonth','reportYear'].forEach(id=>$(id).addEventListener('change',renderAll));
+function download(name,content,type){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+$('exportJson').addEventListener('click',()=>download('sao-luu-dac-san-thanh-hoa-'+today()+'.json',JSON.stringify({exportedAt:new Date().toISOString(),orders,expenses},null,2),'application/json'));
+$('exportCsv').addEventListener('click',()=>{
+  const rows=[['Ngày','Khách hàng','Điện thoại','Món đặt','Tổng tiền','Trạng thái','Nguồn'],...orders.map(o=>[o.date,o.customer,o.phone,o.items,o.total,o.status,o.source])];
+  const csv='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
+  download('don-hang-'+today()+'.csv',csv,'text/csv;charset=utf-8');
+});
+$('importFile').addEventListener('change',async e=>{
+  const file=e.target.files[0];if(!file)return;
+  try{const data=JSON.parse(await file.text());if(!Array.isArray(data.orders)||!Array.isArray(data.expenses))throw new Error('invalid');if(!confirm('Khôi phục sẽ thay thế toàn bộ dữ liệu hiện tại. Bạn đã tải bản sao lưu dữ liệu cũ chưa?'))return;orders=data.orders;expenses=data.expenses;save();renderAll();alert('Đã khôi phục dữ liệu.')}
+  catch{alert('Tệp sao lưu không đúng định dạng.')}
+  finally{e.target.value=''}
+});
+if(signedIn())showDashboard();
+</script>
+</body>
+</html>
