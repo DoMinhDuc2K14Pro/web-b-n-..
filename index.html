@@ -252,6 +252,46 @@
 
     @media(max-width:850px){.navlinks{display:none;position:absolute;top:70px;left:0;right:0;background:#123f2d;padding:18px 24px 24px;flex-direction:column;align-items:flex-start;gap:17px}.navlinks.show{display:flex}.menu-toggle{display:block}.nav-actions .btn-outline{display:none}.hero-inner{grid-template-columns:1fr;gap:35px;padding-top:58px}.hero-panel{max-width:510px}.trust-inner{grid-template-columns:repeat(2,1fr)}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.about-grid{grid-template-columns:1fr;gap:32px}.about-art{min-height:280px}}
     @media(max-width:560px){.topline-inner{font-size:11px;padding:8px 15px}.nav{padding:11px 15px}.brand-name{font-size:16px}.brand-mark{width:39px;height:39px}.nav-actions .btn{padding:9px 12px;font-size:12px}.hero-inner{padding:52px 18px 58px}h1{font-size:43px}.hero-copy{font-size:15px}.hero-panel-inner{padding:21px}.panel-title{font-size:25px}.trust-inner{padding:13px 17px;gap:10px}.trust-item{font-size:11px}.section{padding:55px 16px}.product-grid{grid-template-columns:1fr;gap:12px}.product-card{min-height:190px}.menu-banner{align-items:flex-start;flex-direction:column;padding:22px}.about-grid{padding:55px 17px}.about-points{grid-template-columns:1fr 1fr}.contact-grid{grid-template-columns:1fr}.contact-card{padding:20px}.floating-cart{right:13px;bottom:13px}.cart-panel{right:10px;bottom:73px;width:calc(100vw - 20px)}}
+
+    /* Chi tiet san pham */
+    .product-card{cursor:pointer}
+    .product-card:focus-visible,.detail-link:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+    .detail-link{border:0;background:transparent;color:var(--green2);font-size:12px;font-weight:800;padding:8px 0 0;text-align:left}
+    .detail-link:hover{color:var(--red);text-decoration:underline}
+    .product-modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:18px}
+    .product-modal.open{display:flex}
+    .product-modal-backdrop{position:absolute;inset:0;background:rgba(5,24,16,.72);backdrop-filter:blur(4px)}
+    .product-modal-dialog{position:relative;z-index:1;width:min(820px,100%);max-height:min(90vh,780px);overflow:auto;background:var(--paper);border:1px solid #e6d4ad;border-radius:22px;box-shadow:0 26px 80px rgba(0,0,0,.28);display:grid;grid-template-columns:minmax(220px,.88fr) 1.12fr}
+    .product-modal-media{background:#f1ead8;min-height:330px;display:flex;align-items:center;justify-content:center;padding:16px}
+    .product-modal-media img{width:100%;height:100%;max-height:470px;object-fit:contain;border-radius:14px;display:block}
+    .product-modal-emoji{display:none;font-size:78px;width:100%;min-height:300px;align-items:center;justify-content:center}
+    .product-modal-copy{padding:30px 28px 25px;position:relative}
+    .product-modal-close{position:absolute;right:15px;top:13px;border:0;background:#f0eadc;color:#36523e;border-radius:50%;width:36px;height:36px;font-size:24px;line-height:1}
+    .product-modal-kicker{font-size:11px;font-weight:900;letter-spacing:1.4px;text-transform:uppercase;color:#71846e;margin:5px 45px 8px 0}
+    .product-modal-title{font:700 clamp(23px,3vw,32px)/1.15 Georgia,serif;color:var(--green);margin:0 35px 10px 0}
+    .product-modal-desc{font-size:14px;line-height:1.7;color:#526256;margin:0 0 18px}
+    .product-modal-facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 18px}
+    .product-modal-fact{background:#f4efdf;border:1px solid #e7ddc7;border-radius:13px;padding:11px 13px}
+    .product-modal-fact span{display:block;color:#788578;font-size:11px;margin-bottom:3px}
+    .product-modal-fact strong{display:block;color:#9c4733;font-size:16px}
+    .product-modal-section-title{font-size:12px;font-weight:900;color:var(--green);margin:0 0 5px}
+    .product-modal-detail{font-size:13px;line-height:1.7;color:#45574a;margin:0 0 15px}
+    .product-modal-note{font-size:11px;line-height:1.6;color:#776c58;background:#faf4e7;border-left:3px solid var(--gold);padding:9px 11px;border-radius:0 9px 9px 0;margin:0 0 18px}
+    .product-modal-actions{display:flex;gap:10px;flex-wrap:wrap}
+    .product-modal-actions button,.product-modal-actions a{border:0;border-radius:99px;padding:11px 16px;font-size:13px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+    .product-modal-add{background:var(--green);color:#fff}
+    .product-modal-zalo{background:var(--gold);color:#173c2b}
+    body.modal-open{overflow:hidden}
+    @media(max-width:650px){
+      .product-modal{padding:10px}
+      .product-modal-dialog{grid-template-columns:1fr;max-height:94vh;border-radius:18px}
+      .product-modal-media{min-height:180px;height:220px}
+      .product-modal-media img{max-height:205px;width:auto;max-width:100%}
+      .product-modal-copy{padding:22px 19px 20px}
+      .product-modal-emoji{min-height:180px;font-size:60px}
+      .product-modal-facts{grid-template-columns:1fr 1fr}
+    }
+
   </style>
 </head>
 <body>
@@ -329,9 +369,9 @@
         <div>
           <div class="featured-kicker">Món quê nổi bật · Đặc sản xứ Thanh</div>
           <h3>Bánh đa Thanh Hoá</h3>
-          <p>Chiếc bánh đa quê Thanh vàng ruộm, thơm mùi vừng lạc, giòn rụm và bùi ngậy. Có thể thưởng thức như món ăn vặt hoặc dùng ăn kèm trong bữa cơm gia đình. Bánh được giới thiệu với cách nướng trên than hoa, gợi hương vị mộc mạc thân quen.</p>
+          <p>Bánh đa quê Thanh có vị giòn thơm, bùi ngậy. Theo hình giới thiệu của cửa hàng, bánh được nướng trên than hoa; có thể dùng ăn vặt hoặc ăn kèm trong bữa ăn. Set gồm 10 cái, giá 100.000đ.</p>
           <div class="featured-price">100.000đ / set 10 cái</div>
-          <a class="btn btn-gold" href="https://zalo.me/g/tdfhni023" target="_blank" rel="noopener">Hỏi hàng & đặt bánh qua Zalo ↗</a>
+          <button class="btn btn-gold" id="featuredBanhDaDetail" type="button">Xem chi tiết & đặt bánh ↓</button>
         </div>
       </article>
       <div class="category-chips" id="categoryChips"></div>
@@ -493,6 +533,34 @@
     <a class="float-phone" title="Gọi điện" aria-label="Gọi điện" href="tel:0973449270">☎</a>
     <a class="float-map" title="Chỉ đường" aria-label="Bản đồ" href="https://www.google.com/maps/search/?api=1&query=S%E1%BB%91%2012%20ng%C3%B5%2062%20ng%C3%A1ch%2039%20Tr%E1%BA%A7n%20Qu%C3%BD%20C%C3%A1p%2C%20H%C3%A0%20N%E1%BB%99i" target="_blank" rel="noopener">⌖</a>
   </div>
+
+  <div class="product-modal" id="productModal" aria-hidden="true">
+    <div class="product-modal-backdrop" data-modal-close></div>
+    <section class="product-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+      <div class="product-modal-media">
+        <img id="productModalImage" src="" alt="" loading="lazy">
+        <div class="product-modal-emoji" id="productModalEmoji"></div>
+      </div>
+      <div class="product-modal-copy">
+        <button class="product-modal-close" id="productModalClose" type="button" aria-label="Đóng chi tiết">×</button>
+        <div class="product-modal-kicker" id="productModalCategory"></div>
+        <h2 class="product-modal-title" id="productModalTitle"></h2>
+        <p class="product-modal-desc" id="productModalSummary"></p>
+        <div class="product-modal-facts">
+          <div class="product-modal-fact"><span>Giá tham khảo</span><strong id="productModalPrice"></strong></div>
+          <div class="product-modal-fact"><span>Quy cách</span><strong id="productModalUnit"></strong></div>
+        </div>
+        <div class="product-modal-section-title">Thông tin món</div>
+        <p class="product-modal-detail" id="productModalDetail"></p>
+        <p class="product-modal-note" id="productModalNote">Giá và quy cách theo thực đơn cửa hàng. Shop sẽ xác nhận tình trạng hàng, lịch trả và phí giao hàng trước khi chốt đơn.</p>
+        <div class="product-modal-actions">
+          <button class="product-modal-add" id="productModalAdd" type="button">＋ Thêm vào giỏ</button>
+          <a class="product-modal-zalo" href="https://zalo.me/g/tdfhni023" target="_blank" rel="noopener">Nhắn shop qua Zalo ↗</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
@@ -549,6 +617,59 @@
       {id:48,cat:'Bún chả & giò chả',name:'Giò bò quê',price:350000,unit:'1kg',emoji:'🍖',desc:'Giò bò quê'},
       {id:49,cat:'Bún chả & giò chả',name:'Tương quê',price:45000,unit:'Chai 85ml',emoji:'🫙',desc:'Tương quê truyền thống'}
     ];
+
+
+    const productDetailText = {
+      1:'Bánh cuốn tôm thịt, đóng hộp 500g khoảng 15 chiếc. Phù hợp dùng cho bữa sáng hoặc bữa nhẹ.',
+      2:'Phiên bản bánh cuốn tôm thịt nhiều nhân hơn; hộp 500g khoảng 15 chiếc.',
+      3:'Bánh cuốn nhân tôm; hộp 500g khoảng 15 chiếc.',
+      4:'Bánh cuốn nhân tôm với phần nhân nhiều hơn; hộp 500g khoảng 15 chiếc.',
+      5:'Bánh cuốn chay bán theo kg, dùng cùng hành băm và nước chấm.',
+      6:'Chả viên nướng than hoa, đóng set 10 viên. Có thể dùng ăn riêng hoặc ăn kèm bún, bánh cuốn.',
+      7:'Giò cái quê Thanh, bán theo set 10 cái.',
+      8:'Hành ta phi khô, dùng làm món ăn kèm hoặc rắc lên bánh cuốn, bún và các món ăn khác.',
+      9:'Chả tôm Thanh Hoá, set 50 cái và có kèm nước chấm.',
+      10:'Nem nướng Thọ Xuân nhà làm, mỗi chiếc gần 200g theo thông tin cửa hàng giới thiệu.',
+      11:'Nem chua vuông Thanh Hoá, bán theo set 10 cái.',
+      12:'Nem chua dài Thanh Hoá, bán theo set 10 cái.',
+      13:'Nem cuốn Hạnh Kinh là món có theo đợt; theo menu cửa hàng, thường có một lần mỗi tuần. Vui lòng hỏi lịch trước khi đặt.',
+      14:'Nem chua quả núi Hạnh Kinh, bán theo set 10 cái.',
+      15:'Bánh mì Thanh Hoá vị truyền thống. Menu hiện ghi giá 260.000đ; vui lòng nhắn shop để xác nhận quy cách đóng gói trước khi đặt.',
+      16:'Bánh bao Thanh Hoá, bán theo set 10 cái.',
+      17:'Ốc hút Thanh Hoá, bán theo set 500g.',
+      18:'Bánh khoái truyền thống, bán theo set 10 cái.',
+      19:'Bánh khoái trứng, bán theo set 10 cái.',
+      20:'Bánh đúc sốt, đóng hộp 500g.',
+      21:'Bánh gai Tứ Trụ, đặc sản vùng Tứ Trụ, bán theo set 10 cái.',
+      22:'Bánh mật làng Mía, bán theo set 10 cái.',
+      23:'Bánh nhãn Thanh Hoá, tính theo kg.',
+      24:'Bánh răng bừa Thanh Hoá gói lá. Giá 40.000đ/set 10 cái là bánh sống; bánh chín 45.000đ/set 10 cái. Khi đặt, bạn ghi rõ muốn lấy bánh sống hay bánh chín nhé.',
+      25:'Bánh bột lọc tôm thịt, bán theo set 10 cái.',
+      26:'Bánh nếp tôm thịt, nhân tôm thịt, bán theo set 5 cái.',
+      27:'Bánh nếp đỗ thịt, bán theo set 10 cái.',
+      28:'Bánh nếp mè, bán theo set 5 cái.',
+      29:'Bánh lá mềm, bán theo set 5 cái.',
+      30:'Bánh lá chác, bán theo set 5 cái.',
+      31:'Bánh đa Thanh Hoá có vị giòn thơm, bùi ngậy. Hình giới thiệu của cửa hàng ghi bánh được nướng trên than hoa; có thể ăn vặt hoặc ăn kèm các món trong bữa ăn. Giá 100.000đ/set 10 cái.',
+      32:'Cháo lươn, set chia thành 3 bát.',
+      33:'Cháo canh Thanh Hoá, hộp 500g.',
+      34:'Khoai xéo, bán theo set 1kg.',
+      35:'Mắm tôm Ba Làng, hũ 600g.',
+      36:'Mắm tép Ba Làng, hũ 400g.',
+      37:'Lá đắng, bán theo bó.',
+      38:'Sốt me đường phèn, lọ 900g. Có thể dùng làm sốt chấm hoặc chế biến món ăn theo gợi ý trên nhãn sản phẩm.',
+      39:'Mật mía, chai 850ml.',
+      40:'Miến khô (bún khô), quy cách 3kg.',
+      41:'Cá chỉ vàng, phần 250g.',
+      42:'Mực câu khô. Giá trên menu là 1.200.000đ; vui lòng hỏi shop để xác nhận cân nặng và quy cách cụ thể.',
+      43:'Bún Thanh Hoá, tính theo lá; giá menu 2.000đ/lá.',
+      44:'Chả ăn bún chả, set 10 viên.',
+      45:'Giò gân mỡ, tính theo kg.',
+      46:'Giò lợn cái Thanh Hoá, bán theo set 10 cái.',
+      47:'Giò lợn lụa quê, tính theo kg.',
+      48:'Giò bò quê, tính theo kg.',
+      49:'Tương quê, chai 85ml.'
+    };
     let activeCategory = 'Tất cả';
     let cart = {};
     const productGrid = document.getElementById('productGrid');
@@ -567,10 +688,70 @@
       const shown=products.filter(function(p){const matchCategory=activeCategory==='Tất cả'||p.cat===activeCategory;const text=(p.name+' '+p.desc+' '+p.unit+' '+p.cat).toLocaleLowerCase('vi-VN');return matchCategory&&text.includes(q)});
       if(!shown.length){productGrid.innerHTML='<div class="no-results">Chưa tìm thấy món phù hợp. Bạn thử từ khoá khác nhé.</div>';return}
       productGrid.innerHTML=shown.map(function(p){
-        return '<article class="product-card"><div class="product-top">'+(p.image?'<img class="product-photo" src="'+p.image+'" alt="'+escapeHtml(p.name)+'" loading="lazy">' : '<span class="product-emoji">'+p.emoji+'</span>')+'<span class="product-tag">'+escapeHtml(p.tag||p.cat)+'</span></div><h3>'+escapeHtml(p.name)+'</h3><div class="product-desc">'+escapeHtml(p.desc)+'</div><div class="product-bottom"><div class="price">'+money(p.price)+'<span class="unit">'+escapeHtml(p.unit)+'</span></div><button class="add-btn" data-add="'+p.id+'">＋ Thêm món</button></div></article>';
+        return '<article class="product-card" data-detail="'+p.id+'" tabindex="0" role="button" aria-label="Xem chi tiết '+escapeHtml(p.name)+'"><div class="product-top">'+(p.image?'<img class="product-photo" src="'+p.image+'" alt="'+escapeHtml(p.name)+'" loading="lazy">' : '<span class="product-emoji">'+p.emoji+'</span>')+'<span class="product-tag">'+escapeHtml(p.tag||p.cat)+'</span></div><h3>'+escapeHtml(p.name)+'</h3><div class="product-desc">'+escapeHtml(p.desc)+'</div><button class="detail-link" type="button" tabindex="-1">Xem chi tiết món này →</button><div class="product-bottom"><div class="price">'+money(p.price)+'<span class="unit">'+escapeHtml(p.unit)+'</span></div><button class="add-btn" data-add="'+p.id+'" type="button">＋ Thêm món</button></div></article>';
       }).join('');
-      productGrid.querySelectorAll('[data-add]').forEach(function(button){button.addEventListener('click',function(){addToCart(Number(button.dataset.add))})});
+      /* Click card to see full details; the add button only adds to cart. */
     }
+
+    let currentDetailProductId = null;
+    function openProductDetail(id){
+      const product=products.find(function(item){return item.id===id});
+      if(!product)return;
+      currentDetailProductId=id;
+      const modal=document.getElementById('productModal');
+      const image=document.getElementById('productModalImage');
+      const emoji=document.getElementById('productModalEmoji');
+      document.getElementById('productModalCategory').textContent=product.cat;
+      document.getElementById('productModalTitle').textContent=product.name;
+      document.getElementById('productModalSummary').textContent=product.desc||'Thông tin món theo thực đơn cửa hàng.';
+      document.getElementById('productModalPrice').textContent=id===24?'40.000đ bánh sống · 45.000đ bánh chín':money(product.price);
+      document.getElementById('productModalUnit').textContent=product.unit;
+      document.getElementById('productModalDetail').textContent=productDetailText[id]||product.desc||'Thông tin món theo thực đơn cửa hàng.';
+      if(product.image){
+        image.src=product.image;
+        image.alt=product.name;
+        image.style.display='block';
+        emoji.style.display='none';
+      }else{
+        image.removeAttribute('src');
+        image.style.display='none';
+        emoji.textContent=product.emoji||'🍃';
+        emoji.style.display='flex';
+      }
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden','false');
+      document.body.classList.add('modal-open');
+      document.getElementById('productModalClose').focus();
+    }
+    function closeProductDetail(){
+      const modal=document.getElementById('productModal');
+      if(!modal.classList.contains('open'))return;
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden','true');
+      document.body.classList.remove('modal-open');
+      currentDetailProductId=null;
+    }
+    productGrid.addEventListener('click',function(event){
+      const addButton=event.target.closest('[data-add]');
+      if(addButton){addToCart(Number(addButton.dataset.add));return}
+      const card=event.target.closest('[data-detail]');
+      if(card)openProductDetail(Number(card.dataset.detail));
+    });
+    productGrid.addEventListener('keydown',function(event){
+      const card=event.target.closest('[data-detail]');
+      if(card&&(event.key==='Enter'||event.key===' ')){
+        event.preventDefault();
+        openProductDetail(Number(card.dataset.detail));
+      }
+    });
+    document.getElementById('productModalClose').addEventListener('click',closeProductDetail);
+    document.querySelectorAll('[data-modal-close]').forEach(function(el){el.addEventListener('click',closeProductDetail)});
+    document.getElementById('productModalAdd').addEventListener('click',function(){
+      if(currentDetailProductId!==null){addToCart(currentDetailProductId);closeProductDetail();}
+    });
+    document.getElementById('featuredBanhDaDetail').addEventListener('click',function(){openProductDetail(31)});
+    document.addEventListener('keydown',function(event){if(event.key==='Escape')closeProductDetail()});
+
     function addToCart(id){cart[id]=(cart[id]||0)+1;renderCart();showToast('Đã thêm món vào giỏ hàng')}
     function changeQty(id,delta){cart[id]=(cart[id]||0)+delta;if(cart[id]<=0)delete cart[id];renderCart()}
     function getCartEntries(){return products.filter(function(p){return cart[p.id]})}
