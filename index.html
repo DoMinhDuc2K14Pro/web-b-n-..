@@ -688,7 +688,7 @@
       const shown=products.filter(function(p){const matchCategory=activeCategory==='Tất cả'||p.cat===activeCategory;const text=(p.name+' '+p.desc+' '+p.unit+' '+p.cat).toLocaleLowerCase('vi-VN');return matchCategory&&text.includes(q)});
       if(!shown.length){productGrid.innerHTML='<div class="no-results">Chưa tìm thấy món phù hợp. Bạn thử từ khoá khác nhé.</div>';return}
       productGrid.innerHTML=shown.map(function(p){
-        return '<article class="product-card" data-detail="'+p.id+'" tabindex="0" role="button" aria-label="Xem chi tiết '+escapeHtml(p.name)+'"><div class="product-top">'+(p.image?'<img class="product-photo" src="'+p.image+'" alt="'+escapeHtml(p.name)+'" loading="lazy">' : '<span class="product-emoji">'+p.emoji+'</span>')+'<span class="product-tag">'+escapeHtml(p.tag||p.cat)+'</span></div><h3>'+escapeHtml(p.name)+'</h3><div class="product-desc">'+escapeHtml(p.desc)+'</div><button class="detail-link" type="button" tabindex="-1">Xem chi tiết món này →</button><div class="product-bottom"><div class="price">'+money(p.price)+'<span class="unit">'+escapeHtml(p.unit)+'</span></div><button class="add-btn" data-add="'+p.id+'" type="button">＋ Thêm món</button></div></article>';
+        return '<article class="product-card" data-detail="'+p.id+'" tabindex="0" role="group" aria-label="'+escapeHtml(p.name)+'"><div class="product-top">'+(p.image?'<img class="product-photo" src="'+p.image+'" alt="'+escapeHtml(p.name)+'" loading="lazy">' : '<span class="product-emoji">'+p.emoji+'</span>')+'<span class="product-tag">'+escapeHtml(p.tag||p.cat)+'</span></div><h3>'+escapeHtml(p.name)+'</h3><div class="product-desc">'+escapeHtml(p.desc)+'</div><button class="detail-link" type="button" data-open-detail="'+p.id+'">Xem chi tiết món này →</button><div class="product-bottom"><div class="price">'+money(p.price)+'<span class="unit">'+escapeHtml(p.unit)+'</span></div><button class="add-btn" data-add="'+p.id+'" type="button">＋ Thêm món</button></div></article>';
       }).join('');
       /* Click card to see full details; the add button only adds to cart. */
     }
@@ -707,6 +707,7 @@
       document.getElementById('productModalPrice').textContent=id===24?'40.000đ bánh sống · 45.000đ bánh chín':money(product.price);
       document.getElementById('productModalUnit').textContent=product.unit;
       document.getElementById('productModalDetail').textContent=productDetailText[id]||product.desc||'Thông tin món theo thực đơn cửa hàng.';
+      document.getElementById('productModalNote').textContent=id===24?'Giá hiển thị trong giỏ mặc định là bánh sống 40.000đ/set 10 cái. Bánh chín là 45.000đ/set 10 cái; khi nhắn shop, bạn ghi rõ loại bánh muốn lấy nhé.':'Giá và quy cách theo thực đơn cửa hàng. Shop sẽ xác nhận tình trạng hàng, lịch trả và phí giao hàng trước khi chốt đơn.';
       if(product.image){
         image.src=product.image;
         image.alt=product.name;
@@ -732,14 +733,16 @@
       currentDetailProductId=null;
     }
     productGrid.addEventListener('click',function(event){
+      const detailButton=event.target.closest('[data-open-detail]');
+      if(detailButton){openProductDetail(Number(detailButton.dataset.openDetail));return}
       const addButton=event.target.closest('[data-add]');
       if(addButton){addToCart(Number(addButton.dataset.add));return}
       const card=event.target.closest('[data-detail]');
-      if(card)openProductDetail(Number(card.dataset.detail));
+      if(card&&!event.target.closest('button,a,input'))openProductDetail(Number(card.dataset.detail));
     });
     productGrid.addEventListener('keydown',function(event){
       const card=event.target.closest('[data-detail]');
-      if(card&&(event.key==='Enter'||event.key===' ')){
+      if(card&&event.target===card&&(event.key==='Enter'||event.key===' ')){
         event.preventDefault();
         openProductDetail(Number(card.dataset.detail));
       }
