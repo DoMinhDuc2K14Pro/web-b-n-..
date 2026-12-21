@@ -131,6 +131,35 @@
     .cart-actions .btn{flex:1;font-size:12px}
     .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#173f2c;color:white;border-radius:99px;padding:11px 17px;font-size:13px;z-index:40;transition:.25s;box-shadow:var(--shadow)}
     .toast.show{opacity:1;transform:translate(-50%,0)}
+
+    .social-connect{max-width:900px;margin:34px auto 0}
+    .social-heading{text-align:center;margin-bottom:20px}
+    .social-heading h3{font:700 26px Georgia,serif;color:var(--green);margin:8px 0}
+    .social-heading p{font-size:13px;color:var(--muted);margin:0}
+    .social-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .social-card{border:1px solid var(--line);background:#fffdf8;border-radius:19px;overflow:hidden}
+    .social-card-inner{padding:21px}
+    .social-card h4{font:700 21px Georgia,serif;color:var(--green);margin:8px 0}
+    .social-card p{font-size:13px;color:var(--muted);margin:0 0 16px}
+    .facebook-preview{min-height:176px;padding:22px;background:linear-gradient(140deg,#edf3fb,#fff);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-bottom:1px solid var(--line)}
+    .facebook-logo{width:56px;height:56px;border-radius:15px;background:#1877f2;color:white;display:grid;place-items:center;font:bold 42px Arial;margin-bottom:10px}
+    .facebook-preview strong{color:#183b63;font-size:16px}
+    .facebook-preview span{font-size:12px;color:#687b8f;margin-top:5px}
+    .zalo-preview{min-height:176px;padding:22px;background:linear-gradient(140deg,#e8f5ff,#fff);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-bottom:1px solid var(--line)}
+    .zalo-logo{width:56px;height:56px;border-radius:16px;background:#087de1;color:white;display:grid;place-items:center;font-weight:900;font-size:23px;margin-bottom:10px}
+    .social-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:99px;padding:10px 16px;font-size:13px;font-weight:850}
+    .social-facebook{background:#1877f2;color:white}
+    .social-zalo{background:#087de1;color:white}
+    .map-embed{width:100%;height:245px;border:0;display:block;background:#f1ead9}
+    .map-caption{padding:17px 20px}
+    .map-caption strong{display:block;color:var(--green);font-size:15px;margin-bottom:5px}
+    .map-caption p{font-size:12px;color:var(--muted);margin:0 0 12px}
+    .floating-social{position:fixed;right:18px;top:44%;z-index:25;display:flex;flex-direction:column;gap:10px}
+    .floating-social a{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:white;font-weight:900;font-size:19px;box-shadow:0 7px 20px #173d2d35;transition:.2s}
+    .floating-social a:hover{transform:translateX(-4px)}
+    .float-fb{background:#1877f2}.float-zalo{background:#087de1}.float-phone{background:#18834a}.float-map{background:#bd553d}
+    @media(max-width:560px){.social-cards{grid-template-columns:1fr}.floating-social{right:10px;top:auto;bottom:84px;gap:7px}.floating-social a{width:42px;height:42px;font-size:17px}.social-connect{margin-top:25px}}
+
     @media(max-width:850px){.navlinks{display:none;position:absolute;top:70px;left:0;right:0;background:#123f2d;padding:18px 24px 24px;flex-direction:column;align-items:flex-start;gap:17px}.navlinks.show{display:flex}.menu-toggle{display:block}.nav-actions .btn-outline{display:none}.hero-inner{grid-template-columns:1fr;gap:35px;padding-top:58px}.hero-panel{max-width:510px}.trust-inner{grid-template-columns:repeat(2,1fr)}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.about-grid{grid-template-columns:1fr;gap:32px}.about-art{min-height:280px}}
     @media(max-width:560px){.topline-inner{font-size:11px;padding:8px 15px}.nav{padding:11px 15px}.brand-name{font-size:16px}.brand-mark{width:39px;height:39px}.nav-actions .btn{padding:9px 12px;font-size:12px}.hero-inner{padding:52px 18px 58px}h1{font-size:43px}.hero-copy{font-size:15px}.hero-panel-inner{padding:21px}.panel-title{font-size:25px}.trust-inner{padding:13px 17px;gap:10px}.trust-item{font-size:11px}.section{padding:55px 16px}.product-grid{grid-template-columns:1fr;gap:12px}.product-card{min-height:190px}.menu-banner{align-items:flex-start;flex-direction:column;padding:22px}.about-grid{padding:55px 17px}.about-points{grid-template-columns:1fr 1fr}.contact-grid{grid-template-columns:1fr}.contact-card{padding:20px}.floating-cart{right:13px;bottom:13px}.cart-panel{right:10px;bottom:73px;width:calc(100vw - 20px)}}
   </style>
@@ -258,6 +287,52 @@
           <p style="font-size:11px;margin-top:18px">* Thông tin giá có thể thay đổi theo từng đợt hàng. Vui lòng liên hệ để xác nhận trước khi đặt.</p>
         </div>
       </div>
+      <div class="social-connect">
+        <div class="social-heading">
+          <div class="section-kicker">Kết nối với cửa hàng</div>
+          <h3>Theo dõi món ngon – đặt hàng tiện hơn</h3>
+          <p>Chọn kênh bạn thường dùng để xem thông tin món mới và liên hệ với cửa hàng.</p>
+        </div>
+        <div class="social-cards">
+          <article class="social-card">
+            <div class="facebook-preview">
+              <div class="facebook-logo">f</div>
+              <strong>Đặc Sản Thanh Hoá Tại Hà Nội</strong>
+              <span>Khung kết nối Facebook của cửa hàng</span>
+            </div>
+            <div class="social-card-inner">
+              <h4>Facebook Fanpage</h4>
+              <p>Xem bài đăng, ảnh món ăn và thông tin hàng mới. Đường dẫn hiện mở tìm kiếm tên cửa hàng; cần link Fanpage chính xác để nhúng bài viết trực tiếp tại đây.</p>
+              <a class="social-button social-facebook" href="https://www.facebook.com/search/top/?q=%C4%90%E1%BA%B7c%20s%E1%BA%A3n%20Thanh%20Ho%C3%A1%20t%E1%BA%A1i%20H%C3%A0%20N%E1%BB%99i" target="_blank" rel="noopener">f&nbsp; Tìm cửa hàng trên Facebook ↗</a>
+            </div>
+          </article>
+          <article class="social-card">
+            <div class="zalo-preview">
+              <div class="zalo-logo">Zalo</div>
+              <strong style="color:#17517a">Ăn Món Quê Thanh Giữa Lòng Hà Nội</strong>
+              <span>Nhóm Zalo đặt món và cập nhật thực đơn</span>
+            </div>
+            <div class="social-card-inner">
+              <h4>Nhóm Zalo cửa hàng</h4>
+              <p>Tham gia nhóm để tiện theo dõi thực đơn, hỏi món và trao đổi đơn hàng với shop.</p>
+              <a class="social-button social-zalo" href="https://zalo.me/g/tdfhni023" target="_blank" rel="noopener">Z&nbsp; Tham gia nhóm Zalo ↗</a>
+            </div>
+          </article>
+          <article class="social-card">
+            <iframe class="map-embed" title="Bản đồ vị trí cửa hàng" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=S%E1%BB%91%2012%20ng%C3%B5%2062%20ng%C3%A1ch%2039%20Tr%E1%BA%A7n%20Qu%C3%BD%20C%C3%A1p%2C%20V%C4%83n%20Mi%E1%BA%BFu%2C%20%C4%90%E1%BB%91ng%20%C4%90a%2C%20H%C3%A0%20N%E1%BB%99i&output=embed"></iframe>
+            <div class="map-caption"><strong>📍 Tìm đường đến cửa hàng</strong><p>Số nhà 12, ngõ 62, ngách 39 Trần Quý Cáp, Hà Nội.</p><a class="social-button" style="background:#f4ead7;color:#254732" href="https://www.google.com/maps/search/?api=1&query=S%E1%BB%91%2012%20ng%C3%B5%2062%20ng%C3%A1ch%2039%20Tr%E1%BA%A7n%20Qu%C3%BD%20C%C3%A1p%2C%20H%C3%A0%20N%E1%BB%99i" target="_blank" rel="noopener">Mở bản đồ chỉ đường ↗</a></div>
+          </article>
+          <article class="social-card">
+            <div class="social-card-inner" style="min-height:100%;display:flex;flex-direction:column;justify-content:center;padding:27px">
+              <div class="section-kicker">Liên hệ nhanh</div>
+              <h4>Đặt món trực tiếp với shop</h4>
+              <p>Gọi điện để hỏi món, số lượng, thời gian trả hàng và phí giao hàng.</p>
+              <a class="social-button" style="background:#18834a;color:white;margin-bottom:9px;width:max-content" href="tel:0973449270">☎ Gọi 0973 449 270</a>
+              <a class="social-button social-zalo" style="width:max-content" href="https://zalo.me/g/tdfhni023" target="_blank" rel="noopener">Nhắn qua nhóm Zalo ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -276,6 +351,12 @@
     <p class="cart-note">Giá tạm tính theo menu. Phí giao hàng (nếu có) sẽ được cửa hàng trao đổi khi xác nhận.</p>
     <div class="cart-actions"><button class="btn" style="background:#eaf0e7;color:#17442e" id="copyOrder">Sao chép đơn</button><a class="btn btn-gold" href="https://zalo.me/g/tdfhni023" target="_blank" rel="noopener" id="zaloOrder">Mở Zalo ↗</a></div>
   </aside>
+  <div class="floating-social" aria-label="Liên hệ nhanh">
+    <a class="float-fb" title="Tìm cửa hàng trên Facebook" aria-label="Facebook" href="https://www.facebook.com/search/top/?q=%C4%90%E1%BA%B7c%20s%E1%BA%A3n%20Thanh%20Ho%C3%A1%20t%E1%BA%A1i%20H%C3%A0%20N%E1%BB%99i" target="_blank" rel="noopener">f</a>
+    <a class="float-zalo" title="Nhóm Zalo" aria-label="Zalo" href="https://zalo.me/g/tdfhni023" target="_blank" rel="noopener">Z</a>
+    <a class="float-phone" title="Gọi điện" aria-label="Gọi điện" href="tel:0973449270">☎</a>
+    <a class="float-map" title="Chỉ đường" aria-label="Bản đồ" href="https://www.google.com/maps/search/?api=1&query=S%E1%BB%91%2012%20ng%C3%B5%2062%20ng%C3%A1ch%2039%20Tr%E1%BA%A7n%20Qu%C3%BD%20C%C3%A1p%2C%20H%C3%A0%20N%E1%BB%99i" target="_blank" rel="noopener">⌖</a>
+  </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
