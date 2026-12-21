@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dominhduc2k14pro.github.io/web-b-n-../sitemap.xml
