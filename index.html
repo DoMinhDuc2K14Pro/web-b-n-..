@@ -186,6 +186,16 @@
     @media(max-width:560px){.social-cards{grid-template-columns:1fr}.floating-social{right:10px;top:auto;bottom:84px;gap:7px}.floating-social a{width:42px;height:42px;font-size:17px}.social-connect{margin-top:25px}}
 
 
+
+    .featured-product{display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:26px;align-items:center;background:linear-gradient(120deg,#16452f,#235f40 64%,#8f432e 135%);border:1px solid #d6a34d;border-radius:22px;padding:17px;margin:22px 0 30px;color:#fff;box-shadow:0 18px 42px rgba(29,66,42,.14)}
+    .featured-product img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;border-radius:16px;border:2px solid #efca7a}
+    .featured-kicker{color:#ffd47b;font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+    .featured-product h3{font:700 clamp(24px,3vw,35px)/1.1 Georgia,serif;margin:9px 0 11px;color:#fff5df}
+    .featured-product p{color:#f1e8d5;margin:0 0 14px;max-width:620px}
+    .featured-price{font:800 24px Georgia,serif;color:#ffdb8a;margin-bottom:13px}
+    .product-photo{width:78px;height:78px;object-fit:cover;border-radius:13px;border:1px solid #ead6b2;display:block;flex:none}
+    @media(max-width:650px){.featured-product{grid-template-columns:1fr;gap:15px;padding:13px}.featured-product img{max-width:100%;max-height:400px;object-fit:contain;background:#fff}.product-photo{width:70px;height:70px}}
+
     /* Brighter Thanh Hoa palette refresh */
     :root{--green:#17452f;--green2:#216342;--green3:#2c7850;--cream:#fff5e6;--paper:#fffefa;--gold:#f2bd4b;--ink:#29362d;--muted:#6d786e;--line:#eadcc4;--red:#bb4937;--shadow:0 18px 45px rgba(25,56,39,.13)}
     body{background:linear-gradient(180deg,#fff8ec 0%,#fff3e3 48%,#fffaf1 100%)}
@@ -300,6 +310,16 @@
         <h2>Thực đơn đặc sản xứ Thanh</h2>
         <p>Thực đơn và giá bán được đối chiếu theo bảng menu cửa hàng gửi: từ bánh cuốn, chả tôm, nem nướng Thọ Xuân đến bánh đa, bánh khoái, bánh truyền thống và các đặc sản quê Thanh. Một số món có theo đợt, bạn vui lòng hỏi cửa hàng để xác nhận tình trạng hàng và lịch trả mới nhất.</p>
       </div>
+      <article class="featured-product">
+        <img src="assets/banh-da-thanh-hoa.webp" alt="Bánh đa Thanh Hoá giòn thơm, bùi ngậy, nướng trên than hoa" loading="lazy" width="600" height="600">
+        <div>
+          <div class="featured-kicker">Món quê nổi bật · Đặc sản xứ Thanh</div>
+          <h3>Bánh đa Thanh Hoá</h3>
+          <p>Chiếc bánh đa quê Thanh vàng ruộm, thơm mùi vừng lạc, giòn rụm và bùi ngậy. Có thể thưởng thức như món ăn vặt hoặc dùng ăn kèm trong bữa cơm gia đình. Bánh được giới thiệu với cách nướng trên than hoa, gợi hương vị mộc mạc thân quen.</p>
+          <div class="featured-price">100.000đ / set 10 cái</div>
+          <a class="btn btn-gold" href="https://zalo.me/g/tdfhni023" target="_blank" rel="noopener">Hỏi hàng & đặt bánh qua Zalo ↗</a>
+        </div>
+      </article>
       <div class="category-chips" id="categoryChips"></div>
       <div class="search-row">
         <div class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Tìm bánh cuốn, nem nướng, chả tôm..." aria-label="Tìm món ăn"><button id="clearSearch" type="button">Xoá</button></div>
@@ -463,7 +483,7 @@
       {id:28,cat:'Bánh truyền thống',name:'Bánh nếp mè',price:120000,unit:'Set 5 cái',emoji:'🍙',desc:'Bánh nếp mè'},
       {id:29,cat:'Bánh truyền thống',name:'Bánh lá mềm',price:120000,unit:'Set 5 cái',emoji:'🍃',desc:'Bánh gói lá truyền thống'},
       {id:30,cat:'Bánh truyền thống',name:'Bánh lá chác',price:100000,unit:'Set 5 cái',emoji:'🍃',desc:'Theo tên trên menu cửa hàng'},
-      {id:31,cat:'Bánh truyền thống',name:'Bánh đa Thanh Hoá',price:100000,unit:'Set 10 cái',emoji:'🫓',desc:'Giòn thơm, bùi ngậy · Nướng trên than hoa'},
+      {id:31,cat:'Bánh truyền thống',name:'Bánh đa Thanh Hoá',price:100000,unit:'Set 10 cái',emoji:'🫓',image:'assets/banh-da-thanh-hoa.webp',desc:'Giòn thơm, bùi ngậy · Nướng trên than hoa'},
       {id:32,cat:'Đặc sản quê',name:'Cháo lươn',price:160000,unit:'Set chia 3 bát',emoji:'🥣',desc:'Set cháo lươn'},
       {id:33,cat:'Đặc sản quê',name:'Cháo canh',price:75000,unit:'Hộp 500g',emoji:'🍜',desc:'Món ăn thân thuộc'},
       {id:34,cat:'Đặc sản quê',name:'Khoai xéo',price:75000,unit:'1kg',emoji:'🍠',desc:'Món quê dân dã'},
@@ -501,7 +521,7 @@
       const shown=products.filter(function(p){const matchCategory=activeCategory==='Tất cả'||p.cat===activeCategory;const text=(p.name+' '+p.desc+' '+p.unit+' '+p.cat).toLocaleLowerCase('vi-VN');return matchCategory&&text.includes(q)});
       if(!shown.length){productGrid.innerHTML='<div class="no-results">Chưa tìm thấy món phù hợp. Bạn thử từ khoá khác nhé.</div>';return}
       productGrid.innerHTML=shown.map(function(p){
-        return '<article class="product-card"><div class="product-top"><span class="product-emoji">'+p.emoji+'</span><span class="product-tag">'+escapeHtml(p.tag||p.cat)+'</span></div><h3>'+escapeHtml(p.name)+'</h3><div class="product-desc">'+escapeHtml(p.desc)+'</div><div class="product-bottom"><div class="price">'+money(p.price)+'<span class="unit">'+escapeHtml(p.unit)+'</span></div><button class="add-btn" data-add="'+p.id+'">＋ Thêm món</button></div></article>';
+        return '<article class="product-card"><div class="product-top">'+(p.image?'<img class="product-photo" src="'+p.image+'" alt="'+escapeHtml(p.name)+'" loading="lazy">' : '<span class="product-emoji">'+p.emoji+'</span>')+'<span class="product-tag">'+escapeHtml(p.tag||p.cat)+'</span></div><h3>'+escapeHtml(p.name)+'</h3><div class="product-desc">'+escapeHtml(p.desc)+'</div><div class="product-bottom"><div class="price">'+money(p.price)+'<span class="unit">'+escapeHtml(p.unit)+'</span></div><button class="add-btn" data-add="'+p.id+'">＋ Thêm món</button></div></article>';
       }).join('');
       productGrid.querySelectorAll('[data-add]').forEach(function(button){button.addEventListener('click',function(){addToCart(Number(button.dataset.add))})});
     }
