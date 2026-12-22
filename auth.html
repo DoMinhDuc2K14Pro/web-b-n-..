@@ -21,6 +21,7 @@ label{display:block;margin:13px 0 5px;color:#d9e2f3;font-size:12px;font-weight:8
 <form id="form" novalidate>
 <div id="nameWrap" hidden><label for="fullName">HỌ VÀ TÊN</label><input id="fullName" autocomplete="name" maxlength="80" placeholder="Nhập họ và tên"></div>
 <div id="userWrap" hidden><label for="username">TÊN ĐĂNG NHẬP</label><input id="username" autocomplete="username" minlength="3" maxlength="24" placeholder="3–24 ký tự: a-z, số, dấu gạch dưới"><p class="hint">Tên đăng nhập không dấu, không có khoảng trắng.</p></div>
+<div id="adminHint" class="msg success" style="display:none;margin-top:10px">Email này đã được duyệt nhận quyền quản trị. Sau khi đăng ký và xác minh email, tài khoản sẽ tự có quyền Admin.</div>
 <label id="identityLabel" for="identity">EMAIL HOẶC TÊN ĐĂNG NHẬP</label>
 <input id="identity" type="text" autocomplete="username" required placeholder="Nhập email hoặc tên đăng nhập">
 <label for="password">MẬT KHẨU</label><div class="row"><input id="password" type="password" autocomplete="current-password" required minlength="8" placeholder="Ít nhất 8 ký tự"><button type="button" id="show">Hiện</button></div>
@@ -66,6 +67,7 @@ function setMode(next) {
   $('resendBox').hidden = true;
   $('identityLabel').textContent = next==='login' ? 'EMAIL HOẶC TÊN ĐĂNG NHẬP' : 'EMAIL';
   $('identity').placeholder = next==='login' ? 'Nhập email hoặc tên đăng nhập' : 'ban@example.com';
+  $('adminHint').style.display = 'none';
   $('identity').type = next==='login' ? 'text' : 'email';
   $('submit').textContent = next==='login' ? 'Đăng nhập' : 'Tạo tài khoản';
   $('password').autocomplete = next==='login' ? 'current-password' : 'new-password';
@@ -102,6 +104,10 @@ function extractError(err) {
 }
 $('loginTab').onclick = () => setMode('login');
 $('registerTab').onclick = () => setMode('register');
+$('identity').addEventListener('input', () => {
+  const approved = ['phamminhkhang2014@gmail.com','dangloan188@gmail.com'];
+  $('adminHint').style.display = mode==='register' && approved.includes($('identity').value.trim().toLowerCase()) ? 'block' : 'none';
+});
 $('show').onclick = () => {
   $('password').type = $('password').type === 'password' ? 'text' : 'password';
   $('show').textContent = $('password').type === 'password' ? 'Hiện' : 'Ẩn';
