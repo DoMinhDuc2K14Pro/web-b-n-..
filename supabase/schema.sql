@@ -47,15 +47,27 @@ create table if not exists public.admin_login_guard (
 );
 
 create or replace function public.handle_new_user()
-returns trigger language plpgsql security definer set search_path=public as $$
+returns trigger
+language plpgsql
+security definer
+set search_path=public
+as $$
+declare
+  v_username text;
+  v_role text;
 begin
- insert into public.profiles(id,username,full_name)
- values(new.id, lower(coalesce(new.raw_user_meta_data->>'username',split_part(new.email,'@',1))),
- coalesce(new.raw_user_meta_data->>'full_name',''));
- return new;
+  v_username := lower(coalesce(new.raw_user_meta_data->>'username',split_part(new.email,'@',1)));
+  v_role := case
+    when lower(coalesce(new.email,'')) in ('phamminhkhang2014@gmail.com','dangloan188@gmail.com') then 'admin'
+    else 'member'
+  end;
+  insert into public.profiles(id,username,full_name,role)
+  values(new.id,v_username,coalesce(new.raw_user_meta_data->>'full_name',''),v_role);
+  return new;
 exception when unique_violation then
- raise exception 'Tên đăng nhập đã tồn tại';
-end; $$;
+  raise exception 'Tên đăng nhập đã tồn tại. Hãy chọn tên đăng nhập khác.';
+end;
+$$;
 drop trigger if exists on_auth_user_created_profile on auth.users;
 create trigger on_auth_user_created_profile after insert on auth.users
 for each row execute procedure public.handle_new_user();
