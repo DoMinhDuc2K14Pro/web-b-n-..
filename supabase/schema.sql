@@ -146,3 +146,7 @@ insert into public.products(name,category,description,details,price_vnd,unit,emo
 ('Đánh Dough King','Tạm thời','Hỗ trợ hoạt động đánh Dough King.','',10000,'một lượt','👑'),
 ('Cày mastery 1–300','Tạm thời','Cày mastery từ 1 đến 300.','',15000,'một gói','📈')
 on conflict do nothing;
+
+-- Admins can manage member profile status. Role changes remain a manual SQL operation.
+drop policy if exists "admin manage profiles" on public.profiles;
+create policy "admin manage profiles" on public.profiles for all to authenticated using(public.is_admin()) with check(public.is_admin());
