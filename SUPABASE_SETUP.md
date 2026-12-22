@@ -21,15 +21,12 @@ supabase functions deploy admin-login --no-verify-jwt
 ```
 Service-role key chỉ được lưu trong Supabase Function secrets, không đưa vào frontend hoặc GitHub. Hàm admin-login kiểm tra khóa trước khi xác thực và khóa email sau 3 lần sai. Khóa không tự hết hạn.
 
-## 4. Tạo tài khoản quản trị đầu tiên
-1. Mở `auth.html` và đăng ký bằng email mà bạn sở hữu, xác minh email nếu Supabase yêu cầu.
-2. Supabase → Authentication → Users, sao chép UUID của tài khoản vừa tạo.
-3. Trong SQL Editor, chạy:
-```sql
-update public.profiles set role='admin'
-where id='DAN-UUID-TAI-KHOAN-VAO-DAY';
-```
-4. Truy cập `admin-login.html` để đăng nhập. Không dùng mật khẩu đã gửi trong cuộc trò chuyện làm mật khẩu lâu dài; hãy đặt mật khẩu mới, riêng biệt và mạnh.
+## 4. Tạo tài khoản quản trị
+1. Mở `auth.html`, chọn tab **Đăng ký**.
+2. Đăng ký riêng từng email `phamminhkhang2014@gmail.com` và `dangloan188@gmail.com`, điền họ tên, username và mật khẩu.
+3. Mở hộp thư của từng email, bấm liên kết xác minh.
+4. Trigger `handle_new_user` tự gán role `admin` cho đúng hai email được allowlist; tài khoản khác mặc định là `member`.
+5. Truy cập `admin-login.html` để đăng nhập. Hãy dùng mật khẩu mới, riêng biệt và mạnh; không dùng mật khẩu đã chia sẻ trong hội thoại làm mật khẩu lâu dài.
 
 ## 5. Mở khóa thủ công sau 3 lần sai
 Supabase → Table Editor → `admin_login_guard`. Với email bị khóa, xóa dòng tương ứng hoặc đặt `failed_attempts=0`, `locked_at=NULL`. Chỉ người có quyền quản trị dự án Supabase mới làm được.
@@ -45,4 +42,4 @@ Supabase → Table Editor → `admin_login_guard`. Với email bị khóa, xóa 
 - Không cấp quyền admin qua form đăng ký; tài khoản đầu tiên được nâng quyền thủ công trong SQL.
 - RLS bảo vệ dữ liệu theo user và role. Admin panel có thống kê, quản lý sản phẩm (thêm/sửa/ẩn), cập nhật trạng thái đơn và xem thành viên.
 - Đơn hàng hiện cần được tạo bởi luồng checkout có xác thực; giao diện catalog cũ vẫn tạo đơn nháp để sao chép, chưa tự gửi vào database.
-- Sau khi kết nối backend, cần rà soát và kiểm thử chính sách RLS, email confirmation, SMTP, khôi phục mật khẩu và backup trước khi mở công khai.
+- Hai email quản trị đã được allowlist trong trigger và chỉ được tạo profile Admin khi đăng ký bằng đúng email. Cần xác minh email trước khi sử dụng. Tiếp tục kiểm thử RLS, SMTP, khôi phục mật khẩu và backup trước khi mở công khai.
