@@ -41,6 +41,8 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from './supabase-config.js';
 
 const $ = id => document.getElementById(id);
+const initialParams = new URLSearchParams(location.search);
+if (initialParams.has('remember')) $('remember').checked = initialParams.get('remember') === '1';
 const authOptions = remember => ({
   persistSession: true, autoRefreshToken: true, detectSessionInUrl: true,
   storage: remember ? localStorage : sessionStorage
@@ -70,7 +72,9 @@ function setMode(next) {
   $('msg').style.display = 'none';
 }
 function redirectUrl() {
-  return new URL('./auth.html', window.location.href).toString();
+  const url = new URL('./auth.html', window.location.href);
+  url.searchParams.set('remember', $('remember').checked ? '1' : '0');
+  return url.toString();
 }
 function startCooldown(seconds) {
   clearInterval(cooldownTimer);
@@ -143,7 +147,8 @@ $('form').onsubmit = async e => {
         setMode('login');
         $('identity').value = email;
       } else {
-        message('Đã tạo tài khoản và yêu cầu gửi email xác minh đến ' + email + '. Hãy mở thư mới nhất từ Supabase, kiểm tra cả Spam/Thư rác và bấm Xác minh email. Không cần đăng ký lại.', 'success');
+        message('Đã tạo tài khoản và gửi yêu cầu xác minh đến ' + email + '. Hãy mở thư mới nhất từ Supabase, kiểm tra cả Spam/Thư rác và bấm Xác minh email. Không cần đăng ký lại. Nút gửi lại sẽ mở sau 60 giây.', 'success');
+        startCooldown(60);
       }
       return;
     }
@@ -209,7 +214,9 @@ $('forgot').onclick = async e => {
   }
   try {
     const supabase = makeClient();
-    const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: new URL('./reset-password.html', location.href).toString() });
+    const resetUrl = new URL('./reset-password.html', location.href);
+    resetUrl.searchParams.set('remember', $('remember').checked ? '1' : '0');
+    const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: resetUrl.toString() });
     if (error) throw error;
     message('Đã yêu cầu gửi liên kết đặt lại mật khẩu. Hãy kiểm tra Inbox và Spam.', 'success');
   } catch (err) {
