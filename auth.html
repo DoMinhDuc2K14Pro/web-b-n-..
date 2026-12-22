@@ -1,22 +1,231 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tài khoản | Hải Tặc Store 7S</title><style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 80% 0,#263a61,#0b1020 55%);color:#f3f6ff;font:15px/1.55 system-ui}main{width:min(460px,100%);background:#151f33;border:1px solid #405174;border-radius:22px;padding:27px;box-shadow:0 25px 70px #0008}a{color:#72d7e8}h1{margin:0 0 5px}p{color:#aab8d1;font-size:13px}.tabs{display:flex;gap:8px;margin:20px 0}.tabs button{flex:1;padding:10px;border:1px solid #34445f;border-radius:10px;background:#10192b;color:#c7d3e8;font-weight:800;cursor:pointer}.tabs button.active{background:#f6c453;color:#101827;border-color:#f6c453}label{display:block;margin:13px 0 5px;color:#d9e2f3;font-size:12px;font-weight:800}input{width:100%;padding:12px;border-radius:10px;border:1px solid #34445f;background:#0c1425;color:white;outline:none}input:focus{border-color:#72d7e8}.row{display:flex;gap:8px}.row input{flex:1}.row button{border:1px solid #34445f;background:#23324c;color:white;border-radius:10px;padding:0 12px;cursor:pointer}.check{display:flex;align-items:center;gap:8px;font-size:12px;color:#c5d0e4;margin:14px 0}.check input{width:auto}.submit{width:100%;padding:13px;background:#f6c453;border:0;border-radius:11px;font-weight:950;color:#111827;cursor:pointer;margin-top:12px}.msg{padding:10px 12px;border-radius:10px;background:#202e45;color:#d9e7ff;font-size:12px;margin-top:12px;display:none}.back{display:block;text-align:center;margin-top:18px;font-size:12px}
-</style></head><body><main><h1>☠ Hải Tặc Store 7S</h1><p>Tạo tài khoản hoặc đăng nhập để lưu thông tin và theo dõi đơn hàng.</p><div class="tabs"><button id="loginTab" class="active">Đăng nhập</button><button id="registerTab">Đăng ký</button></div><form id="form">
-<div id="nameWrap" hidden><label>HỌ VÀ TÊN</label><input id="fullName" autocomplete="name" placeholder="Nhập họ và tên"></div>
-<div id="userWrap" hidden><label>TÊN ĐĂNG NHẬP</label><input id="username" autocomplete="username" minlength="3" maxlength="24" placeholder="Ví dụ: minhdang123"></div>
-<label>EMAIL (DÙNG ĐỂ XÁC MINH VÀ KHÔI PHỤC)</label><input id="email" type="email" autocomplete="email" required placeholder="ban@example.com">
-<label>MẬT KHẨU</label><div class="row"><input id="password" type="password" autocomplete="current-password" required minlength="8" placeholder="Ít nhất 8 ký tự"><button type="button" id="show">Hiện</button></div>
-<div id="confirmWrap" hidden><label>NHẬP LẠI MẬT KHẨU</label><input id="confirm" type="password" autocomplete="new-password" minlength="8"></div>
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<title>Tài khoản | Hải Tặc Store 7S</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:18px;background:radial-gradient(ellipse at 80% 0,#263a61,#0b1020 55%);color:#f3f6ff;font:15px/1.55 system-ui}
+main{width:min(470px,100%);background:#151f33;border:1px solid #405174;border-radius:22px;padding:26px;box-shadow:0 25px 70px #0008}
+a{color:#72d7e8}h1{margin:0 0 5px;font-size:25px}p{color:#aab8d1;font-size:13px}.tabs{display:flex;gap:8px;margin:20px 0}.tabs button{flex:1;padding:11px;border:1px solid #34445f;border-radius:10px;background:#10192b;color:#c7d3e8;font-weight:800;cursor:pointer}.tabs button.active{background:#f6c453;color:#101827;border-color:#f6c453}
+label{display:block;margin:13px 0 5px;color:#d9e2f3;font-size:12px;font-weight:850}input{width:100%;padding:12px;border-radius:10px;border:1px solid #34445f;background:#0c1425;color:white;outline:none}input:focus{border-color:#72d7e8}.row{display:flex;gap:8px}.row input{flex:1}.row button{border:1px solid #34445f;background:#23324c;color:white;border-radius:10px;padding:0 12px;cursor:pointer}
+.check{display:flex;align-items:center;gap:8px;font-size:12px;color:#c5d0e4;margin:14px 0}.check input{width:auto}.submit,.secondary{width:100%;padding:13px;border:0;border-radius:11px;font-weight:950;cursor:pointer;margin-top:12px}.submit{background:#f6c453;color:#111827}.secondary{background:#253650;color:#e5efff;border:1px solid #425779}.submit:disabled,.secondary:disabled{opacity:.55;cursor:not-allowed}
+.msg{padding:11px 12px;border-radius:10px;background:#202e45;color:#d9e7ff;font-size:12px;margin-top:13px;display:none;white-space:pre-line}.msg.error{background:#482a35;color:#ffd9df}.msg.success{background:#1e3c35;color:#b7f3d6}.links{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px;font-size:12px}.back{display:block;text-align:center;margin-top:20px;font-size:12px}.hint{font-size:11px;color:#8fa1bf;margin:6px 0 0}
+</style>
+</head>
+<body>
+<main>
+<h1>☠ Hải Tặc Store 7S</h1>
+<p>Tạo tài khoản hoặc đăng nhập để lưu thông tin và theo dõi đơn hàng.</p>
+<div class="tabs"><button id="loginTab" class="active" type="button">Đăng nhập</button><button id="registerTab" type="button">Đăng ký</button></div>
+<form id="form" novalidate>
+<div id="nameWrap" hidden><label for="fullName">HỌ VÀ TÊN</label><input id="fullName" autocomplete="name" maxlength="80" placeholder="Nhập họ và tên"></div>
+<div id="userWrap" hidden><label for="username">TÊN ĐĂNG NHẬP</label><input id="username" autocomplete="username" minlength="3" maxlength="24" placeholder="3–24 ký tự: a-z, số, dấu gạch dưới"><p class="hint">Tên đăng nhập không dấu, không có khoảng trắng.</p></div>
+<label id="identityLabel" for="identity">EMAIL HOẶC TÊN ĐĂNG NHẬP</label>
+<input id="identity" type="text" autocomplete="username" required placeholder="Nhập email hoặc tên đăng nhập">
+<label for="password">MẬT KHẨU</label><div class="row"><input id="password" type="password" autocomplete="current-password" required minlength="8" placeholder="Ít nhất 8 ký tự"><button type="button" id="show">Hiện</button></div>
+<div id="confirmWrap" hidden><label for="confirm">NHẬP LẠI MẬT KHẨU</label><input id="confirm" type="password" autocomplete="new-password" minlength="8"></div>
 <label class="check"><input id="remember" type="checkbox" checked> Ghi nhớ đăng nhập trên thiết bị này</label>
-<button class="submit" id="submit">Đăng nhập</button></form><p style="text-align:center"><a href="#" id="forgot">Quên mật khẩu?</a></p><div id="msg" class="msg" role="status"></div><a class="back" href="./hai-tac-store.html">← Quay lại cửa hàng</a></main>
+<button class="submit" id="submit" type="submit">Đăng nhập</button>
+</form>
+<div id="resendBox" hidden>
+<p id="resendHint">Chưa nhận được email xác minh? Kiểm tra cả thư rác trước khi gửi lại.</p>
+<button class="secondary" id="resend" type="button">Gửi lại email xác minh</button>
+</div>
+<p id="msg" class="msg" role="status" aria-live="polite"></p>
+<div class="links"><a href="#" id="forgot">Quên mật khẩu?</a><a href="./admin-login.html">Đăng nhập quản trị viên</a></div>
+<a class="back" href="./hai-tac-store.html">← Quay lại cửa hàng</a>
+</main>
 <script type="module">
-import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
-import {SUPABASE_URL,SUPABASE_ANON_KEY} from './supabase-config.js';
-const sb=createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:localStorage}});
-let mode='login';const $=id=>document.getElementById(id);
-function message(t){$('msg').textContent=t;$('msg').style.display='block'}
-function setMode(m){mode=m;$('loginTab').classList.toggle('active',m==='login');$('registerTab').classList.toggle('active',m==='register');$('nameWrap').hidden=m==='login';$('userWrap').hidden=m==='login';$('confirmWrap').hidden=m==='login';$('submit').textContent=m==='login'?'Đăng nhập':'Tạo tài khoản';$('password').autocomplete=m==='login'?'current-password':'new-password';$('msg').style.display='none'}
-$('forgot').onclick=async e=>{e.preventDefault();const email=$('email').value.trim();if(!email){message('Nhập email trước để nhận liên kết đặt lại mật khẩu.');return}const{error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname.replace('auth.html','reset-password.html')});message(error?error.message:'Đã gửi liên kết khôi phục đến email của bạn. Hãy kiểm tra hộp thư.');};$('loginTab').onclick=()=>setMode('login');$('registerTab').onclick=()=>setMode('register');$('show').onclick=()=>{$('password').type=$('password').type==='password'?'text':'password';$('show').textContent=$('password').type==='password'?'Hiện':'Ẩn'};
-$('form').onsubmit=async e=>{e.preventDefault();$('submit').disabled=true;try{const email=$('email').value.trim().toLowerCase(),password=$('password').value;
-if(mode==='register'){const username=$('username').value.trim().toLowerCase(),full_name=$('fullName').value.trim();if(!/^[a-z0-9_]{3,24}$/.test(username))throw Error('Tên đăng nhập dùng 3–24 ký tự a-z, số hoặc dấu gạch dưới.');if(password!==$('confirm').value)throw Error('Mật khẩu xác nhận chưa khớp.');const {data,error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname,data:{username,full_name}}});if(error)throw error;if(data.session){message('Đăng ký thành công. Bạn có thể đăng nhập.')}else{message('Đã gửi email xác minh. Hãy mở email để xác nhận trước khi đăng nhập.')}}else{const {data,error}=await sb.auth.signInWithPassword({email,password});if(error)throw error;const {data:profile,error:pe}=await sb.from('profiles').select('role,is_suspended').eq('id',data.user.id).single();if(pe)throw pe;if(profile?.is_suspended){await sb.auth.signOut();throw Error('Tài khoản đã bị tạm khóa. Hãy liên hệ quản trị viên.')}message('Đăng nhập thành công. Đang chuyển trang…');location.href=profile?.role==='admin'?'./admin-panel.html':'./hai-tac-store.html'}}
-catch(err){message(err.message||'Không thể thực hiện. Vui lòng thử lại.')}finally{$('submit').disabled=false}};
-</script></body></html>
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from './supabase-config.js';
+
+const $ = id => document.getElementById(id);
+const authOptions = remember => ({
+  persistSession: true, autoRefreshToken: true, detectSessionInUrl: true,
+  storage: remember ? localStorage : sessionStorage
+});
+const makeClient = () => createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: authOptions($('remember').checked) });
+let mode = 'login';
+let pendingEmail = '';
+let cooldownTimer = null;
+function message(text, type='info') {
+  $('msg').textContent = text;
+  $('msg').className = 'msg' + (type==='error'?' error':type==='success'?' success':'');
+  $('msg').style.display = 'block';
+}
+function setMode(next) {
+  mode = next;
+  $('loginTab').classList.toggle('active', next==='login');
+  $('registerTab').classList.toggle('active', next==='register');
+  $('nameWrap').hidden = next==='login';
+  $('userWrap').hidden = next==='login';
+  $('confirmWrap').hidden = next==='login';
+  $('resendBox').hidden = true;
+  $('identityLabel').textContent = next==='login' ? 'EMAIL HOẶC TÊN ĐĂNG NHẬP' : 'EMAIL';
+  $('identity').placeholder = next==='login' ? 'Nhập email hoặc tên đăng nhập' : 'ban@example.com';
+  $('identity').type = next==='login' ? 'text' : 'email';
+  $('submit').textContent = next==='login' ? 'Đăng nhập' : 'Tạo tài khoản';
+  $('password').autocomplete = next==='login' ? 'current-password' : 'new-password';
+  $('msg').style.display = 'none';
+}
+function redirectUrl() {
+  return new URL('./auth.html', window.location.href).toString();
+}
+function startCooldown(seconds) {
+  clearInterval(cooldownTimer);
+  let remaining = Math.max(1, Number(seconds)||60);
+  $('resend').disabled = true;
+  $('resend').textContent = 'Gửi lại sau ' + remaining + ' giây';
+  cooldownTimer = setInterval(() => {
+    remaining--;
+    if (remaining <= 0) {
+      clearInterval(cooldownTimer);
+      $('resend').disabled = false;
+      $('resend').textContent = 'Gửi lại email xác minh';
+    } else $('resend').textContent = 'Gửi lại sau ' + remaining + ' giây';
+  }, 1000);
+}
+function extractError(err) {
+  const msg = err?.message || 'Có lỗi xảy ra. Vui lòng thử lại.';
+  const match = msg.match(/after\s+(\d+)\s+seconds?/i);
+  if (match) {
+    $('resendBox').hidden = false;
+    startCooldown(Number(match[1]));
+    return 'Supabase đang giới hạn gửi email. ' + match[1] + ' giây nữa bạn mới có thể yêu cầu gửi lại. Không cần đăng ký lại.';
+  }
+  return msg;
+}
+$('loginTab').onclick = () => setMode('login');
+$('registerTab').onclick = () => setMode('register');
+$('show').onclick = () => {
+  $('password').type = $('password').type === 'password' ? 'text' : 'password';
+  $('show').textContent = $('password').type === 'password' ? 'Hiện' : 'Ẩn';
+};
+
+$('form').onsubmit = async e => {
+  e.preventDefault();
+  const btn = $('submit');
+  btn.disabled = true;
+  $('msg').style.display = 'none';
+  const supabase = makeClient();
+  try {
+    const identity = $('identity').value.trim();
+    const password = $('password').value;
+    if (!identity || !password) throw new Error('Bạn cần nhập đầy đủ email/tên đăng nhập và mật khẩu.');
+
+    if (mode === 'register') {
+      const email = identity.toLowerCase();
+      const username = $('username').value.trim().toLowerCase();
+      const full_name = $('fullName').value.trim();
+      if (!full_name) throw new Error('Bạn chưa nhập họ và tên.');
+      if (!/^[a-z0-9_]{3,24}$/.test(username)) throw new Error('Tên đăng nhập phải có 3–24 ký tự a-z, số hoặc dấu gạch dưới.');
+      if (password.length < 8) throw new Error('Mật khẩu cần ít nhất 8 ký tự.');
+      if (password !== $('confirm').value) throw new Error('Mật khẩu xác nhận chưa khớp.');
+      const { data, error } = await supabase.auth.signUp({
+        email, password,
+        options: { emailRedirectTo: redirectUrl(), data: { username, full_name } }
+      });
+      if (error) {
+        const lower = (error.message||'').toLowerCase();
+        if (lower.includes('already registered') || lower.includes('already been registered')) {
+          pendingEmail = email;
+          $('resendBox').hidden = false;
+          message('Email này đã có tài khoản. Chuyển sang Đăng nhập, hoặc dùng “Gửi lại email xác minh” nếu tài khoản chưa xác minh.', 'error');
+          return;
+        }
+        throw error;
+      }
+      pendingEmail = email;
+      $('resendBox').hidden = false;
+      if (data.session) {
+        message('Tạo tài khoản thành công. Bạn đã đăng nhập.', 'success');
+        setMode('login');
+        $('identity').value = email;
+      } else {
+        message('Đã tạo tài khoản và yêu cầu gửi email xác minh đến ' + email + '. Hãy mở thư mới nhất từ Supabase, kiểm tra cả Spam/Thư rác và bấm Xác minh email. Không cần đăng ký lại.', 'success');
+      }
+      return;
+    }
+
+    const { data, error } = await supabase.functions.invoke('member-login', {
+      body: { identifier: identity, password }
+    });
+    if (error) {
+      let detail = error.message || 'Không thể đăng nhập.';
+      try {
+        const body = await error.context?.json?.();
+        if (body?.error) detail = body.error;
+      } catch {}
+      throw new Error(detail);
+    }
+    if (data?.error) throw new Error(data.error);
+    if (!data?.session?.access_token || !data?.session?.refresh_token) throw new Error('Máy chủ chưa trả về phiên đăng nhập hợp lệ.');
+    const { error: sessionError } = await supabase.auth.setSession({
+      access_token: data.session.access_token,
+      refresh_token: data.session.refresh_token
+    });
+    if (sessionError) throw sessionError;
+    message('Đăng nhập thành công. Đang mở cửa hàng…', 'success');
+    window.location.href = './hai-tac-store.html';
+  } catch (err) {
+    message(extractError(err), 'error');
+  } finally {
+    btn.disabled = false;
+  }
+};
+
+$('resend').onclick = async () => {
+  if (!pendingEmail) {
+    pendingEmail = $('identity').value.trim().toLowerCase();
+  }
+  if (!pendingEmail || !pendingEmail.includes('@')) {
+    message('Nhập đúng email đã đăng ký để gửi lại thư xác minh.', 'error');
+    return;
+  }
+  $('resend').disabled = true;
+  try {
+    const supabase = makeClient();
+    const { error } = await supabase.auth.resend({
+      type: 'signup', email: pendingEmail,
+      options: { emailRedirectTo: redirectUrl() }
+    });
+    if (error) throw error;
+    message('Đã yêu cầu gửi lại thư xác minh đến ' + pendingEmail + '. Hãy kiểm tra Inbox và Spam.', 'success');
+    startCooldown(60);
+  } catch (err) {
+    message(extractError(err), 'error');
+  } finally {
+    if (!$('resend').disabled) $('resend').textContent = 'Gửi lại email xác minh';
+  }
+};
+
+$('forgot').onclick = async e => {
+  e.preventDefault();
+  const email = $('identity').value.trim().toLowerCase();
+  if (!email || !email.includes('@')) {
+    message('Nhập email tài khoản vào ô phía trên trước khi yêu cầu đặt lại mật khẩu.', 'error');
+    return;
+  }
+  try {
+    const supabase = makeClient();
+    const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: new URL('./reset-password.html', location.href).toString() });
+    if (error) throw error;
+    message('Đã yêu cầu gửi liên kết đặt lại mật khẩu. Hãy kiểm tra Inbox và Spam.', 'success');
+  } catch (err) {
+    message(extractError(err), 'error');
+  }
+};
+
+(async () => {
+  const supabase = makeClient();
+  const { data: { session } } = await supabase.auth.getSession();
+  const hash = new URLSearchParams(location.hash.replace(/^#/, ''));
+  if (hash.get('error_description')) {
+    message(decodeURIComponent(hash.get('error_description').replace(/\+/g,' ')), 'error');
+  } else if (session?.user) {
+    message('Email đã xác minh hoặc phiên đăng nhập đã được khôi phục. Bạn có thể chuyển sang đăng nhập.', 'success');
+  }
+})();
+</script>
+</body></html>
