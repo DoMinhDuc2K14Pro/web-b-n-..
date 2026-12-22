@@ -48,7 +48,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-s
 <div class="modal" id="modal" onclick="if(event.target===this)closeDetail()"><div class="dialog"><button class="x" onclick="closeDetail()">×</button><div class="modal-tag" id="dcat"></div><h2 id="dname"></h2><p id="ddesc"></p><div class="modal-price" id="dprice"></div><div class="facts"><div><span>NHÓM</span><b id="dgroup"></b></div><div><span>GIÁ / QUY CÁCH</span><b id="dunit"></b></div></div><p id="dextra"></p><div class="dialog-actions"><button class="btn" id="dadd">＋ Thêm vào giỏ</button><button class="btn ghost" onclick="closeDetail()">Đóng</button></div></div></div>
 <div class="toast" id="toast"></div>
 <script>
-const products = [
+let products = [
 {id:1,c:"Cày thuê",n:"Cày mastery 300–600",p:25000,u:"Theo ghi chú",e:"⚔️",d:"Dịch vụ cày mastery từ mốc 300 đến 600.",x:"Giá ghi trên giấy: 25.000đ. Cần nhắn shop xác nhận phạm vi và thời gian thực hiện."},
 {id:2,c:"Cày thuê",n:"Cày Godhuman",p:60000,u:"Giá ghi chú chưa rõ",e:"🥋",d:"Dịch vụ liên quan Godhuman; ghi chú đi kèm có phần chữ khó đọc.",x:"Dòng giá ở ảnh bị gạch/xoá nên chưa chắc chắn. Hiển thị 60.000đ như con số còn nhìn thấy, hãy xác nhận với shop trước khi chốt."},
 {id:3,c:"Cày thuê",n:"Lấy tóc + up V3",p:20000,u:"Một nhân vật",e:"💇",d:"Dịch vụ lấy tóc và hỗ trợ nâng V3.",x:"Giá ghi trên giấy: 20.000đ."},
@@ -111,5 +111,10 @@ function openCart(){$("drawer").classList.add("open")}function closeCart(){$("dr
 function copyOrder(){let arr=products.filter(p=>cart[p.id]);if(!arr.length){toast("Bạn chưa chọn sản phẩm");return}let text=["ĐƠN HÀNG HẢI TẶC STORE 7S",...arr.map(p=>"- "+p.n+" × "+cart[p.id]+" = "+fmt(p.p*cart[p.id])), "Tạm tính: "+$("sum").textContent,"Nhờ shop xác nhận tình trạng, thời gian và cách giao dịch."];let val=text.join("\n");if(navigator.clipboard?.writeText){navigator.clipboard.writeText(val).then(()=>toast("Đã sao chép nội dung đơn")).catch(()=>fallback(val))}else fallback(val)}
 function fallback(t){let a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();toast("Đã sao chép đơn")}
 $("search").addEventListener("input",renderGrid);$("clear").onclick=()=>{$("search").value="";renderGrid()};document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDetail()});renderFilters();renderGrid();renderCart();
+</script>
+<script type="module">
+import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
+import {SUPABASE_URL,SUPABASE_ANON_KEY} from './supabase-config.js';
+if(!SUPABASE_URL.includes('YOUR-PROJECT') && !SUPABASE_ANON_KEY.includes('YOUR_SUPABASE')){try{const sb=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);const {data,error}=await sb.from('products').select('id,name,category,description,details,price_vnd,unit,emoji').eq('active',true).order('id');if(!error&&data?.length){products=data.map(p=>({id:p.id,c:p.category,n:p.name,p:Number(p.price_vnd),u:p.unit,e:p.emoji,d:p.description,x:p.details}));categories.splice(0,categories.length,'Tất cả',...new Set(products.map(p=>p.c)));renderFilters();renderGrid();$('productCount').textContent=products.length;}}catch(e){console.warn('Dùng danh mục tĩnh vì Supabase chưa sẵn sàng',e)}}
 </script>
 </body></html>
