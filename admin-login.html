@@ -1,1 +1,37 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quản trị viên | Hải Tặc Store 7S</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b1020;color:#f3f6ff;font:15px system-ui;padding:20px}main{width:min(430px,100%);background:#151f33;border:1px solid #405174;border-radius:20px;padding:26px}p{color:#aab8d1;font-size:13px}label{display:block;margin:14px 0 5px;font-size:12px;font-weight:800}input{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;background:#0c1425;border:1px solid #34445f;color:white}.btn{width:100%;padding:13px;margin-top:18px;background:#f6c453;color:#111827;border:0;border-radius:10px;font-weight:900;cursor:pointer}.msg{display:none;margin-top:12px;padding:11px;background:#29364c;border-radius:9px;font-size:12px}a{color:#72d7e8}</style></head><body><main><h2>🛡️ Đăng nhập quản trị</h2><p>Khu vực dành riêng cho quản trị viên Hải Tặc Store 7S.</p><form id="f"><label>EMAIL QUẢN TRỊ</label><input id="email" type="email" required autocomplete="username"><label>MẬT KHẨU</label><input id="password" type="password" required autocomplete="current-password"><button class="btn">Đăng nhập quản trị</button></form><div id="msg" class="msg"></div><p><a href="./auth.html">Đăng ký / đăng nhập thành viên</a> · <a href="./hai-tac-store.html">Về cửa hàng</a></p></main><script type="module">import{createClient}from'https://esm.sh/@supabase/supabase-js@2';import{SUPABASE_URL,SUPABASE_ANON_KEY}from'./supabase-config.js';const sb=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);const m=document.querySelector('#msg');document.querySelector('#f').onsubmit=async e=>{e.preventDefault();const b=document.querySelector('button');b.disabled=true;try{const{data,error}=await sb.functions.invoke('admin-login',{body:{identifier:document.querySelector('#email').value,password:document.querySelector('#password').value}});if(error)throw error;if(data?.error)throw Error(data.error);if(!data?.session)throw Error('Không nhận được phiên đăng nhập.');const{error:se}=await sb.auth.setSession(data.session);if(se)throw se;location.href='./admin-panel.html'}catch(x){let message=x.message||'Không thể đăng nhập';try{if(x.context&&typeof x.context.json==='function'){const body=await x.context.json();if(body?.error)message=body.error;}}catch{}m.textContent=message;m.style.display='block'}finally{b.disabled=false}}</script></body></html>
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Đăng nhập quản trị | Hải Tặc Store 7S</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(ellipse at 80% 0,#263a61,#0b1020 55%);color:#f3f6ff;font:15px/1.55 system-ui;padding:20px}
+main{width:min(440px,100%);background:#151f33;border:1px solid #405174;border-radius:20px;padding:26px;box-shadow:0 25px 70px #0008}p{color:#aab8d1;font-size:13px}
+label{display:block;margin:14px 0 5px;font-size:12px;font-weight:850}input{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;background:#0c1425;border:1px solid #34445f;color:white}
+.check{display:flex;align-items:center;gap:8px;color:#c5d0e4;font-size:12px;margin-top:13px}.check input{width:auto}
+.btn{width:100%;padding:13px;margin-top:18px;background:#f6c453;color:#111827;border:0;border-radius:10px;font-weight:900;cursor:pointer}.btn:disabled{opacity:.6}
+.msg{display:none;margin-top:12px;padding:11px;background:#29364c;border-radius:9px;font-size:12px;white-space:pre-line}.msg.error{background:#482a35;color:#ffd9df}.msg.success{background:#1e3c35;color:#b7f3d6}a{color:#72d7e8}
+</style></head><body><main><h2>🛡️ Đăng nhập quản trị</h2><p>Khu vực dành riêng cho quản trị viên Hải Tặc Store 7S.</p>
+<form id="f" novalidate><label>EMAIL HOẶC TÊN ĐĂNG NHẬP</label><input id="identity" type="text" required autocomplete="username" placeholder="Email hoặc username">
+<label>MẬT KHẨU</label><input id="password" type="password" required autocomplete="current-password">
+<label class="check"><input id="remember" type="checkbox" checked> Ghi nhớ đăng nhập trên thiết bị này</label>
+<button class="btn" id="submit">Đăng nhập quản trị</button></form>
+<div id="msg" class="msg" role="status" aria-live="polite"></div>
+<p><a href="./auth.html">Đăng ký / đăng nhập thành viên</a> · <a href="./hai-tac-store.html">Về cửa hàng</a></p></main>
+<script type="module">
+import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
+import {SUPABASE_URL,SUPABASE_ANON_KEY} from './supabase-config.js';
+const $=id=>document.getElementById(id);
+function client(){return createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:$('remember').checked?localStorage:sessionStorage}})}
+function show(text,type='error'){$('msg').textContent=text;$('msg').className='msg '+type;$('msg').style.display='block'}
+$('f').onsubmit=async e=>{
+ e.preventDefault();const b=$('submit');b.disabled=true;$('msg').style.display='none';
+ try{
+  const sb=client();
+  const {data,error}=await sb.functions.invoke('admin-login',{body:{identifier:$('identity').value.trim(),password:$('password').value}});
+  if(error){let detail=error.message||'Không thể đăng nhập.';try{const body=await error.context?.json?.();if(body?.error)detail=body.error}catch{}throw new Error(detail)}
+  if(data?.error)throw new Error(data.error);
+  if(!data?.session?.access_token||!data?.session?.refresh_token)throw new Error('Máy chủ chưa trả về phiên đăng nhập hợp lệ.');
+  const {error:sessionError}=await sb.auth.setSession({access_token:data.session.access_token,refresh_token:data.session.refresh_token});
+  if(sessionError)throw sessionError;
+  show('Đăng nhập thành công. Đang mở bảng quản trị…','success');
+  location.href='./admin-panel.html';
+ }catch(err){show(err.message||'Không thể đăng nhập.');}finally{b.disabled=false}
+};
+</script></body></html>
