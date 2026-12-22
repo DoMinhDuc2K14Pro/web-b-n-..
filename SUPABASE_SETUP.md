@@ -14,9 +14,10 @@ Database đã được tạo. Các bảng `profiles`, `products`, `orders`, `ord
 Các Edge Function `admin-login` và `member-login` đã được deploy trên Supabase. Không cần tự deploy lại khi chỉ sử dụng website. Service/secret key được giữ ở phía máy chủ, không lưu trong GitHub.
 
 ## 4. Tài khoản quản trị
-Hai email `phamminhkhang2014@gmail.com` và `dangloan188@gmail.com` được allowlist trong trigger, tự nhận role `admin` khi tạo tài khoản. Người dùng phải xác minh email trước khi đăng nhập. Tên đăng nhập phải khác nhau.
+Hai email `phamminhkhang2014@gmail.com` và `dangloan188@gmail.com` được allowlist trong trigger, tự nhận role `admin` khi tạo tài khoản. Người dùng phải xác minh email trước khi đăng nhập. Mỗi tài khoản cần username riêng, không trùng nhau.
 
-## 5. Mở khóa thủ công sau 3 lần sai
+## 5. Mở khóa thủ công
+ sau 3 lần sai
 Supabase → Table Editor → `admin_login_guard`. Với email bị khóa, xóa dòng tương ứng hoặc đặt `failed_attempts=0`, `locked_at=NULL`. Chỉ người có quyền quản trị dự án Supabase mới làm được.
 
 ## Trang
