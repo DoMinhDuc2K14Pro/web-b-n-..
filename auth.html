@@ -90,6 +90,7 @@ button:focus-visible,.btn:focus-visible,.chip:focus-visible,.add:focus-visible,.
 }
 @media(prefers-reduced-motion:reduce){button::after,.btn::after,.chip::after,.add::after,.cart-fab::after,.contact-float::after,.card .detail::after,.nav button::after{animation:none!important}button,.btn,.chip,.add,.cart-fab,.contact-float,.card .detail,.nav button{transition:none}}
 </style>
+<meta name="robots" content="noindex,nofollow"><link rel="icon" type="image/svg+xml" href="./favicon.svg">
 </head>
 <body>
 <main>
@@ -154,6 +155,7 @@ function setMode(next) {
 function redirectUrl() {
   const url = new URL('./auth.html', window.location.href);
   url.searchParams.set('remember', $('remember').checked ? '1' : '0');
+  if (initialParams.get('next') === 'checkout') url.searchParams.set('next', 'checkout');
   return url.toString();
 }
 function startCooldown(seconds) {
@@ -256,7 +258,8 @@ $('form').onsubmit = async e => {
     });
     if (sessionError) throw sessionError;
     message('Đăng nhập thành công. Đang mở cửa hàng…', 'success');
-    window.location.href = './hai-tac-store.html';
+    const next = new URLSearchParams(window.location.search).get('next');
+    window.location.href = next === 'checkout' ? './hai-tac-store.html?checkout=1' : './hai-tac-store.html';
   } catch (err) {
     message(extractError(err), 'error');
   } finally {
