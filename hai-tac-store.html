@@ -156,6 +156,21 @@ button:focus-visible,.btn:focus-visible,.chip:focus-visible,.add:focus-visible,.
 .neon-frame.neon-frame-active{box-shadow:0 0 0 1px #48f1ff65,0 0 25px #48f1ff50,0 0 38px #b77bff23!important}
 @media(prefers-reduced-motion:reduce){.neon-frame::after{animation:none!important}}
 </style>
+
+<style id="fruit-image-gallery">
+.fruit-art{width:72px;height:72px;flex:0 0 72px;display:grid;place-items:center;position:relative;overflow:hidden;border:1px solid #4af5ff45;border-radius:16px;background:radial-gradient(circle at 50% 45%,#26466a99,#101a32 72%);box-shadow:inset 0 0 16px #48f1ff1c,0 0 14px #48f1ff18}
+.fruit-art img{width:100%;height:100%;object-fit:contain;padding:3px;filter:drop-shadow(0 0 9px #48f1ff55);transition:transform .25s ease,filter .25s ease}
+.card:hover .fruit-art img{transform:scale(1.1) rotate(-4deg);filter:drop-shadow(0 0 13px #48f1ff8a)}
+.fruit-fallback{display:none;font-size:29px}
+.fruit-art .fruit-fallback{display:none}
+.fruit-art.image-missing .fruit-fallback{display:block}
+.detail-fruit-host{display:flex;justify-content:center;margin:0 0 14px}
+.detail-fruit-art{width:112px;height:112px;border-radius:22px}
+.detail-fruit-art img{padding:5px;filter:drop-shadow(0 0 15px #48f1ff76)}
+@media(max-width:520px){.fruit-art{width:62px;height:62px;flex-basis:62px;border-radius:13px}.detail-fruit-art{width:100px;height:100px}}
+@media(prefers-reduced-motion:reduce){.fruit-art img{transition:none!important}}
+</style>
+
 </head>
 <body>
 <div class="top"><div class="wrap"><span>⚓ HaiTacStore7S · SHOP GAME & VẬT PHẨM</span><span>Thanh toán và giao dịch theo xác nhận của shop</span></div></div>
@@ -168,7 +183,7 @@ button:focus-visible,.btn:focus-visible,.chip:focus-visible,.add:focus-visible,.
 <div class="info neon-frame" id="guide"><div><h3>📌 Lưu ý khi đặt hàng</h3><p>Chọn sản phẩm → xem thông tin → thêm vào giỏ → sao chép đơn để gửi shop. Giá và tình trạng acc cần được shop xác nhận trước khi thanh toán.</p></div><a class="btn small" href="#catalog">Chọn sản phẩm</a></div>
 </div></section>
 </main>
-<footer><div class="wrap foot"><div><b>HaiTacStore7S</b><br>Trang tra cứu bảng giá và tạo đơn hàng.</div><div>Thông tin theo bảng giá viết tay do khách cung cấp · Một số mục cần xác nhận lại.</div></div><div class="wrap contact-footer">☎ Chủ shop: <a href="tel:0967395214">0967 395 214</a>　·　Nhóm Zalo: <a href="https://zalo.me/g/evhnhcq1an4gxanv68wa" target="_blank" rel="noopener noreferrer">Tham gia HaiTacStore7S</a><br><span class="footer-links"><a href="./faq.html">Câu hỏi thường gặp</a> · <a href="./terms.html">Điều khoản dịch vụ</a> · <a href="./privacy.html">Chính sách bảo mật</a> · <a href="./auth.html">Tài khoản</a></span></div></footer>
+<footer><div class="wrap foot"><div><b>HaiTacStore7S</b><br>Trang tra cứu bảng giá và tạo đơn hàng.</div><div>Thông tin theo bảng giá viết tay do khách cung cấp · Một số mục cần xác nhận lại.<br><small>Ảnh minh hoạ trái: <a href="https://bloxdex.gg/games/blox-fruits/wiki/blox-fruits" target="_blank" rel="noopener noreferrer">Blox Fruits Wiki trên Bloxdex</a>; hình ảnh thuộc chủ sở hữu tương ứng.</small></div></div><div class="wrap contact-footer">☎ Chủ shop: <a href="tel:0967395214">0967 395 214</a>　·　Nhóm Zalo: <a href="https://zalo.me/g/evhnhcq1an4gxanv68wa" target="_blank" rel="noopener noreferrer">Tham gia HaiTacStore7S</a><br><span class="footer-links"><a href="./faq.html">Câu hỏi thường gặp</a> · <a href="./terms.html">Điều khoản dịch vụ</a> · <a href="./privacy.html">Chính sách bảo mật</a> · <a href="./auth.html">Tài khoản</a></span></div></footer>
 <div class="contact-floats" aria-label="Liên hệ HaiTacStore7S">
 <a class="contact-float phone" href="tel:0967395214"><span>☎</span><span>GỌI CHỦ SHOP<b>0967 395 214</b></span></a>
 <a class="contact-float zalo" href="https://zalo.me/g/evhnhcq1an4gxanv68wa" target="_blank" rel="noopener noreferrer"><span>✦</span><span>NHÓM ZALO<b>Tham gia nhóm ngay</b></span></a>
@@ -191,7 +206,7 @@ button:focus-visible,.btn:focus-visible,.chip:focus-visible,.add:focus-visible,.
 <div class="history-box"><button class="btn ghost small" type="button" onclick="loadMyOrders()">📋 Xem đơn hàng của tôi</button><div id="myOrders" class="history-list"></div></div>
 <p class="note">Bạn cũng có thể sao chép nội dung đơn để gửi qua nhóm Zalo. Website chưa tích hợp thanh toán trực tuyến.</p>
 <div class="order-actions"><button class="btn ghost" onclick="copyOrder()">Sao chép đơn</button><button class="btn" onclick="copyAndOpenZalo()">Vào nhóm Zalo</button></div></aside>
-<div class="modal" id="modal" onclick="if(event.target===this)closeDetail()"><div class="dialog"><button class="x" onclick="closeDetail()">×</button><div class="modal-tag" id="dcat"></div><h2 id="dname"></h2><p id="ddesc"></p><div class="modal-price" id="dprice"></div><div class="facts"><div><span>NHÓM</span><b id="dgroup"></b></div><div><span>GIÁ / QUY CÁCH</span><b id="dunit"></b></div></div><p id="dextra"></p><div class="dialog-actions"><button class="btn" id="dadd">＋ Thêm vào giỏ</button><button class="btn ghost" onclick="closeDetail()">Đóng</button></div></div></div>
+<div class="modal" id="modal" onclick="if(event.target===this)closeDetail()"><div class="dialog"><button class="x" onclick="closeDetail()">×</button><div class="detail-fruit-host" id="detailFruitArt" hidden></div><div class="modal-tag" id="dcat"></div><h2 id="dname"></h2><p id="ddesc"></p><div class="modal-price" id="dprice"></div><div class="facts"><div><span>NHÓM</span><b id="dgroup"></b></div><div><span>GIÁ / QUY CÁCH</span><b id="dunit"></b></div></div><p id="dextra"></p><div class="dialog-actions"><button class="btn" id="dadd">＋ Thêm vào giỏ</button><button class="btn ghost" onclick="closeDetail()">Đóng</button></div></div></div>
 <div class="toast" id="toast"></div>
 <script>
 let products = [
@@ -248,11 +263,39 @@ let active="Tất cả",cart=(()=>{try{return JSON.parse(localStorage.getItem(CA
 function saveCart(){try{localStorage.setItem(CART_KEY,JSON.stringify(cart))}catch(e){console.warn("Không lưu được giỏ hàng",e)}}
 function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))}
 const fmt=n=>new Intl.NumberFormat("vi-VN").format(n)+"đ";
+const FRUIT_ART = Object.freeze({
+ "buddha":"https://bloxdex.gg/media/e/17907/26e935b852e117fe-128.webp",
+ "portal":"https://bloxdex.gg/media/e/17924/7718b2c819a318eb-512.webp",
+ "shadow":"https://bloxdex.gg/media/e/17927/3bb1e0f81adda17c-128.webp",
+ "blizzard":"https://bloxdex.gg/media/e/17930/48a5c4e4545347c4-128.webp",
+ "dough":"https://bloxdex.gg/media/e/17915/f8e5c8172aa27d49-512.webp",
+ "gas":"https://bloxdex.gg/media/e/17941/20b26681dda188c5-128.webp",
+ "t-rex":"https://bloxdex.gg/media/e/17946/2a0e795cea532430-128.webp",
+ "mammoth":"https://bloxdex.gg/media/e/17947/65f78ad6876e60b0-128.webp",
+ "lightning":"https://bloxdex.gg/media/e/17909/2d132998c507a0cd-128.webp",
+ "venom":"https://bloxdex.gg/media/e/17919/715296ee9302685d-512.webp",
+ "yeti":"https://bloxdex.gg/media/e/17943/f194c42a01e10e88-512.webp",
+ "kitsune":"https://bloxdex.gg/media/e/17938/be07ec067c6f44dd-512.webp",
+ "magnet":"https://bloxdex.gg/media/e/17948/896b3a0f6578535a-512.webp"
+});
+function fruitArtKey(p){
+ const key=String(p.n||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().trim();
+ if(key==="loi")return "lightning";
+ if(key.startsWith("venom"))return "venom";
+ return key;
+}
+function fruitVisual(p,large=false){
+ if(p.c!=="Trái")return '<span class="emoji">'+escapeHTML(p.e||"🎮")+'</span>';
+ const src=FRUIT_ART[fruitArtKey(p)];
+ if(!src)return '<span class="emoji">'+escapeHTML(p.e||"🍈")+'</span>';
+ const cls=large?"fruit-art detail-fruit-art":"fruit-art";
+ return '<div class="'+cls+'"><span class="fruit-fallback">'+escapeHTML(p.e||"🍈")+'</span><img src="'+src+'" alt="Biểu tượng trái '+escapeHTML(p.n)+' trong Blox Fruits" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display=\'none\';this.parentElement.classList.add(\'image-missing\')"></div>';
+}
 const $=id=>document.getElementById(id);
 function toast(t){$("toast").textContent=t;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),1900)}
 function renderFilters(){$("filters").innerHTML=categories.map(c=>'<button class="chip '+(c===active?'active':'')+'" data-cat="'+c+'">'+c+'</button>').join("");$("filters").querySelectorAll("button").forEach(b=>b.onclick=()=>{active=b.dataset.cat;renderFilters();renderGrid()})}
-function renderGrid(){let q=$("search").value.toLocaleLowerCase("vi");let list=products.filter(p=>(active==="Tất cả"||p.c===active)&&(p.n+" "+p.c+" "+p.d).toLocaleLowerCase("vi").includes(q));$("productCount").textContent=products.length;$("grid").innerHTML=list.length?list.map(p=>'<article class="card neon-frame"><div class="card-top"><span class="emoji">'+p.e+'</span><span class="tag">'+p.c+'</span></div><h3>'+p.n+'</h3><div class="desc">'+p.d+'</div><button class="detail" onclick="openDetail('+p.id+')">Xem mô tả và giá chi tiết →</button><div class="price-row"><div class="price">'+fmt(p.p)+'<small>'+p.u+'</small></div><button class="add" onclick="add('+p.id+')">＋ Thêm</button></div></article>').join(""):'<div class="empty">Không tìm thấy sản phẩm. Hãy thử từ khoá khác.</div>'}
-function openDetail(id){let p=products.find(x=>x.id===id);if(!p)return;detailId=id;$("dcat").textContent=p.c;$("dname").textContent=p.n;$("ddesc").textContent=p.d;$("dprice").textContent=fmt(p.p);$("dgroup").textContent=p.c;$("dunit").textContent=p.u;$("dextra").textContent=p.x;$("modal").classList.add("open");$("dadd").onclick=()=>{add(id);closeDetail()}}
+function renderGrid(){let q=$("search").value.toLocaleLowerCase("vi");let list=products.filter(p=>(active==="Tất cả"||p.c===active)&&(p.n+" "+p.c+" "+p.d).toLocaleLowerCase("vi").includes(q));$("productCount").textContent=products.length;$("grid").innerHTML=list.length?list.map(p=>'<article class="card neon-frame"><div class="card-top">'+fruitVisual(p)+'<span class="tag">'+escapeHTML(p.c)+'</span></div><h3>'+escapeHTML(p.n)+'</h3><div class="desc">'+escapeHTML(p.d)+'</div><button class="detail" onclick="openDetail('+Number(p.id)+')">Xem mô tả và giá chi tiết →</button><div class="price-row"><div class="price">'+fmt(Number(p.p))+'<small>'+escapeHTML(p.u)+'</small></div><button class="add" onclick="add('+Number(p.id)+')">＋ Thêm</button></div></article>').join(""):'<div class="empty">Không tìm thấy sản phẩm. Hãy thử từ khoá khác.</div>'}
+function openDetail(id){let p=products.find(x=>x.id===id);if(!p)return;detailId=id;const art=$("detailFruitArt");art.innerHTML=p.c==="Trái"?fruitVisual(p,true):"";art.hidden=p.c!=="Trái";$("dcat").textContent=p.c;$("dname").textContent=p.n;$("ddesc").textContent=p.d;$("dprice").textContent=fmt(p.p);$("dgroup").textContent=p.c;$("dunit").textContent=p.u;$("dextra").textContent=p.x;$("modal").classList.add("open");$("dadd").onclick=()=>{add(id);closeDetail()}}
 function closeDetail(){$("modal").classList.remove("open")}
 function add(id){if((cart[id]||0)>=50){toast("Mỗi sản phẩm tối đa 50 đơn vị");return}cart[id]=(cart[id]||0)+1;saveCart();renderCart();toast("Đã thêm vào giỏ hàng")}
 function change(id,n){cart[id]=(cart[id]||0)+n;if(cart[id]>50){toast("Mỗi sản phẩm tối đa 50 đơn vị");cart[id]=50}if(cart[id]<=0)delete cart[id];saveCart();renderCart()}
