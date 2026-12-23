@@ -249,20 +249,21 @@ async function submitOrder(){
  const arr=products.filter(p=>cart[p.id]),result=$("orderResult"),btn=$("submitOrderBtn");
  const show=(msg,error=false)=>{result.hidden=false;result.className="order-result"+(error?" error":"");result.textContent=msg};
  if(!arr.length){show("Giỏ hàng đang trống. Hãy chọn sản phẩm trước.",true);return}
- const name=$("customerName").value.trim(),game=$("gameUsername").value.trim(),phone=$("customerPhone").value.trim(),extra=$("customerNote").value.trim();
- if(!name||!game||!phone){show("Bạn cần điền tên người nhận, tên nhân vật/ID game và số điện thoại hoặc Zalo.",true);return}
- if(!/^[0-9+().\-\s]{8,25}$/.test(phone)){show("Số điện thoại/Zalo chưa đúng định dạng. Hãy kiểm tra lại.",true);return}
  if(!window.storeSupabase||!window.storeCatalogReady){show("Chưa tải được bảng giá trực tuyến. Hãy tải lại trang rồi thử lại.",true);return}
- btn.disabled=true;btn.textContent="Đang gửi đơn…";
+ btn.disabled=true;btn.textContent="Đang kiểm tra tài khoản…";
  try{
   const {data:{session},error:sessionError}=await window.storeSupabase.auth.getSession();
   if(sessionError)throw sessionError;
-  if(!session){show("Bạn cần đăng nhập trước khi gửi đơn. Giỏ hàng đã được lưu trên thiết bị này.");location.href="./auth.html?next=checkout";return}
-  const customerNote=["Tên người nhận: "+name,"Tên nhân vật / User ID game: "+game,"Số điện thoại / Zalo: "+phone,extra?"Ghi chú: "+extra:""].filter(Boolean).join("\n");
+  if(!session){show("Bạn cần đăng nhập để gửi đơn. Giỏ hàng đã được lưu; sau khi đăng nhập, cửa hàng sẽ mở lại giỏ hàng.");location.href="./auth.html?next=checkout";return}
+  const name=$("customerName").value.trim(),game=$("gameUsername").value.trim(),phone=$("customerPhone").value.trim(),extra=$("customerNote").value.trim();
+  if(!name||!game||!phone){show("Bạn cần điền tên người nhận, tên nhân vật/ID game và số điện thoại hoặc Zalo.",true);return}
+  if(!/^[0-9+().\\-\\s]{8,25}$/.test(phone)){show("Số điện thoại/Zalo chưa đúng định dạng. Hãy kiểm tra lại.",true);return}
+  btn.textContent="Đang gửi đơn…";
+  const customerNote=["Tên người nhận: "+name,"Tên nhân vật / User ID game: "+game,"Số điện thoại / Zalo: "+phone,extra?"Ghi chú: "+extra:""].filter(Boolean).join("\\n");
   const {data,error}=await window.storeSupabase.rpc("create_order",{p_items:arr.map(p=>({product_id:Number(p.id),quantity:Number(cart[p.id])})),p_customer_note:customerNote});
   if(error)throw error;
   cart={};saveCart();renderCart();
-  show("Đã nhận đơn thành công!\nMã đơn: "+data+"\nShop sẽ kiểm tra và cập nhật trạng thái. Bạn có thể xem trong mục “Đơn hàng của tôi”.");
+  show("Đã nhận đơn thành công!\\nMã đơn: "+data+"\\nShop sẽ kiểm tra và cập nhật trạng thái. Bạn có thể xem trong mục “Đơn hàng của tôi”.");
   ["customerName","gameUsername","customerPhone","customerNote"].forEach(id=>$(id).value="");
   await loadMyOrders();
  }catch(error){show(error?.message||"Chưa gửi được đơn. Vui lòng thử lại hoặc liên hệ shop.",true)}
