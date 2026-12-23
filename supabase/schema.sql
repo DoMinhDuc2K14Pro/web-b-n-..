@@ -241,3 +241,48 @@ on conflict do nothing;
 -- Admins can manage member profile status. Role changes remain a manual SQL operation.
 drop policy if exists "admin manage profiles" on public.profiles;
 create policy "admin manage profiles" on public.profiles for all to authenticated using(public.is_admin()) with check(public.is_admin());
+
+
+-- Internal rate limit for public username-only member registration.
+-- The table is private to the service role; no browser role can access it.
+create table if not exists public.member_registration_limits (
+  ip_hash text primary key check (ip_hash ~ '^[a-f0-9]{64}$'),
+  window_started_at timestamptz not null default now(),
+  attempts integer not null default 0 check (attempts >= 0),
+  updated_at timestamptz not null default now()
+);
+alter table public.member_registration_limits enable row level security;
+revoke all on table public.member_registration_limits from public, anon, authenticated;
+grant all on table public.member_registration_limits to service_role;
+
+create or replace function public.consume_member_registration_attempt(p_ip_hash text)
+returns boolean
+language plpgsql
+security invoker
+set search_path = public
+as $$
+declare
+  v_attempts integer;
+begin
+  if p_ip_hash is null or p_ip_hash !~ '^[a-f0-9]{64}$' then
+    return false;
+  end if;
+  insert into public.member_registration_limits(ip_hash, window_started_at, attempts, updated_at)
+  values (p_ip_hash, now(), 1, now())
+  on conflict (ip_hash) do update
+  set
+    attempts = case
+      when public.member_registration_limits.window_started_at < now() - interval '1 hour' then 1
+      else public.member_registration_limits.attempts + 1
+    end,
+    window_started_at = case
+      when public.member_registration_limits.window_started_at < now() - interval '1 hour' then now()
+      else public.member_registration_limits.window_started_at
+    end,
+    updated_at = now()
+  returning attempts into v_attempts;
+  return v_attempts <= 5;
+end;
+$$;
+revoke all on function public.consume_member_registration_attempt(text) from public, anon, authenticated;
+grant execute on function public.consume_member_registration_attempt(text) to service_role;
