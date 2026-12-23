@@ -16,6 +16,14 @@ Các Edge Function `admin-login` và `member-login` đã được deploy trên S
 ## 4. Tài khoản quản trị
 Hai email `phamminhkhang2014@gmail.com` và `dangloan188@gmail.com` được allowlist trong trigger, tự nhận role `admin` khi tạo tài khoản. Người dùng phải xác minh email trước khi đăng nhập. Mỗi tài khoản cần username riêng, không trùng nhau.
 
+## 4A. Đăng ký thành viên không cần email
+- Thành viên tạo tài khoản bằng họ tên, tên đăng nhập và mật khẩu; không cần nhập email hoặc xác minh email.
+- Hàm Edge Function `member-register` tạo tài khoản Supabase Auth ở phía máy chủ. Để Supabase Auth hoạt động mà không thu email người dùng, backend dùng một địa chỉ nội bộ thuộc miền `.invalid`; đây không phải địa chỉ email liên hệ và không nhận thư.
+- Người dùng đăng nhập bằng tên đăng nhập hoặc email cũ. Các tài khoản email đã có vẫn tiếp tục hoạt động.
+- Giới hạn đăng ký: tối đa 5 lần mỗi địa chỉ mạng trong một giờ, dùng mã băm địa chỉ mạng; bảng giới hạn không cấp quyền đọc/ghi cho `anon` hoặc `authenticated`.
+- Tài khoản mới không có email khôi phục. Khi quên mật khẩu, người dùng cần liên hệ quản trị viên để được hỗ trợ. Không thể tự gửi liên kết đặt lại mật khẩu cho tài khoản không có email.
+- Tài khoản quản trị vẫn được tạo qua luồng mời quản trị riêng, không qua biểu mẫu đăng ký thành viên.
+
 ## 5. Mở khóa thủ công
  sau 3 lần sai
 Supabase → Table Editor → `admin_login_guard`. Với email bị khóa, xóa dòng tương ứng hoặc đặt `failed_attempts=0`, `locked_at=NULL`. Chỉ người có quyền quản trị dự án Supabase mới làm được.
