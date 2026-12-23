@@ -31,3 +31,19 @@ Website giới thiệu thực đơn và hỗ trợ ghi nhận đơn hàng cho c�
 - Nhóm Zalo: https://zalo.me/g/tdfhni023
 - Hotline: 0973 449 270
 - Địa chỉ theo menu: Số nhà 12, ngõ 62, ngách 39 Trần Quý Cáp, Hà Nội.
+
+
+## HaiTacStore7S (cửa hàng game)
+- Trang cửa hàng: `hai-tac-store.html`.
+- Tài khoản khách: `auth.html`; quản trị: `admin-login.html` và `admin-panel.html`.
+- Trang hỗ trợ: `faq.html`, `terms.html`, `privacy.html`, `404.html`.
+- Khách chọn món, nhập thông tin liên hệ và User ID game, đăng nhập rồi gửi đơn. Hàm Supabase `create_order` kiểm tra sản phẩm còn hoạt động và tính lại giá từ cơ sở dữ liệu.
+- Khách có thể xem 20 đơn gần nhất của tài khoản trong giỏ hàng. Quản trị xem ghi chú khách và cập nhật trạng thái trong bảng điều khiển.
+- Giỏ hàng được lưu trên thiết bị bằng localStorage. Dữ liệu đơn hàng được lưu trên Supabase; không lưu mật khẩu game hoặc mã OTP vào ghi chú đơn.
+- Website chưa có cổng thanh toán trực tuyến. Shop cần xác nhận đơn và hướng dẫn thanh toán riêng.
+- Không đưa Supabase service-role/secret key vào mã trình duyệt. Chỉ dùng publishable key ở `supabase-config.js`.
+
+Lưu ý triển khai:
+- GitHub Pages của repo đang có một website cũ ở `index.html`; trang HaiTacStore7S được mở bằng `/hai-tac-store.html`. Không thay index gốc để tránh ghi đè website còn lại.
+- Khi đổi tên repo hoặc domain, cần cập nhật canonical URL, Open Graph URL, sitemap và URL redirect trong Supabase Auth.
+- Trước khi dùng thật, hãy thử: đăng ký/xác minh email, đăng nhập, gửi một đơn thử, kiểm tra đơn trong Admin, cập nhật trạng thái và kiểm tra lịch sử đơn phía khách.
