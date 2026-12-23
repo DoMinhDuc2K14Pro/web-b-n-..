@@ -279,8 +279,8 @@ const FRUIT_ART = Object.freeze({
  "magnet":"https://bloxdex.gg/media/e/17948/896b3a0f6578535a-512.webp"
 });
 function fruitArtKey(p){
- const key=String(p.n||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().trim();
- if(key==="loi")return "lightning";
+ const key=String(p.n||"").toLowerCase().trim();
+ if(key==="lôi"||key==="loi")return "lightning";
  if(key.startsWith("venom"))return "venom";
  return key;
 }
