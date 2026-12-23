@@ -5,7 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#111827">
 <title>HaiTacStore7S | Bảng giá game</title>
-<meta name="description" content="Bảng giá dịch vụ và vật phẩm game HaiTacStore7S. Tra cứu, xem chi tiết và tạo đơn hàng nhanh.">
+<meta name="description" content="HaiTacStore7S - bảng giá vật phẩm và dịch vụ game. Tìm kiếm sản phẩm, xem chi tiết, đặt đơn trực tuyến và theo dõi trạng thái đơn hàng.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://dominhduc2k14pro.github.io/web-b-n-../hai-tac-store.html">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg"><link rel="manifest" href="./site.webmanifest">
+<meta property="og:type" content="website"><meta property="og:locale" content="vi_VN"><meta property="og:site_name" content="HaiTacStore7S">
+<meta property="og:title" content="HaiTacStore7S | Game Items & Services"><meta property="og:description" content="Khám phá bảng giá, chọn vật phẩm hoặc dịch vụ game và gửi đơn trực tuyến tới HaiTacStore7S.">
+<meta property="og:url" content="https://dominhduc2k14pro.github.io/web-b-n-../hai-tac-store.html">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="HaiTacStore7S"><meta name="twitter:description" content="Bảng giá vật phẩm game, dịch vụ, giỏ hàng và theo dõi đơn.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"OnlineStore","name":"HaiTacStore7S","url":"https://dominhduc2k14pro.github.io/web-b-n-../hai-tac-store.html","description":"Cửa hàng trực tuyến giới thiệu bảng giá vật phẩm và dịch vụ game.","telephone":"+84967395214","sameAs":["https://zalo.me/g/evhnhcq1an4gxanv68wa"]}</script>
 <style>
 :root{--bg:#0b1020;--panel:#121a2d;--panel2:#18233a;--line:#293754;--text:#f3f6ff;--muted:#9eabc5;--gold:#f6c453;--cyan:#72d7e8;--green:#5ed19a;--red:#ff857e}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#23375d 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.6 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
@@ -77,7 +85,7 @@ footer{border-color:#34446d!important;background:#080d1c}
 .contact-float.zalo{border-color:#b77bff9c;box-shadow:0 0 14px #b77bff38,0 8px 22px #0008}
 .contact-float.zalo>span:first-child{color:#d2a5ff;text-shadow:0 0 12px #b77bff}
 .contact-footer{padding:16px 0 0;margin-top:12px;border-top:1px solid #33456f;color:#b9c9e9;font-size:13px}
-.contact-footer a{color:#72f3ff;text-decoration:none;font-weight:800}
+.contact-footer a{color:#72f3ff;text-decoration:none;font-weight:800}.footer-links{display:inline-block;margin-top:8px;font-size:11px}.footer-links a{margin-right:7px}
 @media(max-width:520px){.contact-floats{left:10px;bottom:12px;gap:6px}.contact-float{min-width:0;padding:7px 10px;font-size:9px;border-radius:11px}.contact-float>span:first-child{font-size:16px}.contact-float b{font-size:10px}.cart-fab{right:10px;bottom:12px;padding:11px 13px}.hero-card{padding:20px}.card:before{font-size:12px}}
 </style>
 <style id="neon-interaction">
@@ -226,9 +234,9 @@ function renderFilters(){$("filters").innerHTML=categories.map(c=>'<button class
 function renderGrid(){let q=$("search").value.toLocaleLowerCase("vi");let list=products.filter(p=>(active==="Tất cả"||p.c===active)&&(p.n+" "+p.c+" "+p.d).toLocaleLowerCase("vi").includes(q));$("productCount").textContent=products.length;$("grid").innerHTML=list.length?list.map(p=>'<article class="card"><div class="card-top"><span class="emoji">'+p.e+'</span><span class="tag">'+p.c+'</span></div><h3>'+p.n+'</h3><div class="desc">'+p.d+'</div><button class="detail" onclick="openDetail('+p.id+')">Xem mô tả và giá chi tiết →</button><div class="price-row"><div class="price">'+fmt(p.p)+'<small>'+p.u+'</small></div><button class="add" onclick="add('+p.id+')">＋ Thêm</button></div></article>').join(""):'<div class="empty">Không tìm thấy sản phẩm. Hãy thử từ khoá khác.</div>'}
 function openDetail(id){let p=products.find(x=>x.id===id);if(!p)return;detailId=id;$("dcat").textContent=p.c;$("dname").textContent=p.n;$("ddesc").textContent=p.d;$("dprice").textContent=fmt(p.p);$("dgroup").textContent=p.c;$("dunit").textContent=p.u;$("dextra").textContent=p.x;$("modal").classList.add("open");$("dadd").onclick=()=>{add(id);closeDetail()}}
 function closeDetail(){$("modal").classList.remove("open")}
-function add(id){cart[id]=(cart[id]||0)+1;saveCart();renderCart();toast("Đã thêm vào giỏ hàng")}
-function change(id,n){cart[id]=(cart[id]||0)+n;if(cart[id]<=0)delete cart[id];saveCart();renderCart()}
-function renderCart(){let arr=products.filter(p=>cart[p.id]);$("count").textContent=arr.reduce((s,p)=>s+cart[p.id],0);$("sum").textContent=fmt(arr.reduce((s,p)=>s+p.p*cart[p.id],0));$("items").innerHTML=arr.length?arr.map(p=>'<div class="cart-item"><div><b>'+p.n+'</b><small>'+fmt(p.p)+' × '+cart[p.id]+'</small></div><div class="qty"><button onclick="change('+p.id+',-1)">−</button><b>'+cart[p.id]+'</b><button onclick="change('+p.id+',1)">＋</button></div></div>').join(""):'<p class="note">Giỏ hàng đang trống. Chọn món trong bảng giá nhé.</p>'}
+function add(id){if((cart[id]||0)>=50){toast("Mỗi sản phẩm tối đa 50 đơn vị");return}cart[id]=(cart[id]||0)+1;saveCart();renderCart();toast("Đã thêm vào giỏ hàng")}
+function change(id,n){cart[id]=(cart[id]||0)+n;if(cart[id]>50){toast("Mỗi sản phẩm tối đa 50 đơn vị");cart[id]=50}if(cart[id]<=0)delete cart[id];saveCart();renderCart()}
+function renderCart(){let arr=products.filter(p=>cart[p.id]);$("count").textContent=arr.reduce((s,p)=>s+cart[p.id],0);$("sum").textContent=fmt(arr.reduce((s,p)=>s+p.p*cart[p.id],0));$("items").innerHTML=arr.length?arr.map(p=>'<div class="cart-item"><div><b>'+escapeHTML(p.n)+'</b><small>'+fmt(p.p)+' × '+cart[p.id]+'</small></div><div class="qty"><button onclick="change('+p.id+',-1)">−</button><b>'+cart[p.id]+'</b><button onclick="change('+p.id+',1)">＋</button></div></div>').join(""):'<p class="note">Giỏ hàng đang trống. Chọn món trong bảng giá nhé.</p>'}
 function openCart(){$("drawer").classList.add("open")}function closeCart(){$("drawer").classList.remove("open")}
 function orderText(){
  let arr=products.filter(p=>cart[p.id]);if(!arr.length)return "";
@@ -236,7 +244,7 @@ function orderText(){
  return ["ĐƠN HÀNG HaiTacStore7S","Tên khách: "+(name||"Chưa điền"),"Tên nhân vật / ID game: "+(game||"Chưa điền"),"Điện thoại / Zalo: "+(phone||"Chưa điền"),...arr.map(p=>"- "+p.n+" × "+cart[p.id]),"Tổng tạm tính: "+$("sum").textContent,"Ghi chú: "+(note||"Không có"),"Vui lòng xác nhận đơn và cách thanh toán với shop."].join("\n");
 }
 function copyOrder(){let val=orderText();if(!val){toast("Bạn chưa chọn sản phẩm");return}if(navigator.clipboard?.writeText){navigator.clipboard.writeText(val).then(()=>toast("Đã sao chép nội dung đơn")).catch(()=>fallback(val))}else fallback(val)}
-function copyAndOpenZalo(){let val=orderText();if(!val){toast("Bạn chưa chọn sản phẩm");return}const open=()=>window.open("https://zalo.me/g/evhnhcq1an4gxanv68wa","_blank","noopener");if(navigator.clipboard?.writeText){navigator.clipboard.writeText(val).then(()=>{toast("Đã sao chép đơn. Hãy dán vào nhóm Zalo.");open()}).catch(()=>{fallback(val);open()})}else{fallback(val);open()}}
+function copyAndOpenZalo(){let val=orderText();if(!val){toast("Bạn chưa chọn sản phẩm");return}window.open("https://zalo.me/g/evhnhcq1an4gxanv68wa","_blank","noopener");if(navigator.clipboard?.writeText){navigator.clipboard.writeText(val).then(()=>toast("Đã sao chép đơn. Hãy dán vào nhóm Zalo.")).catch(()=>fallback(val))}else fallback(val)}
 async function submitOrder(){
  const arr=products.filter(p=>cart[p.id]),result=$("orderResult"),btn=$("submitOrderBtn");
  const show=(msg,error=false)=>{result.hidden=false;result.className="order-result"+(error?" error":"");result.textContent=msg};
