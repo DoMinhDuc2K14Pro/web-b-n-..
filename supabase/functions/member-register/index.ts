@@ -12,7 +12,7 @@ Deno.serve(async (req: Request) => {
   try {
     const b = await req.json();
     const username = typeof b.username==="string" ? b.username.trim().toLowerCase() : "";
-    const full_name = typeof b.full_name==="string" ? b.full_name.replace(/[\u0000-\u001f\u007f]/g,"").trim().slice(0,80) : "";
+    const full_name = typeof b.full_name==="string" ? b.full_name.replace(/[\x00-\x1f\x7f]/g,"").trim().slice(0,80) : "";
     const password = typeof b.password==="string" ? b.password : "";
     if (!/^[a-z0-9_]{3,24}$/.test(username)) return out({error:"Tên đăng nhập cần 3–24 ký tự a-z, số hoặc _."},400);
     if (["admin","administrator","support","root","system","owner"].includes(username)) return out({error:"Tên đăng nhập này không được phép sử dụng."},400);
