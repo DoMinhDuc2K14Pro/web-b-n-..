@@ -225,8 +225,11 @@ $('form').onsubmit = async e => {
       const { data: loginData, error: loginError } = await supabase.functions.invoke('member-login', {
         body: { identifier: username, password }
       });
-      if (loginError) throw new Error('Tài khoản đã được tạo. Hãy chuyển sang Đăng nhập bằng tên đăng nhập của bạn.');
-      if (loginData?.error) throw new Error(loginData.error);
+      if (loginError || loginData?.error) {
+        setMode('login');
+        $('identity').value = username;
+        throw new Error('Tài khoản đã được tạo. Hãy đăng nhập bằng tên đăng nhập này và mật khẩu vừa đặt.');
+      }
       if (!loginData?.session?.access_token || !loginData?.session?.refresh_token) {
         throw new Error('Tài khoản đã được tạo. Hãy đăng nhập bằng tên đăng nhập và mật khẩu vừa đặt.');
       }
@@ -234,7 +237,11 @@ $('form').onsubmit = async e => {
         access_token: loginData.session.access_token,
         refresh_token: loginData.session.refresh_token
       });
-      if (sessionError) throw sessionError;
+      if (sessionError) {
+        setMode('login');
+        $('identity').value = username;
+        throw new Error('Tài khoản đã được tạo. Hãy đăng nhập bằng tên đăng nhập và mật khẩu vừa đặt.');
+      }
 
       message('Đăng ký thành công! Đang mở cửa hàng…', 'success');
       const next = new URLSearchParams(window.location.search).get('next');
@@ -321,7 +328,7 @@ $('forgot').onclick = async e => {
   if (hash.get('error_description')) {
     message(decodeURIComponent(hash.get('error_description').replace(/\+/g,' ')), 'error');
   } else if (session?.user) {
-    message('Email đã xác minh hoặc phiên đăng nhập đã được khôi phục. Bạn có thể chuyển sang đăng nhập.', 'success');
+    message('Phiên đăng nhập đã được khôi phục. Bạn có thể tiếp tục vào cửa hàng.', 'success');
   }
 })();
 </script>
