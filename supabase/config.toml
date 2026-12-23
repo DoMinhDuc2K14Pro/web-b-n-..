@@ -2,3 +2,6 @@ project_id = "hai-tac-store-7s"
 
 [functions.admin-login]
 verify_jwt = false
+
+[functions.member-register]
+verify_jwt = false
