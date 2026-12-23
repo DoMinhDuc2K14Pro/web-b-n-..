@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#111827">
-<title>Hải Tặc Store 7S | Bảng giá game</title>
-<meta name="description" content="Bảng giá dịch vụ và vật phẩm game Hải Tặc Store 7S. Tra cứu, xem chi tiết và tạo đơn hàng nhanh.">
+<title>HaiTacStore7S | Bảng giá game</title>
+<meta name="description" content="Bảng giá dịch vụ và vật phẩm game HaiTacStore7S. Tra cứu, xem chi tiết và tạo đơn hàng nhanh.">
 <style>
 :root{--bg:#0b1020;--panel:#121a2d;--panel2:#18233a;--line:#293754;--text:#f3f6ff;--muted:#9eabc5;--gold:#f6c453;--cyan:#72d7e8;--green:#5ed19a;--red:#ff857e}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#23375d 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.6 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
@@ -109,18 +109,18 @@ button:focus-visible,.btn:focus-visible,.chip:focus-visible,.add:focus-visible,.
 </style>
 </head>
 <body>
-<div class="top"><div class="wrap"><span>⚓ HẢI TẶC STORE 7S · SHOP GAME & VẬT PHẨM</span><span>Thanh toán và giao dịch theo xác nhận của shop</span></div></div>
-<header><div class="wrap nav"><a class="brand" href="#"><div class="logo">☠</div><div><b>HẢI TẶC STORE 7S</b><small>GAME ITEMS · SERVICES</small></div></a><nav class="navlinks"><a href="#home">Trang chủ</a><a href="#catalog">Bảng giá</a><a href="#guide">Hướng dẫn</a><a href="./auth.html">Tài khoản</a></nav><div style="display:flex;gap:7px"><a href="./auth.html" class="btn small ghost">Đăng nhập</a><a href="./admin-login.html" class="btn small">Admin</a></div></div></header>
+<div class="top"><div class="wrap"><span>⚓ HaiTacStore7S · SHOP GAME & VẬT PHẨM</span><span>Thanh toán và giao dịch theo xác nhận của shop</span></div></div>
+<header><div class="wrap nav"><a class="brand" href="#"><div class="logo">☠</div><div><b>HaiTacStore7S</b><small>GAME ITEMS · SERVICES</small></div></a><nav class="navlinks"><a href="#home">Trang chủ</a><a href="#catalog">Bảng giá</a><a href="#guide">Hướng dẫn</a><a href="./auth.html">Tài khoản</a></nav><div style="display:flex;gap:7px"><a href="./auth.html" class="btn small ghost">Đăng nhập</a><a href="./admin-login.html" class="btn small">Admin</a></div></div></header>
 <main>
 <section class="hero" id="home"><div class="wrap hero-grid"><div><div class="eyebrow">⚡ SHOP GAME · CẬP NHẬT GIÁ</div><h1>Chọn đồ xịn.<br><span>Ra khơi ngay.</span></h1><p>Tra cứu bảng giá dịch vụ, kiếm, trái, súng, trang bị và các hoạt động trong game. Bấm vào từng món để xem mô tả, giá và quy cách trước khi tạo đơn.</p><div class="hero-cta"><a class="btn" href="#catalog">Khám phá bảng giá ↗</a><button class="btn ghost" onclick="openCart()">🛒 Xem giỏ hàng</button></div></div>
-<div class="hero-card"><small>HẢI TẶC STORE 7S</small><h2>Kho đồ dành cho<br>hành trình của bạn</h2><p>Giao diện tối, dễ nhìn trên điện thoại. Giá niêm yết rõ ràng, sản phẩm có chi tiết riêng.</p><div class="quick"><div><b>⚔️ Kiếm</b><span>Danh mục vũ khí</span></div><div><b>🍈 Trái</b><span>Danh mục trái ác quỷ</span></div><div><b>🔫 Súng</b><span>Trang bị chiến đấu</span></div><div><b>🧭 Dịch vụ</b><span>Cày thuê & hoạt động</span></div></div></div></div></section>
+<div class="hero-card"><small>HaiTacStore7S</small><h2>Kho đồ dành cho<br>hành trình của bạn</h2><p>Giao diện tối, dễ nhìn trên điện thoại. Giá niêm yết rõ ràng, sản phẩm có chi tiết riêng.</p><div class="quick"><div><b>⚔️ Kiếm</b><span>Danh mục vũ khí</span></div><div><b>🍈 Trái</b><span>Danh mục trái ác quỷ</span></div><div><b>🔫 Súng</b><span>Trang bị chiến đấu</span></div><div><b>🧭 Dịch vụ</b><span>Cày thuê & hoạt động</span></div></div></div></div></section>
 <div class="wrap"><div class="stats"><div class="stat"><b id="productCount">0</b><span>SẢN PHẨM / DỊCH VỤ</span></div><div class="stat"><b>24/7</b><span>TRA CỨU BẢNG GIÁ</span></div><div class="stat"><b>1 chạm</b><span>XEM CHI TIẾT</span></div><div class="stat"><b>Đơn nhanh</b><span>TẠO ĐƠN TRONG GIỎ</span></div></div></div>
-<section class="catalog" id="catalog"><div class="wrap"><div class="section-head"><div><div class="eyebrow">DANH MỤC CỬA HÀNG</div><h2>Bảng giá Hải Tặc Store 7S</h2><p>Giá lấy theo ghi chú bạn gửi; những dòng chữ khó đọc được đánh dấu để kiểm tra lại.</p></div><div class="search"><input id="search" placeholder="Tìm kiếm kiếm, trái, súng..." aria-label="Tìm kiếm"><button class="btn small ghost" id="clear">Xoá</button></div></div><div class="filters" id="filters"></div><div class="grid" id="grid"></div>
+<section class="catalog" id="catalog"><div class="wrap"><div class="section-head"><div><div class="eyebrow">DANH MỤC CỬA HÀNG</div><h2>Bảng giá HaiTacStore7S</h2><p>Giá lấy theo ghi chú bạn gửi; những dòng chữ khó đọc được đánh dấu để kiểm tra lại.</p></div><div class="search"><input id="search" placeholder="Tìm kiếm kiếm, trái, súng..." aria-label="Tìm kiếm"><button class="btn small ghost" id="clear">Xoá</button></div></div><div class="filters" id="filters"></div><div class="grid" id="grid"></div>
 <div class="info" id="guide"><div><h3>📌 Lưu ý khi đặt hàng</h3><p>Chọn sản phẩm → xem thông tin → thêm vào giỏ → sao chép đơn để gửi shop. Giá và tình trạng acc cần được shop xác nhận trước khi thanh toán.</p></div><a class="btn small" href="#catalog">Chọn sản phẩm</a></div>
 </div></section>
 </main>
-<footer><div class="wrap foot"><div><b>HẢI TẶC STORE 7S</b><br>Trang tra cứu bảng giá và tạo đơn hàng.</div><div>Thông tin theo bảng giá viết tay do khách cung cấp · Một số mục cần xác nhận lại.</div></div><div class="wrap contact-footer">☎ Chủ shop: <a href="tel:0967395214">0967 395 214</a>　·　Nhóm Zalo: <a href="https://zalo.me/g/evhnhcq1an4gxanv68wa" target="_blank" rel="noopener noreferrer">Tham gia Hải Tặc Store 7S</a></div></footer>
-<div class="contact-floats" aria-label="Liên hệ Hải Tặc Store 7S">
+<footer><div class="wrap foot"><div><b>HaiTacStore7S</b><br>Trang tra cứu bảng giá và tạo đơn hàng.</div><div>Thông tin theo bảng giá viết tay do khách cung cấp · Một số mục cần xác nhận lại.</div></div><div class="wrap contact-footer">☎ Chủ shop: <a href="tel:0967395214">0967 395 214</a>　·　Nhóm Zalo: <a href="https://zalo.me/g/evhnhcq1an4gxanv68wa" target="_blank" rel="noopener noreferrer">Tham gia HaiTacStore7S</a></div></footer>
+<div class="contact-floats" aria-label="Liên hệ HaiTacStore7S">
 <a class="contact-float phone" href="tel:0967395214"><span>☎</span><span>GỌI CHỦ SHOP<b>0967 395 214</b></span></a>
 <a class="contact-float zalo" href="https://zalo.me/g/evhnhcq1an4gxanv68wa" target="_blank" rel="noopener noreferrer"><span>✦</span><span>NHÓM ZALO<b>Tham gia nhóm ngay</b></span></a>
 </div>
@@ -189,7 +189,7 @@ function add(id){cart[id]=(cart[id]||0)+1;renderCart();toast("Đã thêm vào gi
 function change(id,n){cart[id]=(cart[id]||0)+n;if(cart[id]<=0)delete cart[id];renderCart()}
 function renderCart(){let arr=products.filter(p=>cart[p.id]);$("count").textContent=arr.reduce((s,p)=>s+cart[p.id],0);$("sum").textContent=fmt(arr.reduce((s,p)=>s+p.p*cart[p.id],0));$("items").innerHTML=arr.length?arr.map(p=>'<div class="cart-item"><div><b>'+p.n+'</b><small>'+fmt(p.p)+' × '+cart[p.id]+'</small></div><div class="qty"><button onclick="change('+p.id+',-1)">−</button><b>'+cart[p.id]+'</b><button onclick="change('+p.id+',1)">＋</button></div></div>').join(""):'<p class="note">Giỏ hàng đang trống. Chọn món trong bảng giá nhé.</p>'}
 function openCart(){$("drawer").classList.add("open")}function closeCart(){$("drawer").classList.remove("open")}
-function copyOrder(){let arr=products.filter(p=>cart[p.id]);if(!arr.length){toast("Bạn chưa chọn sản phẩm");return}let text=["ĐƠN HÀNG HẢI TẶC STORE 7S",...arr.map(p=>"- "+p.n+" × "+cart[p.id]+" = "+fmt(p.p*cart[p.id])), "Tạm tính: "+$("sum").textContent,"Nhờ shop xác nhận tình trạng, thời gian và cách giao dịch."];let val=text.join("\n");if(navigator.clipboard?.writeText){navigator.clipboard.writeText(val).then(()=>toast("Đã sao chép nội dung đơn")).catch(()=>fallback(val))}else fallback(val)}
+function copyOrder(){let arr=products.filter(p=>cart[p.id]);if(!arr.length){toast("Bạn chưa chọn sản phẩm");return}let text=["ĐƠN HÀNG HaiTacStore7S",...arr.map(p=>"- "+p.n+" × "+cart[p.id]+" = "+fmt(p.p*cart[p.id])), "Tạm tính: "+$("sum").textContent,"Nhờ shop xác nhận tình trạng, thời gian và cách giao dịch."];let val=text.join("\n");if(navigator.clipboard?.writeText){navigator.clipboard.writeText(val).then(()=>toast("Đã sao chép nội dung đơn")).catch(()=>fallback(val))}else fallback(val)}
 function fallback(t){let a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();toast("Đã sao chép đơn")}
 $("search").addEventListener("input",renderGrid);$("clear").onclick=()=>{$("search").value="";renderGrid()};document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDetail()});renderFilters();renderGrid();renderCart();
 </script>
