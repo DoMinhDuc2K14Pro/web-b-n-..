@@ -199,7 +199,7 @@ $('form').onsubmit = async e => {
   try {
     const identity = $('identity').value.trim();
     const password = $('password').value;
-    if (!identity || !password) throw new Error('Bạn cần nhập đầy đủ email/tên đăng nhập và mật khẩu.');
+    if ((mode === 'login' && !identity) || !password) throw new Error('Bạn cần nhập tên đăng nhập/email và mật khẩu.');
 
     if (mode === 'register') {
       const username = $('username').value.trim().toLowerCase();
