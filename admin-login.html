@@ -7,7 +7,57 @@ label{display:block;margin:14px 0 5px;font-size:12px;font-weight:850}input{width
 .check{display:flex;align-items:center;gap:8px;color:#c5d0e4;font-size:12px;margin-top:13px}.check input{width:auto}
 .btn{width:100%;padding:13px;margin-top:18px;background:#f6c453;color:#111827;border:0;border-radius:10px;font-weight:900;cursor:pointer}.btn:disabled{opacity:.6}
 .msg{display:none;margin-top:12px;padding:11px;background:#29364c;border-radius:9px;font-size:12px;white-space:pre-line}.msg.error{background:#482a35;color:#ffd9df}.msg.success{background:#1e3c35;color:#b7f3d6}a{color:#72d7e8}
-</style></head><body><main><h2>🛡️ Đăng nhập quản trị</h2><p>Khu vực dành riêng cho quản trị viên Hải Tặc Store 7S.</p>
+</style>
+<style id="neon-skin">
+:root{--bg:#070a18;--panel:#10182d;--panel2:#151f3a;--line:#34446d;--text:#f5f7ff;--muted:#b5c2df;--gold:#ffe66d;--cyan:#48f1ff;--green:#67ffd0;--purple:#b77bff;--pink:#ff6de3}
+body{background:radial-gradient(ellipse at 12% 8%,#15265b 0,transparent 34%),radial-gradient(ellipse at 90% 15%,#43145d 0,transparent 31%),radial-gradient(ellipse at 55% 100%,#102d45 0,transparent 38%),#070a18!important}
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.42;background-image:radial-gradient(2px 2px at 14% 23%,#fff 98%,transparent),radial-gradient(1px 1px at 72% 18%,#54f5ff 98%,transparent),radial-gradient(2px 2px at 84% 73%,#fff 98%,transparent),radial-gradient(1px 1px at 31% 82%,#ff7be7 98%,transparent),radial-gradient(1.5px 1.5px at 57% 47%,#ffe66d 98%,transparent),radial-gradient(1px 1px at 92% 38%,#fff 98%,transparent);background-size:260px 220px;animation:starDrift 18s linear infinite}
+@keyframes starDrift{from{background-position:0 0}to{background-position:260px 220px}}
+.top{background:#070b19eF!important;border-color:#2e4975!important}
+header{background:#090e20eF!important;border-color:#384b77!important;box-shadow:0 8px 30px #03061280}
+.logo{background:linear-gradient(135deg,#4af5ff,#a66bff 58%,#ffe66d)!important;color:#080b1c!important;box-shadow:0 0 12px #4af5ff9c,0 0 28px #a66bff65!important}
+.brand b,.hero h1,.section-head h2{ text-shadow:0 0 15px #57eaff38}
+.navlinks a:hover{color:var(--cyan)!important;text-shadow:0 0 10px #48f1ff}
+.btn{background:linear-gradient(110deg,#ffe66d,#6cf7ff)!important;color:#07101d!important;box-shadow:0 0 14px #48f1ff32,0 0 22px #ffe66d20;transition:transform .2s,box-shadow .2s,filter .2s}
+.btn:hover{box-shadow:0 0 18px #48f1ff9c,0 0 34px #b77bff50!important;filter:brightness(1.08)}
+.btn.ghost{background:linear-gradient(130deg,#182548,#24183e)!important;border-color:#5c6fa7!important;color:#f4f6ff!important;box-shadow:inset 0 0 14px #48f1ff0c,0 0 12px #a56bff20}
+.hero{position:relative}
+.eyebrow{color:var(--cyan)!important;text-shadow:0 0 12px #48f1ff85}
+.hero h1 span{background:linear-gradient(90deg,#ffe66d,#4af5ff,#d18bff);-webkit-background-clip:text;background-clip:text;color:transparent!important;filter:drop-shadow(0 0 12px #48f1ff65)}
+.hero-card{background:linear-gradient(145deg,#17244b,#17132f 70%,#101d35)!important;border-color:#536baf!important;box-shadow:0 0 0 1px #4af5ff20,0 0 27px #4af5ff20,0 25px 65px #0009!important}
+.hero-card:after{color:#4af5ff!important;text-shadow:0 0 40px #48f1ff}
+.quick div,.stat{background:linear-gradient(145deg,#101b35,#121129)!important;border-color:#344a78!important;box-shadow:inset 0 0 14px #48f1ff09}
+.quick b,.stat b,.price{color:var(--gold)!important;text-shadow:0 0 11px #ffe66d35}
+.chip{background:#111b35!important;border-color:#40527f!important;color:#dbe5ff!important}
+.chip.active,.chip:hover{background:linear-gradient(100deg,#ffe66d,#4af5ff)!important;border-color:#4af5ff!important;color:#07101d!important;box-shadow:0 0 15px #48f1ff65}
+.search input{background:#0b1328!important;border-color:#3c5488!important}
+.search input:focus{border-color:#48f1ff!important;box-shadow:0 0 0 3px #48f1ff1c,0 0 18px #48f1ff40}
+.card{position:relative;overflow:hidden;background:linear-gradient(150deg,#172346,#11142c 72%,#101e35)!important;border-color:#344a78!important;box-shadow:inset 0 0 18px #4af5ff08,0 10px 26px #0004}
+.card:before{content:"✦";position:absolute;right:15px;top:10px;color:#b7faff;opacity:.68;font-size:15px;text-shadow:0 0 10px #48f1ff;animation:sparkle 2.8s ease-in-out infinite}
+@keyframes sparkle{0%,100%{opacity:.25;transform:scale(.8) rotate(0)}50%{opacity:1;transform:scale(1.28) rotate(35deg)}}
+.card:hover{border-color:#51efff!important;box-shadow:0 0 0 1px #48f1ff42,0 0 24px #48f1ff2f,0 17px 34px #0007!important}
+.emoji{background:linear-gradient(145deg,#1c4260,#372456)!important;box-shadow:inset 0 0 14px #48f1ff29,0 0 12px #a56bff2d}
+.tag{background:#172f4b!important;color:#70f5ff!important;border:1px solid #377e9c}
+.detail{color:#70f5ff!important}
+.add{background:linear-gradient(110deg,#173e43,#143b4c)!important;color:#a6ffe5!important;border-color:#3b9a9c!important;box-shadow:0 0 12px #48f1ff20}
+.add:hover{box-shadow:0 0 17px #48f1ff6b}
+.info{background:linear-gradient(100deg,#292044,#12263b)!important;border-color:#8c6cda!important;box-shadow:0 0 22px #b77bff19}
+.info h3{color:#ffe66d!important}
+footer{border-color:#34446d!important;background:#080d1c}
+.drawer,.dialog{background:linear-gradient(145deg,#172347,#15132e)!important;border-color:#6176ad!important;box-shadow:0 0 32px #48f1ff25,0 25px 80px #000b!important}
+.cart-fab{background:linear-gradient(100deg,#ffe66d,#48f1ff)!important;box-shadow:0 0 18px #48f1ff55,0 12px 35px #0009!important}
+.toast{box-shadow:0 0 22px #67ffd055}
+.contact-floats{position:fixed;left:18px;bottom:20px;z-index:32;display:flex;flex-direction:column;gap:9px}
+.contact-float{display:flex;align-items:center;gap:10px;min-width:174px;padding:9px 14px;border-radius:14px;border:1px solid #56eaff8c;background:linear-gradient(110deg,#101d3aee,#23143fee);color:#f8fbff;text-decoration:none;font-size:11px;font-weight:800;line-height:1.25;box-shadow:0 0 13px #48f1ff35,0 8px 22px #0008;backdrop-filter:blur(10px)}
+.contact-float>span:first-child{font-size:19px;color:#75f6ff;text-shadow:0 0 12px #48f1ff}
+.contact-float b{display:block;color:#ffe66d;font-size:12px;margin-top:3px}
+.contact-float.zalo{border-color:#b77bff9c;box-shadow:0 0 14px #b77bff38,0 8px 22px #0008}
+.contact-float.zalo>span:first-child{color:#d2a5ff;text-shadow:0 0 12px #b77bff}
+.contact-footer{padding:16px 0 0;margin-top:12px;border-top:1px solid #33456f;color:#b9c9e9;font-size:13px}
+.contact-footer a{color:#72f3ff;text-decoration:none;font-weight:800}
+@media(max-width:520px){.contact-floats{left:10px;bottom:12px;gap:6px}.contact-float{min-width:0;padding:7px 10px;font-size:9px;border-radius:11px}.contact-float>span:first-child{font-size:16px}.contact-float b{font-size:10px}.cart-fab{right:10px;bottom:12px;padding:11px 13px}.hero-card{padding:20px}.card:before{font-size:12px}}
+</style>
+</head><body><main><h2>🛡️ Đăng nhập quản trị</h2><p>Khu vực dành riêng cho quản trị viên Hải Tặc Store 7S.</p>
 <form id="f" novalidate><label>EMAIL HOẶC TÊN ĐĂNG NHẬP</label><input id="identity" type="text" required autocomplete="username" placeholder="Email hoặc username">
 <label>MẬT KHẨU</label><input id="password" type="password" required autocomplete="current-password">
 <label class="check"><input id="remember" type="checkbox" checked> Ghi nhớ đăng nhập trên thiết bị này</label>
@@ -34,4 +84,8 @@ $('f').onsubmit=async e=>{
   location.href='./admin-panel.html';
  }catch(err){show(err.message||'Không thể đăng nhập.');}finally{b.disabled=false}
 };
-</script></body></html>
+</script><div class="contact-floats" aria-label="Liên hệ Hải Tặc Store 7S">
+<a class="contact-float phone" href="tel:0967395214"><span>☎</span><span>GỌI CHỦ SHOP<b>0967 395 214</b></span></a>
+<a class="contact-float zalo" href="https://zalo.me/g/evhnhcq1an4gxanv68wa" target="_blank" rel="noopener noreferrer"><span>✦</span><span>NHÓM ZALO<b>Tham gia nhóm ngay</b></span></a>
+</div>
+</body></html>
