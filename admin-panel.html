@@ -10,6 +10,33 @@ button{transition:.18s}
 button:hover{filter:brightness(1.13);box-shadow:0 0 14px #48f1ff38}
 input,select,textarea{background:#0c1429!important;color:#f7f9ff!important;border-color:#405783!important}
 </style>
+<style id="neon-interaction">
+@property --neon-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes neonOrbit{to{--neon-angle:360deg}}
+button,.btn,.chip,.add,.cart-fab,.contact-float,.card .detail,.nav button{
+ position:relative;isolation:isolate;transition:transform .14s ease,box-shadow .18s ease,filter .18s ease
+}
+button::after,.btn::after,.chip::after,.add::after,.cart-fab::after,.contact-float::after,.card .detail::after,.nav button::after{
+ content:"";position:absolute;inset:-2px;padding:2px;border-radius:inherit;pointer-events:none;z-index:3;opacity:0;
+ background:conic-gradient(from var(--neon-angle),transparent 0deg,transparent 238deg,#48f1ff 275deg,#b77bff 310deg,#ffe66d 340deg,transparent 360deg);
+ -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+ -webkit-mask-composite:xor;mask-composite:exclude;
+}
+button:hover::after,.btn:hover::after,.chip:hover::after,.add:hover::after,.cart-fab:hover::after,.contact-float:hover::after,.card .detail:hover::after,.nav button:hover::after,
+button:active::after,.btn:active::after,.chip:active::after,.add:active::after,.cart-fab:active::after,.contact-float:active::after,.card .detail:active::after,.nav button:active::after,
+button:focus-visible::after,.btn:focus-visible::after,.chip:focus-visible::after,.add:focus-visible::after,.cart-fab:focus-visible::after,.contact-float:focus-visible::after,.card .detail:focus-visible::after,
+button.neon-tap::after,.btn.neon-tap::after,.chip.neon-tap::after,.add.neon-tap::after,.cart-fab.neon-tap::after,.contact-float.neon-tap::after,.card .detail.neon-tap::after,.nav button.neon-tap::after{
+ opacity:1;animation:neonOrbit .85s linear infinite
+}
+button:active,.btn:active,.chip:active,.add:active,.cart-fab:active,.contact-float:active,.card .detail:active,.nav button:active{
+ transform:translateY(2px) scale(.975)!important;filter:brightness(1.14);
+ box-shadow:0 0 10px #48f1ff75,0 0 22px #b77bff47!important
+}
+button:focus-visible,.btn:focus-visible,.chip:focus-visible,.add:focus-visible,.cart-fab:focus-visible,.contact-float:focus-visible,.card .detail:focus-visible,.nav button:focus-visible{
+ outline:1px solid #48f1ff;outline-offset:3px
+}
+@media(prefers-reduced-motion:reduce){button::after,.btn::after,.chip::after,.add::after,.cart-fab::after,.contact-float::after,.card .detail::after,.nav button::after{animation:none!important}button,.btn,.chip,.add,.cart-fab,.contact-float,.card .detail,.nav button{transition:none}}
+</style>
 </head><body><div class="layout"><aside class="side"><div class="brand">☠ HẢI TẶC STORE 7S</div><nav class="nav"><button class="active" data-tab="overview">▦ Tổng quan</button><button data-tab="products">📦 Sản phẩm</button><button data-tab="orders">🛒 Đơn hàng</button><button data-tab="members">👥 Thành viên</button><button data-tab="security">🔐 Bảo mật</button></nav><p class="notice">Bảng điều khiển quản trị</p></aside><main class="main"><div class="head"><div><div class="muted">ADMINISTRATION</div><h1 id="title">Tổng quan</h1></div><button class="ghost" id="logout">Đăng xuất</button></div>
 <section id="overview" class="panel active"><div class="cards"><div class="card"><span>Sản phẩm đang bán</span><b id="statProducts">—</b></div><div class="card"><span>Tổng đơn hàng</span><b id="statOrders">—</b></div><div class="card"><span>Đơn chờ xử lý</span><b id="statPending">—</b></div><div class="card"><span>Thành viên</span><b id="statMembers">—</b></div></div><div class="box"><h2>Đơn hàng gần đây</h2><div id="recent"></div></div></section>
 <section id="products" class="panel"><div class="box"><h2>Thêm / cập nhật sản phẩm</h2><form id="productForm"><input type="hidden" id="pid"><div class="formrow"><input id="pname" required placeholder="Tên sản phẩm"><input id="pcat" required placeholder="Danh mục"><input id="pprice" type="number" min="0" required placeholder="Giá (đ)"></div><div class="formrow"><input id="punit" placeholder="Quy cách"><input id="pemoji" placeholder="Icon" value="🎮"><input id="pdesc" placeholder="Mô tả ngắn"></div><div class="formrow"><input id="pdetails" placeholder="Mô tả chi tiết" style="flex:1"><button>Lưu sản phẩm</button><button type="button" class="ghost" id="resetProduct">Xóa form</button></div></form></div><div class="box"><h2>Danh sách sản phẩm</h2><div id="productTable"></div></div></section>
@@ -24,4 +51,12 @@ async function refresh(){const [pr,or,ur]=await Promise.all([sb.from('products')
 $('productTable').onclick=async e=>{const id=e.target.dataset.edit||e.target.dataset.toggle;if(!id)return;const p=products.find(x=>String(x.id)===id);if(e.target.dataset.edit){$('pid').value=p.id;$('pname').value=p.name;$('pcat').value=p.category;$('pprice').value=p.price_vnd;$('punit').value=p.unit;$('pemoji').value=p.emoji;$('pdesc').value=p.description;$('pdetails').value=p.details;document.querySelector('[data-tab=products]').click()}else{const{error}=await sb.from('products').update({active:!p.active}).eq('id',p.id);if(error)alert(error.message);await refresh()}};
 $('memberTable').onclick=async e=>{const id=e.target.dataset.userToggle;if(!id)return;const u=usersCache.find(x=>x.id===id);if(!u)return;const{error}=await sb.from('profiles').update({is_suspended:!u.is_suspended}).eq('id',id);if(error)alert(error.message);await refresh()};$('productForm').onsubmit=async e=>{e.preventDefault();const id=$('pid').value,row={name:$('pname').value,category:$('pcat').value,price_vnd:Number($('pprice').value),unit:$('punit').value,emoji:$('pemoji').value,description:$('pdesc').value,details:$('pdetails').value};const q=id?sb.from('products').update(row).eq('id',id):sb.from('products').insert(row);const{error}=await q;if(error)alert(error.message);else{$('productForm').reset();$('pid').value='';await refresh()}};$('resetProduct').onclick=()=>$('productForm').reset();$('memberTable').onclick=async e=>{const id=e.target.dataset.userToggle;if(!id)return;const u=usersCache.find(x=>x.id===id);if(!u)return;const{error}=await sb.from('profiles').update({is_suspended:!u.is_suspended}).eq('id',id);if(error)alert(error.message);await refresh()};$('orderTable').onchange=async e=>{const id=e.target.dataset.status;if(!id)return;const{error}=await sb.from('orders').update({status:e.target.value}).eq('id',id);if(error)alert(error.message);await refresh()};
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));$('title').textContent=b.textContent.trim()});$('logout').onclick=async()=>{await sb.auth.signOut();location.href='./admin-login.html'};boot();
-</script></body></html>
+</script><script id="neon-click-feedback">
+document.addEventListener("pointerdown",function(event){
+ const el=event.target.closest("button,.btn,.chip,.add,.cart-fab,.contact-float,.card .detail,.nav button");
+ if(!el)return;
+ el.classList.remove("neon-tap");void el.offsetWidth;el.classList.add("neon-tap");
+ window.setTimeout(()=>el.classList.remove("neon-tap"),1250);
+},true);
+</script>
+</body></html>
