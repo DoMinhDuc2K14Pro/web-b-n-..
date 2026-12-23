@@ -80,6 +80,33 @@ footer{border-color:#34446d!important;background:#080d1c}
 .contact-footer a{color:#72f3ff;text-decoration:none;font-weight:800}
 @media(max-width:520px){.contact-floats{left:10px;bottom:12px;gap:6px}.contact-float{min-width:0;padding:7px 10px;font-size:9px;border-radius:11px}.contact-float>span:first-child{font-size:16px}.contact-float b{font-size:10px}.cart-fab{right:10px;bottom:12px;padding:11px 13px}.hero-card{padding:20px}.card:before{font-size:12px}}
 </style>
+<style id="neon-interaction">
+@property --neon-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes neonOrbit{to{--neon-angle:360deg}}
+button,.btn,.chip,.add,.cart-fab,.contact-float,.card .detail,.nav button{
+ position:relative;isolation:isolate;transition:transform .14s ease,box-shadow .18s ease,filter .18s ease
+}
+button::after,.btn::after,.chip::after,.add::after,.cart-fab::after,.contact-float::after,.card .detail::after,.nav button::after{
+ content:"";position:absolute;inset:-2px;padding:2px;border-radius:inherit;pointer-events:none;z-index:3;opacity:0;
+ background:conic-gradient(from var(--neon-angle),transparent 0deg,transparent 238deg,#48f1ff 275deg,#b77bff 310deg,#ffe66d 340deg,transparent 360deg);
+ -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+ -webkit-mask-composite:xor;mask-composite:exclude;
+}
+button:hover::after,.btn:hover::after,.chip:hover::after,.add:hover::after,.cart-fab:hover::after,.contact-float:hover::after,.card .detail:hover::after,.nav button:hover::after,
+button:active::after,.btn:active::after,.chip:active::after,.add:active::after,.cart-fab:active::after,.contact-float:active::after,.card .detail:active::after,.nav button:active::after,
+button:focus-visible::after,.btn:focus-visible::after,.chip:focus-visible::after,.add:focus-visible::after,.cart-fab:focus-visible::after,.contact-float:focus-visible::after,.card .detail:focus-visible::after,
+button.neon-tap::after,.btn.neon-tap::after,.chip.neon-tap::after,.add.neon-tap::after,.cart-fab.neon-tap::after,.contact-float.neon-tap::after,.card .detail.neon-tap::after,.nav button.neon-tap::after{
+ opacity:1;animation:neonOrbit .85s linear infinite
+}
+button:active,.btn:active,.chip:active,.add:active,.cart-fab:active,.contact-float:active,.card .detail:active,.nav button:active{
+ transform:translateY(2px) scale(.975)!important;filter:brightness(1.14);
+ box-shadow:0 0 10px #48f1ff75,0 0 22px #b77bff47!important
+}
+button:focus-visible,.btn:focus-visible,.chip:focus-visible,.add:focus-visible,.cart-fab:focus-visible,.contact-float:focus-visible,.card .detail:focus-visible,.nav button:focus-visible{
+ outline:1px solid #48f1ff;outline-offset:3px
+}
+@media(prefers-reduced-motion:reduce){button::after,.btn::after,.chip::after,.add::after,.cart-fab::after,.contact-float::after,.card .detail::after,.nav button::after{animation:none!important}button,.btn,.chip,.add,.cart-fab,.contact-float,.card .detail,.nav button{transition:none}}
+</style>
 </head>
 <body>
 <div class="top"><div class="wrap"><span>⚓ HẢI TẶC STORE 7S · SHOP GAME & VẬT PHẨM</span><span>Thanh toán và giao dịch theo xác nhận của shop</span></div></div>
@@ -170,5 +197,13 @@ $("search").addEventListener("input",renderGrid);$("clear").onclick=()=>{$("sear
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
 import {SUPABASE_URL,SUPABASE_ANON_KEY} from './supabase-config.js';
 if(!SUPABASE_URL.includes('YOUR-PROJECT') && !SUPABASE_ANON_KEY.includes('YOUR_SUPABASE')){try{const sb=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);const {data,error}=await sb.from('products').select('id,name,category,description,details,price_vnd,unit,emoji').eq('active',true).order('id');if(!error&&data?.length){products=data.map(p=>({id:p.id,c:p.category,n:p.name,p:Number(p.price_vnd),u:p.unit,e:p.emoji,d:p.description,x:p.details}));categories.splice(0,categories.length,'Tất cả',...new Set(products.map(p=>p.c)));renderFilters();renderGrid();$('productCount').textContent=products.length;}}catch(e){console.warn('Dùng danh mục tĩnh vì Supabase chưa sẵn sàng',e)}}
+</script>
+<script id="neon-click-feedback">
+document.addEventListener("pointerdown",function(event){
+ const el=event.target.closest("button,.btn,.chip,.add,.cart-fab,.contact-float,.card .detail,.nav button");
+ if(!el)return;
+ el.classList.remove("neon-tap");void el.offsetWidth;el.classList.add("neon-tap");
+ window.setTimeout(()=>el.classList.remove("neon-tap"),1250);
+},true);
 </script>
 </body></html>
