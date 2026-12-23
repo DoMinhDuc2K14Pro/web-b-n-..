@@ -33,3 +33,22 @@ Supabase → Table Editor → `admin_login_guard`. Với email bị khóa, xóa 
 - Admin Login kiểm tra email xác minh trước khi tính số lần sai. Chỉ sai mật khẩu sau khi email đã xác minh mới tăng bộ đếm; đủ 3 lần sẽ khóa đến khi khôi phục thủ công.
 - RLS bảo vệ dữ liệu theo user và role. Admin panel có thống kê, quản lý sản phẩm, trạng thái đơn và thành viên.
 - Trước khi mở rộng người dùng thật, nên thiết lập Site URL và Redirect URLs chính xác trong Supabase → Authentication → URL Configuration và dùng SMTP riêng để tăng độ tin cậy gửi thư.
+
+
+## Luồng đặt hàng của HaiTacStore7S
+
+- Trang công khai là `hai-tac-store.html`; khách có thể xem bảng giá và thêm sản phẩm vào giỏ.
+- Giỏ hàng được lưu cục bộ trên thiết bị để giữ lựa chọn khi khách chuyển sang đăng nhập.
+- Khi gửi đơn, trình duyệt gọi RPC `public.create_order(p_items jsonb, p_customer_note text)`.
+- RPC yêu cầu `auth.uid()`, kiểm tra hồ sơ không bị khóa, giới hạn số dòng/số lượng, kiểm tra sản phẩm còn hoạt động và tự tính tổng theo `products.price_vnd` ở máy chủ.
+- RPC ghi `orders` và `order_items`; ghi chú đơn chứa tên người nhận, tên nhân vật/User ID game và số điện thoại/Zalo.
+- Khách xem tối đa 20 đơn gần nhất trong giỏ hàng. Admin xem ghi chú khách tại mục Đơn hàng và cập nhật trạng thái.
+- Đã xác minh quyền thực thi hiện tại: `anon` không được gọi `create_order`; `authenticated` được gọi. RLS đang bật trên `products`, `orders` và `order_items`.
+- Không đưa service-role key vào trình duyệt. Chỉ publishable key được phép xuất hiện trong `supabase-config.js`.
+
+Để kiểm tra sau khi thay đổi cấu hình Auth, hãy thêm URL GitHub Pages của dự án vào danh sách Redirect URLs, bao gồm:
+`https://dominhduc2k14pro.github.io/web-b-n-../auth.html`
+và
+`https://dominhduc2k14pro.github.io/web-b-n-../reset-password.html`.
+
+Lưu ý: Website chưa tích hợp cổng thanh toán, email thông báo đơn tự động hoặc đồng bộ giỏ hàng giữa nhiều thiết bị.
