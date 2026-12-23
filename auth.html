@@ -95,14 +95,15 @@ button:focus-visible,.btn:focus-visible,.chip:focus-visible,.add:focus-visible,.
 <body>
 <main>
 <h1>☠ HaiTacStore7S</h1>
-<p>Tạo tài khoản hoặc đăng nhập để lưu thông tin và theo dõi đơn hàng.</p>
+<p>Đăng ký bằng tên đăng nhập và mật khẩu — không cần email.</p>
 <div class="tabs"><button id="loginTab" class="active" type="button">Đăng nhập</button><button id="registerTab" type="button">Đăng ký</button></div>
 <form id="form" novalidate>
 <div id="nameWrap" hidden><label for="fullName">HỌ VÀ TÊN</label><input id="fullName" autocomplete="name" maxlength="80" placeholder="Nhập họ và tên"></div>
 <div id="userWrap" hidden><label for="username">TÊN ĐĂNG NHẬP</label><input id="username" autocomplete="username" minlength="3" maxlength="24" placeholder="3–24 ký tự: a-z, số, dấu gạch dưới"><p class="hint">Tên đăng nhập không dấu, không có khoảng trắng.</p></div>
-<div id="adminHint" class="msg success" style="display:none;margin-top:10px">Email này đã được duyệt nhận quyền quản trị. Sau khi đăng ký và xác minh email, tài khoản sẽ tự có quyền Admin.</div>
+<div id="identityWrap">
 <label id="identityLabel" for="identity">EMAIL HOẶC TÊN ĐĂNG NHẬP</label>
 <input id="identity" type="text" autocomplete="username" required placeholder="Nhập email hoặc tên đăng nhập">
+</div>
 <label for="password">MẬT KHẨU</label><div class="row"><input id="password" type="password" autocomplete="current-password" required minlength="8" placeholder="Ít nhất 8 ký tự"><button type="button" id="show">Hiện</button></div>
 <div id="confirmWrap" hidden><label for="confirm">NHẬP LẠI MẬT KHẨU</label><input id="confirm" type="password" autocomplete="new-password" minlength="8"></div>
 <label class="check"><input id="remember" type="checkbox" checked> Ghi nhớ đăng nhập trên thiết bị này</label>
@@ -143,11 +144,11 @@ function setMode(next) {
   $('nameWrap').hidden = next==='login';
   $('userWrap').hidden = next==='login';
   $('confirmWrap').hidden = next==='login';
+  $('identityWrap').hidden = next==='register';
   $('resendBox').hidden = true;
-  $('identityLabel').textContent = next==='login' ? 'EMAIL HOẶC TÊN ĐĂNG NHẬP' : 'EMAIL';
-  $('identity').placeholder = next==='login' ? 'Nhập email hoặc tên đăng nhập' : 'ban@example.com';
-  $('adminHint').style.display = 'none';
-  $('identity').type = next==='login' ? 'text' : 'email';
+  $('identityLabel').textContent = 'EMAIL HOẶC TÊN ĐĂNG NHẬP';
+  $('identity').placeholder = 'Nhập email hoặc tên đăng nhập';
+  $('identity').type = 'text';
   $('submit').textContent = next==='login' ? 'Đăng nhập' : 'Tạo tài khoản';
   $('password').autocomplete = next==='login' ? 'current-password' : 'new-password';
   $('msg').style.display = 'none';
@@ -184,10 +185,6 @@ function extractError(err) {
 }
 $('loginTab').onclick = () => setMode('login');
 $('registerTab').onclick = () => setMode('register');
-$('identity').addEventListener('input', () => {
-  const approved = ['phamminhkhang2014@gmail.com','dangloan188@gmail.com'];
-  $('adminHint').style.display = mode==='register' && approved.includes($('identity').value.trim().toLowerCase()) ? 'block' : 'none';
-});
 $('show').onclick = () => {
   $('password').type = $('password').type === 'password' ? 'text' : 'password';
   $('show').textContent = $('password').type === 'password' ? 'Hiện' : 'Ẩn';
@@ -205,37 +202,43 @@ $('form').onsubmit = async e => {
     if (!identity || !password) throw new Error('Bạn cần nhập đầy đủ email/tên đăng nhập và mật khẩu.');
 
     if (mode === 'register') {
-      const email = identity.toLowerCase();
       const username = $('username').value.trim().toLowerCase();
       const full_name = $('fullName').value.trim();
       if (!full_name) throw new Error('Bạn chưa nhập họ và tên.');
       if (!/^[a-z0-9_]{3,24}$/.test(username)) throw new Error('Tên đăng nhập phải có 3–24 ký tự a-z, số hoặc dấu gạch dưới.');
-      if (password.length < 8) throw new Error('Mật khẩu cần ít nhất 8 ký tự.');
+      if (password.length < 8 || password.length > 72) throw new Error('Mật khẩu cần từ 8 đến 72 ký tự.');
       if (password !== $('confirm').value) throw new Error('Mật khẩu xác nhận chưa khớp.');
-      const { data, error } = await supabase.auth.signUp({
-        email, password,
-        options: { emailRedirectTo: redirectUrl(), data: { username, full_name } }
+
+      const { data: registration, error: registrationError } = await supabase.functions.invoke('member-register', {
+        body: { username, full_name, password }
       });
-      if (error) {
-        const lower = (error.message||'').toLowerCase();
-        if (lower.includes('already registered') || lower.includes('already been registered')) {
-          pendingEmail = email;
-          $('resendBox').hidden = false;
-          message('Email này đã có tài khoản. Chuyển sang Đăng nhập, hoặc dùng “Gửi lại email xác minh” nếu tài khoản chưa xác minh.', 'error');
-          return;
-        }
-        throw error;
+      if (registrationError) {
+        let detail = registrationError.message || 'Không thể tạo tài khoản.';
+        try {
+          const body = await registrationError.context?.json?.();
+          if (body?.error) detail = body.error;
+        } catch {}
+        throw new Error(detail);
       }
-      pendingEmail = email;
-      $('resendBox').hidden = false;
-      if (data.session) {
-        message('Tạo tài khoản thành công. Bạn đã đăng nhập.', 'success');
-        setMode('login');
-        $('identity').value = email;
-      } else {
-        message('Đã tạo tài khoản và gửi yêu cầu xác minh đến ' + email + '. Hãy mở thư mới nhất từ Supabase, kiểm tra cả Spam/Thư rác và bấm Xác minh email. Không cần đăng ký lại. Nút gửi lại sẽ mở sau 60 giây.', 'success');
-        startCooldown(60);
+      if (registration?.error) throw new Error(registration.error);
+
+      const { data: loginData, error: loginError } = await supabase.functions.invoke('member-login', {
+        body: { identifier: username, password }
+      });
+      if (loginError) throw new Error('Tài khoản đã được tạo. Hãy chuyển sang Đăng nhập bằng tên đăng nhập của bạn.');
+      if (loginData?.error) throw new Error(loginData.error);
+      if (!loginData?.session?.access_token || !loginData?.session?.refresh_token) {
+        throw new Error('Tài khoản đã được tạo. Hãy đăng nhập bằng tên đăng nhập và mật khẩu vừa đặt.');
       }
+      const { error: sessionError } = await supabase.auth.setSession({
+        access_token: loginData.session.access_token,
+        refresh_token: loginData.session.refresh_token
+      });
+      if (sessionError) throw sessionError;
+
+      message('Đăng ký thành công! Đang mở cửa hàng…', 'success');
+      const next = new URLSearchParams(window.location.search).get('next');
+      window.location.href = next === 'checkout' ? './hai-tac-store.html?checkout=1' : './hai-tac-store.html';
       return;
     }
 
@@ -296,7 +299,7 @@ $('forgot').onclick = async e => {
   e.preventDefault();
   const email = $('identity').value.trim().toLowerCase();
   if (!email || !email.includes('@')) {
-    message('Nhập email tài khoản vào ô phía trên trước khi yêu cầu đặt lại mật khẩu.', 'error');
+    message('Tài khoản đăng ký không cần email không thể tự khôi phục mật khẩu. Vui lòng liên hệ quản trị viên để được hỗ trợ.', 'error');
     return;
   }
   try {
