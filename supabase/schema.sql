@@ -112,6 +112,85 @@ grant select,insert,update on public.admin_login_guard to service_role;
 -- with the id from Authentication > Users. Never promote by username from the browser.
 -- update public.profiles set role='admin' where id='YOUR-AUTH-USER-UUID';
 
+-- Place an authenticated customer's order. The server recalculates prices from active products.
+-- Only authenticated users may execute this function; never expose service_role in the browser.
+create or replace function public.create_order(p_items jsonb, p_customer_note text default '')
+returns uuid
+language plpgsql
+security definer
+set search_path=public
+as $
+declare
+  v_order_id uuid;
+  v_total bigint;
+  v_count integer;
+begin
+  if auth.uid() is null then
+    raise exception 'Bạn cần đăng nhập để gửi đơn.';
+  end if;
+
+  if not exists(select 1 from public.profiles where id=auth.uid() and is_suspended=false) then
+    raise exception 'Tài khoản đang bị khóa.';
+  end if;
+
+  if p_items is null or jsonb_typeof(p_items) <> 'array' then
+    raise exception 'Danh sách sản phẩm không hợp lệ.';
+  end if;
+  if jsonb_array_length(p_items)=0 then
+    raise exception 'Giỏ hàng đang trống.';
+  end if;
+
+  select count(*) into v_count
+  from jsonb_to_recordset(p_items) as x(product_id bigint, quantity integer);
+  if v_count=0 or v_count>50 then
+    raise exception 'Số dòng sản phẩm không hợp lệ.';
+  end if;
+
+  if exists (
+    select 1
+    from jsonb_to_recordset(p_items) as x(product_id bigint, quantity integer)
+    where x.product_id is null or x.quantity is null or x.quantity<1 or x.quantity>50
+  ) then
+    raise exception 'Số lượng sản phẩm không hợp lệ.';
+  end if;
+
+  if exists (
+    select 1
+    from (select x.product_id from jsonb_to_recordset(p_items) as x(product_id bigint, quantity integer) group by x.product_id) q
+    left join public.products p on p.id=q.product_id
+    where p.id is null or p.active is not true
+  ) then
+    raise exception 'Có sản phẩm không còn kinh doanh. Vui lòng tải lại bảng giá.';
+  end if;
+
+  select sum(p.price_vnd*x.quantity) into v_total
+  from (
+    select product_id,sum(quantity)::integer quantity
+    from jsonb_to_recordset(p_items) as x(product_id bigint, quantity integer)
+    group by product_id
+  ) x
+  join public.products p on p.id=x.product_id;
+
+  insert into public.orders(user_id,total_vnd,customer_note)
+  values(auth.uid(),v_total,coalesce(left(p_customer_note,1000),''))
+  returning id into v_order_id;
+
+  insert into public.order_items(order_id,product_id,product_name,unit_price_vnd,quantity)
+  select v_order_id,p.id,p.name,p.price_vnd,x.quantity
+  from (
+    select product_id,sum(quantity)::integer quantity
+    from jsonb_to_recordset(p_items) as x(product_id bigint, quantity integer)
+    group by product_id
+  ) x
+  join public.products p on p.id=x.product_id;
+
+  return v_order_id;
+end;
+$;
+
+revoke all on function public.create_order(jsonb,text) from public, anon;
+grant execute on function public.create_order(jsonb,text) to authenticated;
+
 -- Seed initial price catalog from the handwritten list. Adjust uncertain lines after review.
 insert into public.products(name,category,description,details,price_vnd,unit,emoji) values
 ('Cày mastery 300–600','Cày thuê','Cày mastery từ mốc 300 đến 600.','Giá theo ghi chú; xác nhận phạm vi với shop.',25000,'một gói','⚔️'),
