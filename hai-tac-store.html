@@ -171,13 +171,56 @@ button:focus-visible,.btn:focus-visible,.chip:focus-visible,.add:focus-visible,.
 @media(prefers-reduced-motion:reduce){.fruit-art img{transition:none!important}}
 </style>
 
+
+<style id="haitac-promotion">
+.promo-section{padding:10px 0 38px;position:relative;overflow:hidden}
+.promo-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:20px;align-items:center;padding:16px;border-radius:22px;background:linear-gradient(140deg,#151d3b,#260f31 58%,#0d263a);border:1px solid #8151a4;box-shadow:0 0 28px #ff783322,0 18px 45px #0008;position:relative;overflow:hidden}
+.promo-image-frame{position:relative;z-index:1;border-radius:17px;overflow:hidden;border:1px solid #4af5ff80;background:#10162b;box-shadow:0 0 20px #48f1ff32,0 0 30px #ff7d4020}
+.promo-image-frame img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.promo-copy{position:relative;z-index:1}
+.promo-copy h2{font-size:clamp(25px,4vw,39px);line-height:1.05;margin:7px 0 10px;color:#ffe66d;text-shadow:0 0 18px #ff8e3c80}
+.promo-copy>p{color:#e1e8ff;font-size:13px;margin:0}
+.promo-offer-grid{display:grid;gap:10px;margin:17px 0}
+.promo-offer{position:relative;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;border:1px solid #fe9b48;border-radius:13px;background:linear-gradient(110deg,#311629ef,#1c233bf2);box-shadow:0 0 15px #ff743d35,inset 0 0 12px #ffe66d0d;overflow:hidden}
+.promo-offer span{font-size:12px;font-weight:900;letter-spacing:.4px;color:#fff0df}
+.promo-offer strong{font-size:clamp(26px,4vw,38px);line-height:1;color:#ffe66d;text-shadow:0 0 16px #ff793c;white-space:nowrap}
+.promo-footnote{font-size:10px!important;color:#aebcdb!important;margin-top:10px!important}
+.promo-layout:before,.promo-layout:after{content:"";position:absolute;bottom:-90px;width:150px;height:245px;pointer-events:none;z-index:0;filter:blur(9px);opacity:.65;background:radial-gradient(ellipse at 50% 100%,#fff3a8 0 5%,#ffce52 14%,#ff7b32 32%,#ee314c 48%,transparent 72%);animation:promoFire 1.8s ease-in-out infinite alternate}
+.promo-layout:before{left:12%}.promo-layout:after{right:10%;animation-delay:-.85s}
+@keyframes promoFire{0%{transform:translateY(18px) scale(.78,.82);opacity:.34}100%{transform:translateY(-22px) scale(1.14,1.12);opacity:.82}}
+.promo-offer:after{content:"";position:absolute;top:-70%;left:-35%;width:22%;height:240%;transform:rotate(24deg);background:linear-gradient(90deg,transparent,#ffffff35,transparent);animation:promoShine 3.4s ease-in-out infinite}
+@keyframes promoShine{0%,42%{left:-40%}75%,100%{left:130%}}
+.promo-cart-summary{margin:12px 0 4px;padding:11px 12px;border:1px solid #5b528e;border-radius:12px;background:linear-gradient(140deg,#101b35,#201434)}
+.promo-cart-line{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:#c7d5ef;padding:4px 0}
+.promo-cart-line b{color:#f5f7ff;font-variant-numeric:tabular-nums}
+.promo-cart-line.discount{color:#8fffd2}.promo-cart-line.discount b{color:#8fffd2}
+.promo-cart-summary .total{padding:9px 0 3px;margin-top:4px;border-top:1px solid #46517a;color:#ffe66d}
+.promo-cart-summary .note{margin:4px 0 0;color:#aebce0}
+@media(max-width:830px){.promo-layout{grid-template-columns:1fr;gap:14px;padding:12px}.promo-copy{padding:4px 3px 10px}}
+@media(prefers-reduced-motion:reduce){.promo-layout:before,.promo-layout:after,.promo-offer:after{animation:none!important}}
+</style>
 </head>
 <body>
 <div class="top"><div class="wrap"><span>⚓ HaiTacStore7S · SHOP GAME & VẬT PHẨM</span><span>Thanh toán và giao dịch theo xác nhận của shop</span></div></div>
-<header><div class="wrap nav"><a class="brand" href="#"><div class="logo">☠</div><div><b>HaiTacStore7S</b><small>GAME ITEMS · SERVICES</small></div></a><nav class="navlinks" id="mainNav"><a href="#home">Trang chủ</a><a href="#catalog">Bảng giá</a><a href="#guide">Hướng dẫn</a><a href="./faq.html">Hỏi đáp</a><a href="./terms.html">Điều khoản</a><a href="./privacy.html">Bảo mật</a><a href="./auth.html">Tài khoản</a></nav><button class="menu-toggle" type="button" aria-label="Mở menu" aria-expanded="false" onclick="toggleMobileMenu()">☰</button><div style="display:flex;gap:7px"><a href="./auth.html" class="btn small ghost">Đăng nhập</a><a href="./admin-login.html" class="btn small">Admin</a></div></div></header>
+<header><div class="wrap nav"><a class="brand" href="#"><div class="logo">☠</div><div><b>HaiTacStore7S</b><small>GAME ITEMS · SERVICES</small></div></a><nav class="navlinks" id="mainNav"><a href="#home">Trang chủ</a><a href="#catalog">Bảng giá</a><a href="#uu-dai">Ưu đãi</a><a href="#guide">Hướng dẫn</a><a href="./faq.html">Hỏi đáp</a><a href="./terms.html">Điều khoản</a><a href="./privacy.html">Bảo mật</a><a href="./auth.html">Tài khoản</a></nav><button class="menu-toggle" type="button" aria-label="Mở menu" aria-expanded="false" onclick="toggleMobileMenu()">☰</button><div style="display:flex;gap:7px"><a href="./auth.html" class="btn small ghost">Đăng nhập</a><a href="./admin-login.html" class="btn small">Admin</a></div></div></header>
 <main>
 <section class="hero" id="home"><div class="wrap hero-grid"><div><div class="eyebrow">⚡ SHOP GAME · CẬP NHẬT GIÁ</div><h1>Chọn đồ xịn.<br><span>Ra khơi ngay.</span></h1><p>Tra cứu bảng giá dịch vụ, kiếm, trái, súng, trang bị và các hoạt động trong game. Bấm vào từng món để xem mô tả, giá và quy cách trước khi tạo đơn.</p><div class="hero-cta"><a class="btn" href="#catalog">Khám phá bảng giá ↗</a><button class="btn ghost" onclick="openCart()">🛒 Xem giỏ hàng</button></div></div>
 <div class="hero-card neon-frame"><small>HaiTacStore7S</small><h2>Kho đồ dành cho<br>hành trình của bạn</h2><p>Giao diện tối, dễ nhìn trên điện thoại. Giá niêm yết rõ ràng, sản phẩm có chi tiết riêng.</p><div class="quick"><div class="neon-frame"><b>⚔️ Kiếm</b><span>Danh mục vũ khí</span></div><div class="neon-frame"><b>🍈 Trái</b><span>Danh mục trái ác quỷ</span></div><div class="neon-frame"><b>🔫 Súng</b><span>Trang bị chiến đấu</span></div><div class="neon-frame"><b>🧭 Dịch vụ</b><span>Cày thuê & hoạt động</span></div></div></div></div></section>
+<section class="promo-section" id="uu-dai">
+ <div class="wrap"><div class="promo-layout neon-frame">
+  <div class="promo-image-frame"><img id="promoBannerImage" alt="Ưu đãi HaiTacStore7S: mua 1 vật phẩm giảm 5%, mua từ 2 vật phẩm giảm 8%" loading="lazy" decoding="async"></div>
+  <div class="promo-copy">
+   <div class="eyebrow">🔥 ƯU ĐÃI ĐANG ÁP DỤNG</div><h2>Ưu đãi bùng cháy!</h2>
+   <p>Chọn thêm vật phẩm cho hành trình chinh phục đại hải trình và nhận mức giảm tốt hơn.</p>
+   <div class="promo-offer-grid">
+    <div class="promo-offer"><span>MUA 1 VẬT PHẨM</span><strong>GIẢM 5%</strong></div>
+    <div class="promo-offer"><span>MUA TỪ 2 VẬT PHẨM</span><strong>GIẢM 8%</strong></div>
+   </div>
+   <a class="btn" href="#catalog">Chọn vật phẩm nhận ưu đãi ↗</a>
+   <p class="promo-footnote">Áp dụng cho Trái, Kiếm, Súng và Trang bị. Mức 8% áp dụng từ 2 vật phẩm đủ điều kiện trở lên; dịch vụ không nằm trong chương trình.</p>
+  </div>
+ </div></div>
+</section>
 <div class="wrap"><div class="stats"><div class="stat neon-frame"><b id="productCount">0</b><span>SẢN PHẨM / DỊCH VỤ</span></div><div class="stat"><b>24/7</b><span>TRA CỨU BẢNG GIÁ</span></div><div class="stat"><b>1 chạm</b><span>XEM CHI TIẾT</span></div><div class="stat"><b>Đơn nhanh</b><span>TẠO ĐƠN TRONG GIỎ</span></div></div></div>
 <section class="catalog" id="catalog"><div class="wrap"><div class="section-head"><div><div class="eyebrow">DANH MỤC CỬA HÀNG</div><h2>Bảng giá HaiTacStore7S</h2><p>Giá lấy theo ghi chú bạn gửi; những dòng chữ khó đọc được đánh dấu để kiểm tra lại.</p></div><div class="search"><input id="search" placeholder="Tìm kiếm kiếm, trái, súng..." aria-label="Tìm kiếm"><button class="btn small ghost" id="clear">Xoá</button></div></div><div class="filters" id="filters"></div><div class="grid" id="grid"></div>
 <div class="info neon-frame" id="guide"><div><h3>📌 Lưu ý khi đặt hàng</h3><p>Chọn sản phẩm → xem thông tin → thêm vào giỏ → sao chép đơn để gửi shop. Giá và tình trạng acc cần được shop xác nhận trước khi thanh toán.</p></div><a class="btn small" href="#catalog">Chọn sản phẩm</a></div>
@@ -190,7 +233,13 @@ button:focus-visible,.btn:focus-visible,.chip:focus-visible,.add:focus-visible,.
 </div>
 <button class="cart-fab" onclick="openCart()">🛒 Giỏ hàng <span id="count">0</span></button>
 <aside class="drawer" id="drawer"><div class="drawer-head"><h3>🛒 Giỏ hàng & đặt đơn</h3><button class="x" onclick="closeCart()" aria-label="Đóng giỏ hàng">×</button></div>
-<div id="items"></div><div class="total"><span>Tạm tính tham khảo</span><span id="sum">0đ</span></div>
+<div id="items"></div>
+<div class="promo-cart-summary">
+ <div class="promo-cart-line"><span>Tạm tính</span><b id="subtotal">0đ</b></div>
+ <div class="promo-cart-line discount"><span id="promoRule">Chưa có ưu đãi</span><b id="discount">-0đ</b></div>
+ <div class="total"><span>Thành tiền sau ưu đãi</span><span id="sum">0đ</span></div>
+ <p id="promoCartHint" class="note">Thêm 1 vật phẩm đủ điều kiện để nhận giảm 5%.</p>
+</div>
 <div class="checkout-form">
 <h4>Thông tin nhận đơn</h4><p class="sub">Đăng nhập để gửi đơn vào hệ thống và theo dõi trạng thái.</p>
 <div class="checkout-grid">
@@ -333,17 +382,37 @@ function openDetail(id){let p=products.find(x=>x.id===id);if(!p)return;detailId=
 function closeDetail(){$("modal").classList.remove("open")}
 function add(id){if((cart[id]||0)>=50){toast("Mỗi sản phẩm tối đa 50 đơn vị");return}cart[id]=(cart[id]||0)+1;saveCart();renderCart();toast("Đã thêm vào giỏ hàng")}
 function change(id,n){cart[id]=(cart[id]||0)+n;if(cart[id]>50){toast("Mỗi sản phẩm tối đa 50 đơn vị");cart[id]=50}if(cart[id]<=0)delete cart[id];saveCart();renderCart()}
-function renderCart(){let arr=products.filter(p=>cart[p.id]);$("count").textContent=arr.reduce((s,p)=>s+cart[p.id],0);$("sum").textContent=fmt(arr.reduce((s,p)=>s+p.p*cart[p.id],0));$("items").innerHTML=arr.length?arr.map(p=>'<div class="cart-item"><div><b>'+escapeHTML(p.n)+'</b><small>'+fmt(p.p)+' × '+cart[p.id]+'</small></div><div class="qty"><button onclick="change('+p.id+',-1)">−</button><b>'+cart[p.id]+'</b><button onclick="change('+p.id+',1)">＋</button></div></div>').join(""):'<p class="note">Giỏ hàng đang trống. Chọn món trong bảng giá nhé.</p>'}
+function cartTotals(){
+ const arr=products.filter(p=>cart[p.id]);
+ const subtotal=arr.reduce((n,p)=>n+Number(p.p||0)*Number(cart[p.id]||0),0);
+ const eligible=arr.filter(p=>["Trái","Kiếm","Súng","Trang bị"].includes(p.c));
+ const eligibleCount=eligible.reduce((n,p)=>n+Number(cart[p.id]||0),0);
+ const eligibleSubtotal=eligible.reduce((n,p)=>n+Number(p.p||0)*Number(cart[p.id]||0),0);
+ const rate=eligibleCount>=2?0.08:eligibleCount===1?0.05:0;
+ const discount=Math.round(eligibleSubtotal*rate);
+ return {arr,subtotal,eligibleCount,eligibleSubtotal,rate,discount,total:subtotal-discount};
+}
+function renderCart(){
+ const t=cartTotals();
+ $("count").textContent=t.arr.reduce((n,p)=>n+Number(cart[p.id]||0),0);
+ $("subtotal").textContent=fmt(t.subtotal);
+ $("discount").textContent="-"+fmt(t.discount);
+ $("sum").textContent=fmt(t.total);
+ $("promoRule").textContent=t.rate===0.08?"Ưu đãi 2+ vật phẩm · giảm 8%":t.rate===0.05?"Ưu đãi 1 vật phẩm · giảm 5%":"Chưa có ưu đãi";
+ $("promoCartHint").textContent=t.eligibleCount>=2?"Bạn được giảm 8% trên giá trị vật phẩm đủ điều kiện.":t.eligibleCount===1?"Thêm 1 vật phẩm đủ điều kiện nữa để nhận mức giảm 8%.":"Thêm 1 vật phẩm đủ điều kiện để nhận giảm 5%. Chỉ áp dụng cho Trái, Kiếm, Súng và Trang bị.";
+ $("items").innerHTML=t.arr.length?t.arr.map(p=>'<div class="cart-item"><div><b>'+escapeHTML(p.n)+'</b><small>'+fmt(p.p)+' × '+cart[p.id]+'</small></div><div class="qty"><button onclick="change('+p.id+',-1)">−</button><b>'+cart[p.id]+'</b><button onclick="change('+p.id+',1)">＋</button></div></div>').join(""):'<p class="note">Giỏ hàng đang trống. Chọn món trong bảng giá nhé.</p>';
+}
 function openCart(){$("drawer").classList.add("open")}function closeCart(){$("drawer").classList.remove("open")}
 function orderText(){
  let arr=products.filter(p=>cart[p.id]);if(!arr.length)return "";
  let name=$("customerName")?.value.trim()||"",game=$("gameUsername")?.value.trim()||"",phone=$("customerPhone")?.value.trim()||"",note=$("customerNote")?.value.trim()||"";
- return ["ĐƠN HÀNG HaiTacStore7S","Tên khách: "+(name||"Chưa điền"),"Tên nhân vật / ID game: "+(game||"Chưa điền"),"Điện thoại / Zalo: "+(phone||"Chưa điền"),...arr.map(p=>"- "+p.n+" × "+cart[p.id]),"Tổng tạm tính: "+$("sum").textContent,"Ghi chú: "+(note||"Không có"),"Vui lòng xác nhận đơn và cách thanh toán với shop."].join("\n");
+ const totals=cartTotals();
+ return ["ĐƠN HÀNG HaiTacStore7S","Tên khách: "+(name||"Chưa điền"),"Tên nhân vật / ID game: "+(game||"Chưa điền"),"Điện thoại / Zalo: "+(phone||"Chưa điền"),...arr.map(p=>"- "+p.n+" × "+cart[p.id]),"Tạm tính: "+fmt(totals.subtotal),"Giảm giá: -"+fmt(totals.discount),"Thành tiền sau ưu đãi: "+fmt(totals.total),"Ghi chú: "+(note||"Không có"),"Vui lòng xác nhận đơn và cách thanh toán với shop."].join("\n");
 }
 function copyOrder(){let val=orderText();if(!val){toast("Bạn chưa chọn sản phẩm");return}if(navigator.clipboard?.writeText){navigator.clipboard.writeText(val).then(()=>toast("Đã sao chép nội dung đơn")).catch(()=>fallback(val))}else fallback(val)}
 function copyAndOpenZalo(){let val=orderText();if(!val){toast("Bạn chưa chọn sản phẩm");return}window.open("https://zalo.me/g/evhnhcq1an4gxanv68wa","_blank","noopener");if(navigator.clipboard?.writeText){navigator.clipboard.writeText(val).then(()=>toast("Đã sao chép đơn. Hãy dán vào nhóm Zalo.")).catch(()=>fallback(val))}else fallback(val)}
 async function submitOrder(){
- const arr=products.filter(p=>cart[p.id]),result=$("orderResult"),btn=$("submitOrderBtn");
+ const arr=products.filter(p=>cart[p.id]),totals=cartTotals(),result=$("orderResult"),btn=$("submitOrderBtn");
  const show=(msg,error=false)=>{result.hidden=false;result.className="order-result"+(error?" error":"");result.textContent=msg};
  if(!arr.length){show("Giỏ hàng đang trống. Hãy chọn sản phẩm trước.",true);return}
  if(!window.storeSupabase||!window.storeCatalogReady){show("Chưa tải được bảng giá trực tuyến. Hãy tải lại trang rồi thử lại.",true);return}
@@ -360,7 +429,7 @@ async function submitOrder(){
   const {data,error}=await window.storeSupabase.rpc("create_order",{p_items:arr.map(p=>({product_id:Number(p.id),quantity:Number(cart[p.id])})),p_customer_note:customerNote});
   if(error)throw error;
   cart={};saveCart();renderCart();
-  show("Đã nhận đơn thành công!\\nMã đơn: "+data+"\\nShop sẽ kiểm tra và cập nhật trạng thái. Bạn có thể xem trong mục “Đơn hàng của tôi”.");
+  show("Đã nhận đơn thành công!\\nMã đơn: "+data+"\\nTạm tính: "+fmt(totals.subtotal)+"\\nGiảm giá: -"+fmt(totals.discount)+"\\nThành tiền: "+fmt(totals.total)+"\\nShop sẽ kiểm tra và cập nhật trạng thái. Bạn có thể xem trong mục “Đơn hàng của tôi”.");
   ["customerName","gameUsername","customerPhone","customerNote"].forEach(id=>$(id).value="");
   await loadMyOrders();
  }catch(error){show(error?.message||"Chưa gửi được đơn. Vui lòng thử lại hoặc liên hệ shop.",true)}
@@ -402,6 +471,15 @@ if(!SUPABASE_URL.includes('YOUR-PROJECT')&&!SUPABASE_ANON_KEY.includes('YOUR_SUP
  }catch(e){console.error("Không tải được dữ liệu cửa hàng",e);const result=$("orderResult");if(result){result.hidden=false;result.textContent="Không tải được bảng giá từ hệ thống. Đơn trực tuyến tạm thời chưa khả dụng.";result.classList.add("error")}}
 }
 if(new URLSearchParams(location.search).get("checkout")==="1")setTimeout(openCart,250);
+</script>
+<script id="load-promo-banner">
+(async()=>{
+ const files=["./assets/haitac-promo-image-1.b64.txt","./assets/haitac-promo-image-2.b64.txt","./assets/haitac-promo-image-3.b64.txt","./assets/haitac-promo-image-4.b64.txt"];
+ try{
+  const parts=await Promise.all(files.map(async url=>{const response=await fetch(url,{cache:"force-cache"});if(!response.ok)throw new Error("promo image chunk unavailable");return (await response.text()).trim()}));
+  $("promoBannerImage").src="data:image/webp;base64,"+parts.join("");
+ }catch(error){console.warn("Không tải được ảnh ưu đãi",error);$("promoBannerImage").alt="Ưu đãi HaiTacStore7S: mua 1 vật phẩm giảm 5%, mua từ 2 vật phẩm giảm 8%";}
+})();
 </script>
 <script id="neon-click-feedback">
 document.addEventListener("pointerdown",function(event){
