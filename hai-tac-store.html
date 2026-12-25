@@ -308,6 +308,8 @@ let products = [
 {id:45,c:"Tạm thời",n:"Đánh Dough King",p:10000,u:"Một lượt",e:"👑",d:"Hỗ trợ hoạt động đánh Dough King.",x:"Giá ghi trên giấy: 10.000đ."},
 {id:46,c:"Tạm thời",n:"Cày mastery 1–300",p:15000,u:"Một mục",e:"📈",d:"Dịch vụ cày mastery từ cấp 1 đến 300.",x:"Giá ghi trên giấy: 15.000đ."}
 ];
+const FALLBACK_PROMO_CAPS={"Portal":8,"Shadow":8,"Blizzard":8,"Gas":8,"Lôi":5,"Yeti":5,"Magnet":5};
+products.forEach(p=>{if(p.promoCap===undefined)p.promoCap=FALLBACK_PROMO_CAPS[p.n]||0});
 const categories=["Tất cả",...new Set(products.map(p=>p.c))];
 const CART_KEY="haitacstore7s-cart-v1";
 let active="Tất cả",cart=(()=>{try{return JSON.parse(localStorage.getItem(CART_KEY)||"{}")}catch{return {}}})(),detailId=null;
