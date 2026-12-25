@@ -60,3 +60,13 @@ và
 `https://dominhduc2k14pro.github.io/web-b-n-../reset-password.html`.
 
 Lưu ý: Website chưa tích hợp cổng thanh toán, email thông báo đơn tự động hoặc đồng bộ giỏ hàng giữa nhiều thiết bị.
+
+
+## Ưu đãi theo biên lợi nhuận
+- Một vật phẩm đủ điều kiện: giảm 5%; từ hai vật phẩm đủ điều kiện: mức giảm tối đa 8%.
+- Giới hạn giảm trên mỗi sản phẩm nằm ở cột `products.promo_discount_cap`: 0 = không giảm, 5 = tối đa 5%, 8 = tối đa 8%.
+- Đang bật tối đa 8% cho Portal, Shadow, Blizzard và Gas; tối đa 5% cho Lôi, Yeti và Magnet.
+- Món chưa xác nhận giá vốn hoặc có biên lãi mỏng giữ nguyên giá. Dịch vụ không tham gia chương trình.
+- Trình duyệt hiển thị số tiền dự kiến; RPC `create_order` xác định lại chiết khấu từ cơ sở dữ liệu trước khi lưu đơn.
+- Khi thêm sản phẩm mới hoặc đổi giá, chỉ bật mức giảm sau khi kiểm tra phần lãi còn lại; không suy ra giá vốn chỉ từ giá bán.
+
