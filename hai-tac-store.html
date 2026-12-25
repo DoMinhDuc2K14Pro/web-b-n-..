@@ -185,6 +185,7 @@ button:focus-visible,.btn:focus-visible,.chip:focus-visible,.add:focus-visible,.
 .promo-offer{position:relative;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;border:1px solid #fe9b48;border-radius:13px;background:linear-gradient(110deg,#311629ef,#1c233bf2);box-shadow:0 0 15px #ff743d35,inset 0 0 12px #ffe66d0d;overflow:hidden}
 .promo-offer span{font-size:12px;font-weight:900;letter-spacing:.4px;color:#fff0df}
 .promo-offer strong{font-size:clamp(26px,4vw,38px);line-height:1;color:#ffe66d;text-shadow:0 0 16px #ff793c;white-space:nowrap}
+.promo-eligible-tag{display:inline-flex;align-items:center;gap:4px;margin-top:5px;border:1px solid #e5a64d88;border-radius:999px;padding:3px 7px;background:#3a281c;color:#ffe6a3;font-size:9px;font-weight:900;letter-spacing:.35px}
 .promo-footnote{font-size:10px!important;color:#aebcdb!important;margin-top:10px!important}
 .promo-layout:before,.promo-layout:after{content:"";position:absolute;bottom:-90px;width:150px;height:245px;pointer-events:none;z-index:0;filter:blur(9px);opacity:.65;background:radial-gradient(ellipse at 50% 100%,#fff3a8 0 5%,#ffce52 14%,#ff7b32 32%,#ee314c 48%,transparent 72%);animation:promoFire 1.8s ease-in-out infinite alternate}
 .promo-layout:before{left:12%}.promo-layout:after{right:10%;animation-delay:-.85s}
@@ -214,11 +215,11 @@ button:focus-visible,.btn:focus-visible,.chip:focus-visible,.add:focus-visible,.
    <div class="eyebrow">🔥 ƯU ĐÃI ĐANG ÁP DỤNG</div><h2>Ưu đãi bùng cháy!</h2>
    <p>Chọn thêm vật phẩm cho hành trình chinh phục đại hải trình và nhận mức giảm tốt hơn.</p>
    <div class="promo-offer-grid">
-    <div class="promo-offer"><span>MUA 1 VẬT PHẨM</span><strong>GIẢM 5%</strong></div>
-    <div class="promo-offer"><span>MUA TỪ 2 VẬT PHẨM</span><strong>GIẢM 8%</strong></div>
+    <div class="promo-offer"><span>MUA 1 MÓN ĐỦ ĐIỀU KIỆN</span><strong>GIẢM 5%</strong></div>
+    <div class="promo-offer"><span>MUA TỪ 2 MÓN ĐỦ ĐIỀU KIỆN</span><strong>TỐI ĐA 8%</strong></div>
    </div>
    <a class="btn" href="#catalog">Chọn vật phẩm nhận ưu đãi ↗</a>
-   <p class="promo-footnote">Áp dụng cho Trái, Kiếm, Súng và Trang bị. Mức 8% áp dụng từ 2 vật phẩm đủ điều kiện trở lên; dịch vụ không nằm trong chương trình.</p>
+   <p class="promo-footnote">Ưu đãi theo biên lợi nhuận, chỉ áp dụng món có nhãn ƯU ĐÃI. Portal, Shadow, Blizzard, Gas: tối đa 8%; Lôi, Yeti, Magnet: tối đa 5%. Món chưa rõ giá vốn hoặc lãi mỏng giữ nguyên giá.</p>
   </div>
  </div></div>
 </section>
@@ -378,7 +379,7 @@ function fruitVisual(p,large=false){
 const $=id=>document.getElementById(id);
 function toast(t){$("toast").textContent=t;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),1900)}
 function renderFilters(){$("filters").innerHTML=categories.map(c=>'<button class="chip '+(c===active?'active':'')+'" data-cat="'+c+'">'+c+'</button>').join("");$("filters").querySelectorAll("button").forEach(b=>b.onclick=()=>{active=b.dataset.cat;renderFilters();renderGrid()})}
-function renderGrid(){let q=$("search").value.toLocaleLowerCase("vi");let list=products.filter(p=>(active==="Tất cả"||p.c===active)&&(p.n+" "+p.c+" "+p.d).toLocaleLowerCase("vi").includes(q));$("productCount").textContent=products.length;$("grid").innerHTML=list.length?list.map(p=>'<article class="card neon-frame"><div class="card-top">'+fruitVisual(p)+'<span class="tag">'+escapeHTML(p.c)+'</span></div><h3>'+escapeHTML(p.n)+'</h3><div class="desc">'+escapeHTML(p.d)+'</div><button class="detail" onclick="openDetail('+Number(p.id)+')">Xem mô tả và giá chi tiết →</button><div class="price-row"><div class="price">'+fmt(Number(p.p))+'<small>'+escapeHTML(p.u)+'</small></div><button class="add" onclick="add('+Number(p.id)+')">＋ Thêm</button></div></article>').join(""):'<div class="empty">Không tìm thấy sản phẩm. Hãy thử từ khoá khác.</div>'}
+function renderGrid(){let q=$("search").value.toLocaleLowerCase("vi");let list=products.filter(p=>(active==="Tất cả"||p.c===active)&&(p.n+" "+p.c+" "+p.d).toLocaleLowerCase("vi").includes(q));$("productCount").textContent=products.length;$("grid").innerHTML=list.length?list.map(p=>'<article class="card neon-frame"><div class="card-top">'+fruitVisual(p)+'<div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px"><span class="tag">'+escapeHTML(p.c)+'</span>'+(Number(p.promoCap)>0?'<span class="promo-eligible-tag">🔥 ƯU ĐÃI '+Number(p.promoCap)+'%</span>':'')+'</div></div><h3>'+escapeHTML(p.n)+'</h3><div class="desc">'+escapeHTML(p.d)+'</div><button class="detail" onclick="openDetail('+Number(p.id)+')">Xem mô tả và giá chi tiết →</button><div class="price-row"><div class="price">'+fmt(Number(p.p))+'<small>'+escapeHTML(p.u)+'</small></div><button class="add" onclick="add('+Number(p.id)+')">＋ Thêm</button></div></article>').join(""):'<div class="empty">Không tìm thấy sản phẩm. Hãy thử từ khoá khác.</div>'}
 function openDetail(id){let p=products.find(x=>x.id===id);if(!p)return;detailId=id;const art=$("detailFruitArt");art.innerHTML=fruitVisual(p,true);art.hidden=!["Trái","Kiếm","Súng","Trang bị"].includes(p.c);$("dcat").textContent=p.c;$("dname").textContent=p.n;$("ddesc").textContent=p.d;$("dprice").textContent=fmt(p.p);$("dgroup").textContent=p.c;$("dunit").textContent=p.u;$("dextra").textContent=p.x;$("modal").classList.add("open");$("dadd").onclick=()=>{add(id);closeDetail()}}
 function closeDetail(){$("modal").classList.remove("open")}
 function add(id){if((cart[id]||0)>=50){toast("Mỗi sản phẩm tối đa 50 đơn vị");return}cart[id]=(cart[id]||0)+1;saveCart();renderCart();toast("Đã thêm vào giỏ hàng")}
@@ -386,12 +387,12 @@ function change(id,n){cart[id]=(cart[id]||0)+n;if(cart[id]>50){toast("Mỗi sả
 function cartTotals(){
  const arr=products.filter(p=>cart[p.id]);
  const subtotal=arr.reduce((n,p)=>n+Number(p.p||0)*Number(cart[p.id]||0),0);
- const eligible=arr.filter(p=>["Trái","Kiếm","Súng","Trang bị"].includes(p.c));
+ const eligible=arr.filter(p=>Number(p.promoCap)>0&&["Trái","Kiếm","Súng","Trang bị"].includes(p.c));
  const eligibleCount=eligible.reduce((n,p)=>n+Number(cart[p.id]||0),0);
  const eligibleSubtotal=eligible.reduce((n,p)=>n+Number(p.p||0)*Number(cart[p.id]||0),0);
- const rate=eligibleCount>=2?0.08:eligibleCount===1?0.05:0;
- const discount=Math.round(eligibleSubtotal*rate);
- return {arr,subtotal,eligibleCount,eligibleSubtotal,rate,discount,total:subtotal-discount};
+ const tierRate=eligibleCount>=2?0.08:eligibleCount===1?0.05:0;
+ const discount=eligible.reduce((n,p)=>n+Math.round(Number(p.p||0)*Number(cart[p.id]||0)*Math.min(tierRate,Number(p.promoCap)/100)),0);
+ return {arr,subtotal,eligibleCount,eligibleSubtotal,tierRate,discount,total:subtotal-discount};
 }
 function renderCart(){
  const t=cartTotals();
@@ -399,9 +400,9 @@ function renderCart(){
  $("subtotal").textContent=fmt(t.subtotal);
  $("discount").textContent="-"+fmt(t.discount);
  $("sum").textContent=fmt(t.total);
- $("promoRule").textContent=t.rate===0.08?"Ưu đãi 2+ vật phẩm · giảm 8%":t.rate===0.05?"Ưu đãi 1 vật phẩm · giảm 5%":"Chưa có ưu đãi";
- $("promoCartHint").textContent=t.eligibleCount>=2?"Bạn được giảm 8% trên giá trị vật phẩm đủ điều kiện.":t.eligibleCount===1?"Thêm 1 vật phẩm đủ điều kiện nữa để nhận mức giảm 8%.":"Thêm 1 vật phẩm đủ điều kiện để nhận giảm 5%. Chỉ áp dụng cho Trái, Kiếm, Súng và Trang bị.";
- $("items").innerHTML=t.arr.length?t.arr.map(p=>'<div class="cart-item"><div><b>'+escapeHTML(p.n)+'</b><small>'+fmt(p.p)+' × '+cart[p.id]+'</small></div><div class="qty"><button onclick="change('+p.id+',-1)">−</button><b>'+cart[p.id]+'</b><button onclick="change('+p.id+',1)">＋</button></div></div>').join(""):'<p class="note">Giỏ hàng đang trống. Chọn món trong bảng giá nhé.</p>';
+ $("promoRule").textContent=t.eligibleCount>=2?"2+ món đủ điều kiện · tối đa 8%":t.eligibleCount===1?"1 món đủ điều kiện · giảm 5%":t.arr.length?"Chưa có món đủ điều kiện giảm giá":"Chưa có ưu đãi";
+ $("promoCartHint").textContent=t.eligibleCount>=2?"Đã áp dụng mức giảm tối đa theo từng món; một số món chỉ giảm 5%.":t.eligibleCount===1?"Món này được giảm theo mức tối đa ghi trên thẻ sản phẩm. Thêm món đủ điều kiện để xét mức 8%.":"Ưu đãi chỉ áp dụng cho Portal, Shadow, Blizzard, Gas, Lôi, Yeti và Magnet. Các món khác giữ giá để bảo toàn lợi nhuận.";
+ $("items").innerHTML=t.arr.length?t.arr.map(p=>'<div class="cart-item"><div><b>'+escapeHTML(p.n)+'</b><small>'+fmt(p.p)+' × '+cart[p.id]+(Number(p.promoCap)>0?' · giảm tối đa '+Number(p.promoCap)+'%':'')+'</small></div><div class="qty"><button onclick="change('+p.id+',-1)">−</button><b>'+cart[p.id]+'</b><button onclick="change('+p.id+',1)">＋</button></div></div>').join(""):'<p class="note">Giỏ hàng đang trống. Chọn món trong bảng giá nhé.</p>';
 }
 function openCart(){$("drawer").classList.add("open")}function closeCart(){$("drawer").classList.remove("open")}
 function orderText(){
@@ -465,9 +466,9 @@ if(!SUPABASE_URL.includes('YOUR-PROJECT')&&!SUPABASE_ANON_KEY.includes('YOUR_SUP
   const storage=localStorage.getItem(storageKey)?localStorage:(sessionStorage.getItem(storageKey)?sessionStorage:localStorage);
   const sb=createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{storage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
   window.storeSupabase=sb;
-  const {data,error}=await sb.from("products").select("id,name,category,description,details,price_vnd,unit,emoji").eq("active",true).order("id");
+  const {data,error}=await sb.from("products").select("id,name,category,description,details,price_vnd,unit,emoji,promo_discount_cap").eq("active",true).order("id");
   if(error)throw error;
-  if(data?.length){products=data.map(p=>({id:p.id,c:p.category,n:p.name,p:Number(p.price_vnd),u:p.unit,e:p.emoji,d:p.description,x:p.details}));categories.splice(0,categories.length,"Tất cả",...new Set(products.map(p=>p.c)));window.storeCatalogReady=true;renderFilters();renderGrid();renderCart();$("productCount").textContent=products.length;}
+  if(data?.length){products=data.map(p=>({id:p.id,c:p.category,n:p.name,p:Number(p.price_vnd),u:p.unit,e:p.emoji,d:p.description,x:p.details,promoCap:Number(p.promo_discount_cap||0)}));categories.splice(0,categories.length,"Tất cả",...new Set(products.map(p=>p.c)));window.storeCatalogReady=true;renderFilters();renderGrid();renderCart();$("productCount").textContent=products.length;}
   else throw new Error("Chưa có sản phẩm đang bán trong cơ sở dữ liệu.");
  }catch(e){console.error("Không tải được dữ liệu cửa hàng",e);const result=$("orderResult");if(result){result.hidden=false;result.textContent="Không tải được bảng giá từ hệ thống. Đơn trực tuyến tạm thời chưa khả dụng.";result.classList.add("error")}}
 }
