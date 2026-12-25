@@ -19,6 +19,7 @@ create table if not exists public.products (
  price_vnd bigint not null check(price_vnd>=0),
  unit text not null default '',
  emoji text not null default '🎮',
+ promo_discount_cap smallint not null default 0 check(promo_discount_cap in (0,5,8)),
  active boolean not null default true,
  created_at timestamptz not null default now(),
  updated_at timestamptz not null default now()
@@ -138,10 +139,10 @@ begin
 
   select count(*) into v_count from jsonb_to_recordset(p_items) as x(product_id bigint, quantity integer);
   if v_count=0 or v_count>50 then raise exception 'Số dòng sản phẩm không hợp lệ.'; end if;
-  if exists(select 1 from jsonb_to_recordset(p_items) as x(product_id bigint, quantity integer)
-            where x.product_id is null or x.quantity is null or x.quantity<1 or x.quantity>50) then
-    raise exception 'Số lượng sản phẩm không hợp lệ.';
-  end if;
+  if exists(
+    select 1 from jsonb_to_recordset(p_items) as x(product_id bigint, quantity integer)
+    where x.product_id is null or x.quantity is null or x.quantity<1 or x.quantity>50
+  ) then raise exception 'Số lượng sản phẩm không hợp lệ.'; end if;
   if exists(
     select 1
     from (select x.product_id from jsonb_to_recordset(p_items) as x(product_id bigint, quantity integer) group by x.product_id) q
@@ -151,23 +152,46 @@ begin
 
   select
     sum(p.price_vnd*x.quantity)::bigint,
-    sum(case when p.category in ('Trái','Kiếm','Súng','Trang bị') then x.quantity else 0 end)::integer,
-    sum(case when p.category in ('Trái','Kiếm','Súng','Trang bị') then p.price_vnd*x.quantity else 0 end)::bigint
+    sum(case
+      when p.category in ('Trái','Kiếm','Súng','Trang bị') and p.promo_discount_cap > 0
+      then x.quantity else 0 end)::integer,
+    sum(case
+      when p.category in ('Trái','Kiếm','Súng','Trang bị') and p.promo_discount_cap > 0
+      then p.price_vnd*x.quantity else 0 end)::bigint
   into v_subtotal, v_eligible_count, v_eligible_subtotal
   from (
     select product_id,sum(quantity)::integer quantity
     from jsonb_to_recordset(p_items) as x(product_id bigint, quantity integer)
     group by product_id
-  ) x join public.products p on p.id=x.product_id;
+  ) x
+  join public.products p on p.id=x.product_id;
 
   v_eligible_subtotal := coalesce(v_eligible_subtotal,0);
   v_eligible_count := coalesce(v_eligible_count,0);
-  v_discount_rate := case when v_eligible_count >= 2 then 0.08 when v_eligible_count = 1 then 0.05 else 0 end;
-  v_discount := round(v_eligible_subtotal * v_discount_rate)::bigint;
+  v_discount_rate := case
+    when v_eligible_count >= 2 then 0.08
+    when v_eligible_count = 1 then 0.05
+    else 0
+  end;
+
+  select coalesce(sum(round(p.price_vnd*x.quantity *
+      least(v_discount_rate, p.promo_discount_cap::numeric / 100))),0)::bigint
+  into v_discount
+  from (
+    select product_id,sum(quantity)::integer quantity
+    from jsonb_to_recordset(p_items) as x(product_id bigint, quantity integer)
+    group by product_id
+  ) x
+  join public.products p on p.id=x.product_id
+  where p.category in ('Trái','Kiếm','Súng','Trang bị')
+    and p.promo_discount_cap > 0;
+
   v_total := v_subtotal - v_discount;
-  v_promo_note := case when v_eligible_count >= 2 then 'Ưu đãi 2+ vật phẩm: giảm 8%'
-                       when v_eligible_count = 1 then 'Ưu đãi 1 vật phẩm: giảm 5%'
-                       else 'Đơn không có vật phẩm áp dụng ưu đãi' end;
+  v_promo_note := case
+    when v_eligible_count >= 2 then 'Ưu đãi từ 2 vật phẩm đủ điều kiện: tối đa 8%'
+    when v_eligible_count = 1 then 'Ưu đãi 1 vật phẩm đủ điều kiện: tối đa 5%'
+    else 'Đơn này không có vật phẩm đủ điều kiện nhận giảm giá'
+  end;
 
   insert into public.orders(user_id,total_vnd,customer_note)
   values(auth.uid(),v_total,left(concat_ws(chr(10),
@@ -182,7 +206,8 @@ begin
     select product_id,sum(quantity)::integer quantity
     from jsonb_to_recordset(p_items) as x(product_id bigint, quantity integer)
     group by product_id
-  ) x join public.products p on p.id=x.product_id;
+  ) x
+  join public.products p on p.id=x.product_id;
   return v_order_id;
 end;
 $$;
@@ -236,6 +261,20 @@ insert into public.products(name,category,description,details,price_vnd,unit,emo
 ('Đánh Dough King','Tạm thời','Hỗ trợ hoạt động đánh Dough King.','',10000,'một lượt','👑'),
 ('Cày mastery 1–300','Tạm thời','Cày mastery từ 1 đến 300.','',15000,'một gói','📈')
 on conflict do nothing;
+
+-- Promotions are enabled only for products with a sufficiently clear margin.
+update public.products
+set promo_discount_cap = case name
+  when 'Portal' then 8
+  when 'Shadow' then 8
+  when 'Blizzard' then 8
+  when 'Gas' then 8
+  when 'Lôi' then 5
+  when 'Yeti' then 5
+  when 'Magnet' then 5
+  else 0
+end
+where category in ('Trái','Kiếm','Súng','Trang bị');
 
 -- Admins can manage member profile status. Role changes remain a manual SQL operation.
 drop policy if exists "admin manage profiles" on public.profiles;
