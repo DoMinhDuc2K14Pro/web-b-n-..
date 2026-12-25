@@ -177,6 +177,7 @@ button:focus-visible,.btn:focus-visible,.chip:focus-visible,.add:focus-visible,.
 .promo-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:20px;align-items:center;padding:16px;border-radius:22px;background:linear-gradient(140deg,#151d3b,#260f31 58%,#0d263a);border:1px solid #8151a4;box-shadow:0 0 28px #ff783322,0 18px 45px #0008;position:relative;overflow:hidden}
 .promo-image-frame{position:relative;z-index:1;border-radius:17px;overflow:hidden;border:1px solid #4af5ff80;background:#10162b;box-shadow:0 0 20px #48f1ff32,0 0 30px #ff7d4020}
 .promo-image-frame img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.promo-image-frame:after{content:"";position:absolute;left:16px;bottom:-50px;width:112px;height:185px;pointer-events:none;z-index:2;filter:blur(7px);opacity:.72;background:radial-gradient(ellipse at 50% 100%,#fff3a8 0 5%,#ffce52 14%,#ff7b32 32%,#ee314c 48%,transparent 72%);animation:promoFire 1.65s ease-in-out infinite alternate}
 .promo-copy{position:relative;z-index:1}
 .promo-copy h2{font-size:clamp(25px,4vw,39px);line-height:1.05;margin:7px 0 10px;color:#ffe66d;text-shadow:0 0 18px #ff8e3c80}
 .promo-copy>p{color:#e1e8ff;font-size:13px;margin:0}
@@ -197,7 +198,7 @@ button:focus-visible,.btn:focus-visible,.chip:focus-visible,.add:focus-visible,.
 .promo-cart-summary .total{padding:9px 0 3px;margin-top:4px;border-top:1px solid #46517a;color:#ffe66d}
 .promo-cart-summary .note{margin:4px 0 0;color:#aebce0}
 @media(max-width:830px){.promo-layout{grid-template-columns:1fr;gap:14px;padding:12px}.promo-copy{padding:4px 3px 10px}}
-@media(prefers-reduced-motion:reduce){.promo-layout:before,.promo-layout:after,.promo-offer:after{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.promo-layout:before,.promo-layout:after,.promo-image-frame:after,.promo-offer:after{animation:none!important}}
 </style>
 </head>
 <body>
