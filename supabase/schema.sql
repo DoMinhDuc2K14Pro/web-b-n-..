@@ -119,60 +119,61 @@ returns uuid
 language plpgsql
 security definer
 set search_path=public
-as $
+as $$
 declare
   v_order_id uuid;
   v_total bigint;
+  v_subtotal bigint;
+  v_eligible_subtotal bigint;
+  v_discount bigint;
+  v_eligible_count integer;
   v_count integer;
+  v_discount_rate numeric := 0;
+  v_promo_note text;
 begin
-  if auth.uid() is null then
-    raise exception 'Bạn cần đăng nhập để gửi đơn.';
-  end if;
+  if auth.uid() is null then raise exception 'Bạn cần đăng nhập để gửi đơn.'; end if;
+  if not exists(select 1 from public.profiles where id=auth.uid() and is_suspended=false) then raise exception 'Tài khoản đang bị khóa.'; end if;
+  if p_items is null or jsonb_typeof(p_items) <> 'array' then raise exception 'Danh sách sản phẩm không hợp lệ.'; end if;
+  if jsonb_array_length(p_items)=0 then raise exception 'Giỏ hàng đang trống.'; end if;
 
-  if not exists(select 1 from public.profiles where id=auth.uid() and is_suspended=false) then
-    raise exception 'Tài khoản đang bị khóa.';
-  end if;
-
-  if p_items is null or jsonb_typeof(p_items) <> 'array' then
-    raise exception 'Danh sách sản phẩm không hợp lệ.';
-  end if;
-  if jsonb_array_length(p_items)=0 then
-    raise exception 'Giỏ hàng đang trống.';
-  end if;
-
-  select count(*) into v_count
-  from jsonb_to_recordset(p_items) as x(product_id bigint, quantity integer);
-  if v_count=0 or v_count>50 then
-    raise exception 'Số dòng sản phẩm không hợp lệ.';
-  end if;
-
-  if exists (
-    select 1
-    from jsonb_to_recordset(p_items) as x(product_id bigint, quantity integer)
-    where x.product_id is null or x.quantity is null or x.quantity<1 or x.quantity>50
-  ) then
+  select count(*) into v_count from jsonb_to_recordset(p_items) as x(product_id bigint, quantity integer);
+  if v_count=0 or v_count>50 then raise exception 'Số dòng sản phẩm không hợp lệ.'; end if;
+  if exists(select 1 from jsonb_to_recordset(p_items) as x(product_id bigint, quantity integer)
+            where x.product_id is null or x.quantity is null or x.quantity<1 or x.quantity>50) then
     raise exception 'Số lượng sản phẩm không hợp lệ.';
   end if;
-
-  if exists (
+  if exists(
     select 1
     from (select x.product_id from jsonb_to_recordset(p_items) as x(product_id bigint, quantity integer) group by x.product_id) q
     left join public.products p on p.id=q.product_id
     where p.id is null or p.active is not true
-  ) then
-    raise exception 'Có sản phẩm không còn kinh doanh. Vui lòng tải lại bảng giá.';
-  end if;
+  ) then raise exception 'Có sản phẩm không còn kinh doanh. Vui lòng tải lại bảng giá.'; end if;
 
-  select sum(p.price_vnd*x.quantity) into v_total
+  select
+    sum(p.price_vnd*x.quantity)::bigint,
+    sum(case when p.category in ('Trái','Kiếm','Súng','Trang bị') then x.quantity else 0 end)::integer,
+    sum(case when p.category in ('Trái','Kiếm','Súng','Trang bị') then p.price_vnd*x.quantity else 0 end)::bigint
+  into v_subtotal, v_eligible_count, v_eligible_subtotal
   from (
     select product_id,sum(quantity)::integer quantity
     from jsonb_to_recordset(p_items) as x(product_id bigint, quantity integer)
     group by product_id
-  ) x
-  join public.products p on p.id=x.product_id;
+  ) x join public.products p on p.id=x.product_id;
+
+  v_eligible_subtotal := coalesce(v_eligible_subtotal,0);
+  v_eligible_count := coalesce(v_eligible_count,0);
+  v_discount_rate := case when v_eligible_count >= 2 then 0.08 when v_eligible_count = 1 then 0.05 else 0 end;
+  v_discount := round(v_eligible_subtotal * v_discount_rate)::bigint;
+  v_total := v_subtotal - v_discount;
+  v_promo_note := case when v_eligible_count >= 2 then 'Ưu đãi 2+ vật phẩm: giảm 8%'
+                       when v_eligible_count = 1 then 'Ưu đãi 1 vật phẩm: giảm 5%'
+                       else 'Đơn không có vật phẩm áp dụng ưu đãi' end;
 
   insert into public.orders(user_id,total_vnd,customer_note)
-  values(auth.uid(),v_total,coalesce(left(p_customer_note,1000),''))
+  values(auth.uid(),v_total,left(concat_ws(chr(10),
+    coalesce(left(p_customer_note,700),''),
+    v_promo_note || ' | Tạm tính: ' || v_subtotal || 'đ | Giảm: ' || v_discount || 'đ | Thành tiền: ' || v_total || 'đ'
+  ),1000))
   returning id into v_order_id;
 
   insert into public.order_items(order_id,product_id,product_name,unit_price_vnd,quantity)
@@ -181,12 +182,10 @@ begin
     select product_id,sum(quantity)::integer quantity
     from jsonb_to_recordset(p_items) as x(product_id bigint, quantity integer)
     group by product_id
-  ) x
-  join public.products p on p.id=x.product_id;
-
+  ) x join public.products p on p.id=x.product_id;
   return v_order_id;
 end;
-$;
+$$;
 
 revoke all on function public.create_order(jsonb,text) from public, anon;
 grant execute on function public.create_order(jsonb,text) to authenticated;
