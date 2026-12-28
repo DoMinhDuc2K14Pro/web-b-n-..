@@ -72,7 +72,7 @@ Lưu ý: Website chưa tích hợp cổng thanh toán, email thông báo đơn t
 
 ## Ưu đãi theo biên lợi nhuận
 - Một vật phẩm đủ điều kiện: giảm 5%; từ hai vật phẩm đủ điều kiện: giảm tối đa 8%.
-- Đang bật mức giảm tối đa 8% cho Buddha, Portal, Shadow, Blizzard, Gas, T-Rex, Lightning, Yeti, Kitsune và Magnet.
+- Đang bật mức giảm tối đa 8% cho Buddha, Portal, Shadow, Blizzard, Gas, Yeti, Kitsune và Magnet; T-Rex và Lightning chỉ tối đa 5%.
 - Gravity, Pain, Spirit, Tiger, Control, Mammoth, Dough, Venom và các món chưa xác nhận được biên lãi giữ nguyên giá.
 - Giới hạn giảm trên mỗi sản phẩm nằm ở `products.promo_discount_cap`: 0 = không giảm, 5 = tối đa 5%, 8 = tối đa 8%. RPC `create_order` xác định lại chiết khấu từ dữ liệu máy chủ trước khi lưu đơn.
 - Khi đổi giá vốn/giá bán, chỉ mở ưu đãi sau khi kiểm tra lãi còn lại; không dựa riêng vào giá bán.
