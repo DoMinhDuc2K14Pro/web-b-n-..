@@ -77,3 +77,12 @@ Lưu ý: Website chưa tích hợp cổng thanh toán, email thông báo đơn t
 - Giới hạn giảm trên mỗi sản phẩm nằm ở `products.promo_discount_cap`: 0 = không giảm, 5 = tối đa 5%, 8 = tối đa 8%. RPC `create_order` xác định lại chiết khấu từ dữ liệu máy chủ trước khi lưu đơn.
 - Khi đổi giá vốn/giá bán, chỉ mở ưu đãi sau khi kiểm tra lãi còn lại; không dựa riêng vào giá bán.
 
+
+## Bảo vệ lợi nhuận cho chương trình khuyến mãi
+- Giá vốn nằm trong bảng riêng `public.product_costs`, không được cấp quyền đọc cho `anon` hoặc `authenticated`.
+- RPC `create_order` chỉ giảm giá trái có giá vốn đã ghi nhận và luôn giữ ít nhất 5.000đ lãi gộp/trái sau giảm, trước các chi phí khác.
+- Trigger tự hạ/tắt trần ưu đãi khi giá bán giảm hoặc giá vốn tăng. T-Rex và Lightning tối đa 5%; các trái đủ điều kiện còn lại tối đa 8%.
+- Sản phẩm có giá bán thấp hơn giá vốn đã lưu bị chặn khi gửi đơn.
+- Mammoth hiện tạm ngừng nhận đơn vì giá bán 30.000đ thấp hơn giá vốn đã lưu 35.000đ. Chỉ mở lại khi shop xác nhận giá vốn hoặc điều chỉnh giá bán.
+- Giá vốn còn lại chưa được xác nhận thì không bật ưu đãi. Lãi gộp 5.000đ chưa trừ phí cổng thanh toán, chi phí quảng cáo hoặc các chi phí kinh doanh khác.
+
