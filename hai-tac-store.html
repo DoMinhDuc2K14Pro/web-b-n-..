@@ -204,8 +204,81 @@ button:focus-visible,.btn:focus-visible,.chip:focus-visible,.add:focus-visible,.
 @media(max-width:830px){.promo-layout{grid-template-columns:1fr;gap:14px;padding:12px}.promo-copy{padding:4px 3px 10px}}
 @media(prefers-reduced-motion:reduce){.promo-layout:before,.promo-layout:after,.promo-image-frame:after,.promo-offer:after{animation:none!important}}
 </style>
+
+<style id="haitac-sale-popup-style">
+body.sale-modal-open{overflow:hidden}
+.sale-modal[hidden]{display:none!important}
+.sale-modal{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:16px}
+.sale-backdrop{position:absolute;inset:0;background:rgba(3,6,18,.86);backdrop-filter:blur(9px)}
+.sale-dialog{width:min(960px,100%);position:relative;overflow:hidden;border:1px solid #b06cff;border-radius:22px;background:#10182d;box-shadow:0 0 28px #b44cff66,0 24px 90px #000c;animation:salePopIn .38s cubic-bezier(.2,.9,.25,1.1) both}
+@keyframes salePopIn{from{opacity:0;transform:translateY(22px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+.sale-visual{position:relative;aspect-ratio:16/8.4;overflow:hidden;background:#090f25}
+.sale-visual>img{display:block;width:100%;height:100%;object-fit:cover}
+.sale-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,7,23,.88) 0%,rgba(7,9,28,.72) 43%,rgba(7,9,28,.05) 75%),linear-gradient(0deg,rgba(5,8,21,.25),transparent 42%);pointer-events:none}
+.sale-copy{position:absolute;z-index:2;left:5%;top:9%;width:min(55%,490px);height:82%;display:flex;flex-direction:column;justify-content:center}
+.sale-copy .eyebrow{color:#73f1ff;text-shadow:0 0 13px #44dfff99;font-size:clamp(9px,1.1vw,12px)}
+.sale-copy h2{font-size:clamp(26px,5.1vw,57px);line-height:.95;letter-spacing:-1.3px;margin:8px 0 12px;color:#ffe36c;text-shadow:0 0 18px #ff7f30,0 3px 0 #713426}
+.sale-copy h2 span{display:block;color:#fff;text-shadow:0 0 18px #75e9ff}
+.sale-deals{display:flex;gap:9px;flex-wrap:wrap;margin:3px 0 10px}
+.sale-deal{min-width:112px;padding:7px 11px;border:1px solid #ffcf64;border-radius:12px;background:linear-gradient(130deg,#582340eF,#182444eF);box-shadow:0 0 16px #ff973b55}
+.sale-deal small{display:block;font-size:clamp(8px,1vw,10px);font-weight:900;color:#fff0d8;letter-spacing:.5px}
+.sale-deal b{display:block;font-size:clamp(20px,3.1vw,34px);line-height:1;color:#ffe66d;text-shadow:0 0 12px #ff713c}
+.sale-copy>p{font-size:clamp(9px,1.15vw,12px);line-height:1.45;color:#ecedff;margin:3px 0 0;text-shadow:0 1px 5px #000}
+.sale-footer{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 17px;background:linear-gradient(90deg,#101a30,#211638);border-top:1px solid #694c91}
+.sale-footer p{margin:0;color:#b9c8e3;font-size:11px;line-height:1.45}
+.sale-footer-actions{display:flex;gap:8px;align-items:center;flex-shrink:0}
+.sale-close{position:absolute;top:10px;right:11px;z-index:5;width:36px;height:36px;border-radius:50%;border:1px solid #ffffff88;background:#091326cc;color:#fff;font-size:24px;line-height:1;cursor:pointer;box-shadow:0 0 12px #72e8ff55}
+.sale-close:hover{background:#df4264;transform:rotate(90deg)}
+.sale-dismiss{border:1px solid #62738f;background:#111e34;color:#dbe6fa;border-radius:11px;padding:9px 12px;font-size:12px;font-weight:800;cursor:pointer}
+.sale-dismiss:hover{border-color:#ffcf64;color:#ffe66d}
+@media(max-width:620px){
+ .sale-modal{padding:9px}
+ .sale-dialog{border-radius:16px}
+ .sale-visual{aspect-ratio:4/5}
+ .sale-visual>img{object-fit:cover;object-position:59% center}
+ .sale-visual:after{background:linear-gradient(90deg,rgba(4,7,23,.89),rgba(7,9,28,.45) 75%),linear-gradient(0deg,rgba(5,8,21,.42),transparent 55%)}
+ .sale-copy{left:5%;top:8%;width:76%;height:84%}
+ .sale-copy h2{font-size:clamp(30px,9vw,46px)}
+ .sale-deals{gap:6px}
+ .sale-deal{min-width:106px;padding:7px 9px}
+ .sale-deal b{font-size:27px}
+ .sale-copy>p{font-size:11px;max-width:95%}
+ .sale-footer{align-items:stretch;flex-direction:column;padding:10px 12px}
+ .sale-footer p{font-size:10px}
+ .sale-footer-actions{justify-content:flex-end}
+ .sale-footer-actions .btn{padding:9px 13px}
+}
+@media(prefers-reduced-motion:reduce){.sale-dialog{animation:none!important}}
+</style>
 </head>
 <body>
+
+<div class="sale-modal" id="salePopup" hidden>
+ <div class="sale-backdrop" id="saleBackdrop"></div>
+ <section class="sale-dialog" role="dialog" aria-modal="true" aria-labelledby="salePopupTitle" aria-describedby="salePopupDescription">
+  <button class="sale-close" type="button" id="saleClose" aria-label="Đóng thông báo ưu đãi">×</button>
+  <div class="sale-visual">
+   <img id="salePopupImage" alt="Thông báo đại tiệc giảm giá HaiTacStore7S với kho báu và trái ác quỷ phát sáng" decoding="async">
+   <div class="sale-copy">
+    <div class="eyebrow">🏴‍☠️ HAITACSTORE7S · ƯU ĐÃI ĐẶC BIỆT</div>
+    <h2 id="salePopupTitle">ĐẠI TIỆC <span>GIẢM GIÁ!</span></h2>
+    <div class="sale-deals">
+     <div class="sale-deal"><small>MUA 1 TRÁI ĐỦ ĐIỀU KIỆN</small><b>GIẢM 5%</b></div>
+     <div class="sale-deal"><small>MUA TỪ 2 TRÁI ĐỦ ĐIỀU KIỆN</small><b>TỐI ĐA 8%</b></div>
+    </div>
+    <p id="salePopupDescription">Buddha · Portal · Shadow · Blizzard · Gas · T-Rex · Lightning · Yeti · Kitsune · Magnet. T-Rex và Lightning tối đa 5%; các trái còn lại trong danh sách tối đa 8%.</p>
+   </div>
+  </div>
+  <div class="sale-footer">
+   <p>Không áp dụng cho Mammoth, các trái chưa xác nhận giá vốn hoặc dịch vụ. Ưu đãi tự tính trong giỏ hàng.</p>
+   <div class="sale-footer-actions">
+    <button class="sale-dismiss" type="button" id="saleDismiss">Để sau</button>
+    <a class="btn" href="#catalog" id="saleShopNow">⚡ MUA NGAY</a>
+   </div>
+  </div>
+ </section>
+</div>
+
 <div class="top"><div class="wrap"><span>⚓ HaiTacStore7S · SHOP GAME & VẬT PHẨM</span><span>Thanh toán và giao dịch theo xác nhận của shop</span></div></div>
 <header><div class="wrap nav"><a class="brand" href="#"><div class="logo">☠</div><div><b>HaiTacStore7S</b><small>GAME ITEMS · SERVICES</small></div></a><nav class="navlinks" id="mainNav"><a href="#home">Trang chủ</a><a href="#catalog">Bảng giá</a><a href="#uu-dai">Ưu đãi</a><a href="#guide">Hướng dẫn</a><a href="./faq.html">Hỏi đáp</a><a href="./terms.html">Điều khoản</a><a href="./privacy.html">Bảo mật</a><a href="./auth.html">Tài khoản</a></nav><button class="menu-toggle" type="button" aria-label="Mở menu" aria-expanded="false" onclick="toggleMobileMenu()">☰</button><div style="display:flex;gap:7px"><a href="./auth.html" class="btn small ghost">Đăng nhập</a><a href="./admin-login.html" class="btn small">Admin</a></div></div></header>
 <main>
@@ -213,20 +286,23 @@ button:focus-visible,.btn:focus-visible,.chip:focus-visible,.add:focus-visible,.
 <div class="hero-card neon-frame"><small>HaiTacStore7S</small><h2>Kho đồ dành cho<br>hành trình của bạn</h2><p>Giao diện tối, dễ nhìn trên điện thoại. Giá niêm yết rõ ràng, sản phẩm có chi tiết riêng.</p><div class="quick"><div class="neon-frame"><b>⚔️ Kiếm</b><span>Danh mục vũ khí</span></div><div class="neon-frame"><b>🍈 Trái</b><span>Danh mục trái ác quỷ</span></div><div class="neon-frame"><b>🔫 Súng</b><span>Trang bị chiến đấu</span></div><div class="neon-frame"><b>🧭 Dịch vụ</b><span>Cày thuê & hoạt động</span></div></div></div></div></section>
 <section class="promo-section" id="uu-dai">
  <div class="wrap"><div class="promo-layout neon-frame">
-  <div class="promo-image-frame"><img id="promoBannerImage" alt="Ưu đãi HaiTacStore7S: mua 1 vật phẩm giảm 5%, mua từ 2 vật phẩm giảm 8%" loading="lazy" decoding="async"></div>
+  <div class="promo-image-frame"><img id="promoBannerImage" alt="Đại tiệc giảm giá HaiTacStore7S: một trái giảm 5%, từ hai trái đủ điều kiện giảm tối đa 8%" loading="lazy" decoding="async"></div>
   <div class="promo-copy">
-   <div class="eyebrow">🔥 ƯU ĐÃI ĐANG ÁP DỤNG</div><h2>Ưu đãi bùng cháy!</h2>
-   <p>Chọn thêm vật phẩm cho hành trình chinh phục đại hải trình và nhận mức giảm tốt hơn.</p>
+   <div class="eyebrow">🔥 ƯU ĐÃI ĐANG ÁP DỤNG</div><h2>Đại tiệc kho báu!</h2>
+   <p>Chọn trái đủ điều kiện, giỏ hàng sẽ tự tính mức giảm theo từng món.</p>
    <div class="promo-offer-grid">
-    <div class="promo-offer"><span>MUA 1 MÓN ĐỦ ĐIỀU KIỆN</span><strong>GIẢM 5%</strong></div>
-    <div class="promo-offer"><span>MUA TỪ 2 MÓN ĐỦ ĐIỀU KIỆN</span><strong>TỐI ĐA 8%</strong></div>
+    <div class="promo-offer"><span>MUA 1 TRÁI ĐỦ ĐIỀU KIỆN</span><strong>GIẢM 5%</strong></div>
+    <div class="promo-offer"><span>TỪ 2 TRÁI ĐỦ ĐIỀU KIỆN</span><strong>TỐI ĐA 8%</strong></div>
    </div>
    <div class="promo-items-list">
-    <p><b>GIẢM TỐI ĐA 8%:</b> Buddha · Portal · Shadow · Blizzard · Gas</p>
-    <p><b>GIẢM TỐI ĐA 8%:</b> T-Rex · Lightning · Yeti · Kitsune · Magnet</p>
+    <p><b>GIẢM TỐI ĐA 8%:</b> Buddha · Portal · Shadow · Blizzard · Gas · Yeti · Kitsune · Magnet</p>
+    <p><b>GIẢM TỐI ĐA 5%:</b> T-Rex · Lightning</p>
    </div>
-   <a class="btn" href="#catalog">Chọn vật phẩm nhận ưu đãi ↗</a>
-   <p class="promo-footnote">Một trái đủ điều kiện giảm 5%; từ 2 trái đủ điều kiện giảm tối đa 8%. Áp dụng cho Buddha, Portal, Shadow, Blizzard, Gas, T-Rex, Lightning, Yeti, Kitsune và Magnet. Các món chưa rõ giá vốn hoặc lãi mỏng giữ nguyên giá.</p>
+   <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <a class="btn" href="#catalog">Chọn trái nhận ưu đãi ↗</a>
+    <button class="btn small ghost" type="button" id="openSalePopup">🎁 Xem thông báo</button>
+   </div>
+   <p class="promo-footnote">Chỉ áp dụng cho 10 trái có giá vốn đã ghi nhận. Các trái còn lại, trang bị chưa rõ giá vốn và dịch vụ giữ nguyên giá. Mỗi món có mức giảm tối đa riêng để bảo vệ lợi nhuận shop.</p>
   </div>
  </div></div>
 </section>
@@ -320,7 +396,7 @@ let products = [
 {id:45,c:"Tạm thời",n:"Đánh Dough King",p:10000,u:"Một lượt",e:"👑",d:"Hỗ trợ hoạt động đánh Dough King.",x:"Giá ghi trên giấy: 10.000đ."},
 {id:46,c:"Tạm thời",n:"Cày mastery 1–300",p:15000,u:"Một mục",e:"📈",d:"Dịch vụ cày mastery từ cấp 1 đến 300.",x:"Giá ghi trên giấy: 15.000đ."}
 ];
-const FALLBACK_PROMO_CAPS={"Buddha - Phật Tổ":8,"Portal":8,"Shadow":8,"Blizzard":8,"Gas":8,"T-Rex - Khủng Long":8,"Lightning - Trái Lôi":8,"Yeti":8,"Kitsune":8,"Magnet - Nam Châm":8};
+const FALLBACK_PROMO_CAPS={"Buddha - Phật Tổ":8,"Portal":8,"Shadow":8,"Blizzard":8,"Gas":8,"T-Rex - Khủng Long":5,"Lightning - Trái Lôi":5,"Yeti":8,"Kitsune":8,"Magnet - Nam Châm":8};
 products.forEach(p=>{if(p.promoCap===undefined)p.promoCap=FALLBACK_PROMO_CAPS[p.n]||0});
 const categories=["Tất cả",...new Set(products.map(p=>p.c))];
 const CART_KEY="haitacstore7s-cart-v1";
@@ -436,7 +512,7 @@ function renderCart(){
  $("discount").textContent="-"+fmt(t.discount);
  $("sum").textContent=fmt(t.total);
  $("promoRule").textContent=t.eligibleCount>=2?"2+ món đủ điều kiện · tối đa 8%":t.eligibleCount===1?"1 món đủ điều kiện · giảm 5%":t.arr.length?"Chưa có món đủ điều kiện giảm giá":"Chưa có ưu đãi";
- $("promoCartHint").textContent=t.eligibleCount>=2?"Đã áp dụng mức giảm tối đa theo từng món; một số món chỉ giảm 5%.":t.eligibleCount===1?"Món này được giảm theo mức tối đa ghi trên thẻ sản phẩm. Thêm món đủ điều kiện để xét mức 8%.":"Ưu đãi chỉ áp dụng cho Portal, Shadow, Blizzard, Gas, Lôi, Yeti và Magnet. Các món khác giữ giá để bảo toàn lợi nhuận.";
+ $("promoCartHint").textContent=t.eligibleCount>=2?"Đã áp dụng mức giảm tối đa theo từng món; T-Rex và Lightning chỉ giảm tối đa 5%.":t.eligibleCount===1?"Đơn 1 trái đủ điều kiện đang giảm 5%. Thêm một trái đủ điều kiện để xét mức tối đa 8% trên các món có trần 8%.":"Ưu đãi chỉ áp dụng cho Buddha, Portal, Shadow, Blizzard, Gas, T-Rex, Lightning, Yeti, Kitsune và Magnet. T-Rex và Lightning chỉ giảm tối đa 5%; các món khác và dịch vụ giữ nguyên giá.";
  $("items").innerHTML=t.arr.length?t.arr.map(p=>'<div class="cart-item"><div><b>'+escapeHTML(p.n)+'</b><small>'+fmt(p.p)+' × '+cart[p.id]+(Number(p.promoCap)>0?' · giảm tối đa '+Number(p.promoCap)+'%':'')+'</small></div><div class="qty"><button onclick="change('+p.id+',-1)">−</button><b>'+cart[p.id]+'</b><button onclick="change('+p.id+',1)">＋</button></div></div>').join(""):'<p class="note">Giỏ hàng đang trống. Chọn món trong bảng giá nhé.</p>';
 }
 function openCart(){$("drawer").classList.add("open")}function closeCart(){$("drawer").classList.remove("open")}
@@ -511,11 +587,48 @@ if(new URLSearchParams(location.search).get("checkout")==="1")setTimeout(openCar
 </script>
 <script id="load-promo-banner">
 (async()=>{
- const files=["./assets/haitac-promo-image-1.b64.txt","./assets/haitac-promo-image-2.b64.txt","./assets/haitac-promo-image-3.b64.txt","./assets/haitac-promo-image-4.b64.txt"];
+ const files=[
+  "./assets/haitac-sale-image-01.b64.txt","./assets/haitac-sale-image-02.b64.txt",
+  "./assets/haitac-sale-image-03.b64.txt","./assets/haitac-sale-image-04.b64.txt",
+  "./assets/haitac-sale-image-05.b64.txt","./assets/haitac-sale-image-06.b64.txt",
+  "./assets/haitac-sale-image-07.b64.txt","./assets/haitac-sale-image-08.b64.txt"
+ ];
+ const popup=$("salePopup");
+ const today=(()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")})();
+ const storageKey="haitacstore7s-sale-popup-day";
+ const closePopup=()=>{
+  if(!popup)return;
+  popup.hidden=true;document.body.classList.remove("sale-modal-open");
+  try{localStorage.setItem(storageKey,today)}catch{}
+ };
+ const showPopup=()=>{
+  if(!popup)return;
+  popup.hidden=false;document.body.classList.add("sale-modal-open");
+  $("saleClose")?.focus();
+ };
+ $("saleClose")?.addEventListener("click",closePopup);
+ $("saleDismiss")?.addEventListener("click",closePopup);
+ $("saleBackdrop")?.addEventListener("click",closePopup);
+ $("saleShopNow")?.addEventListener("click",closePopup);
+ $("openSalePopup")?.addEventListener("click",showPopup);
+ document.addEventListener("keydown",event=>{if(event.key==="Escape"&&popup&&!popup.hidden)closePopup()});
+
  try{
-  const parts=await Promise.all(files.map(async url=>{const response=await fetch(url,{cache:"force-cache"});if(!response.ok)throw new Error("promo image chunk unavailable");return (await response.text()).trim()}));
-  $("promoBannerImage").src="data:image/webp;base64,"+parts.join("");
- }catch(error){console.warn("Không tải được ảnh ưu đãi",error);$("promoBannerImage").alt="Ưu đãi HaiTacStore7S: mua 1 vật phẩm giảm 5%, mua từ 2 vật phẩm giảm 8%";}
+  const parts=await Promise.all(files.map(async url=>{
+   const response=await fetch(url,{cache:"force-cache"});
+   if(!response.ok)throw new Error("Không tải được ảnh khuyến mãi.");
+   return (await response.text()).trim();
+  }));
+  const imageUrl="data:image/webp;base64,"+parts.join("");
+  $("promoBannerImage").src=imageUrl;
+  $("salePopupImage").src=imageUrl;
+ }catch(error){
+  console.warn("Không tải được ảnh ưu đãi",error);
+  $("salePopupImage").alt="Đại tiệc giảm giá HaiTacStore7S: một trái giảm 5%, từ hai trái đủ điều kiện giảm tối đa 8%";
+ }
+ let wasShown=false;
+ try{wasShown=localStorage.getItem(storageKey)===today}catch{}
+ if(!wasShown)setTimeout(showPopup,650);
 })();
 </script>
 <script id="neon-click-feedback">
