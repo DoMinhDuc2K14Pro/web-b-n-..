@@ -20,6 +20,7 @@ create table if not exists public.products (
  unit text not null default '',
  emoji text not null default '🎮',
  promo_discount_cap smallint not null default 0 check(promo_discount_cap in (0,5,8)),
+ sort_order integer not null default 0,
  active boolean not null default true,
  created_at timestamptz not null default now(),
  updated_at timestamptz not null default now()
@@ -238,19 +239,19 @@ insert into public.products(name,category,description,details,price_vnd,unit,emo
 ('Kabucha','Súng','Súng Kabucha.','',10000,'một món','🔫'),
 ('Venom Bow','Súng','Súng Venom Bow.','',12000,'một món','🏹'),
 ('Các súng khác','Súng','Nhận hỗ trợ các loại súng khác.','',10000,'mỗi món','🔫'),
-('Buddha','Trái','Trái Buddha.','Giá vốn 20.000đ; giá niêm yết 22.000đ.',22000,'một trái','🍈'),
-('Portal','Trái','Trái Portal.','Giá vốn 20.000đ; giá niêm yết 26.000đ.',26000,'một trái','🌀'),
-('Shadow','Trái','Trái Shadow.','Giá vốn 15.000đ; giá niêm yết 18.000đ.',18000,'một trái','🌑'),
-('Blizzard','Trái','Trái Blizzard.','Giá vốn 15.000đ; giá niêm yết 20.000đ.',20000,'một trái','❄️'),
-('Dough','Trái','Trái Dough.','Giá trên ảnh có nét sửa, vui lòng xác nhận.',35000,'một trái','🍩'),
-('Gas','Trái','Trái Gas.','Giá vốn 30.000đ; giá niêm yết 35.000đ.',35000,'một trái','☁️'),
-('T-Rex','Trái','Trái T-Rex.','Giá vốn 35.000đ; giá niêm yết 37.000đ.',37000,'một trái','🦖'),
-('Mammoth','Trái','Trái Mammoth.','Giá vốn 35.000đ; giá niêm yết 37.000đ.',37000,'một trái','🦣'),
-('Lôi','Trái','Tên giữ theo chữ ghi tay.','Giá vốn 40.000đ; giá niêm yết 45.000đ.',45000,'một trái','⚡'),
-('Venom','Trái','Mục Venom; trạng thái bán cần xác nhận.','Giá vốn 60.000đ; giá niêm yết 68.000đ.',68000,'một trái','☠️'),
-('Yeti','Trái','Trái Yeti.','Giá vốn 70.000đ; giá niêm yết 80.000đ.',80000,'một trái','❄️'),
-('Kitsune','Trái','Trái Kitsune.','Giá vốn 120.000đ; giá niêm yết 125.000đ.',125000,'một trái','🦊'),
-('Magnet','Trái','Trái Magnet.','Giá vốn 150.000đ; giá niêm yết 170.000đ.',170000,'một trái','🧲'),
+('Buddha - Phật Tổ','Trái','Trái Buddha - Phật Tổ.','Giá bán mới: 30.000đ / 1 trái.',30000,'1 trái','🟡'),
+('Portal','Trái','Trái Portal.','Giá bán mới: 30.000đ / 1 trái.',30000,'1 trái','🌀'),
+('Shadow','Trái','Trái Shadow.','Giá bán mới: 25.000đ / 1 trái.',25000,'1 trái','🌑'),
+('Blizzard','Trái','Trái Blizzard.','Giá bán mới: 25.000đ / 1 trái.',25000,'1 trái','❄️'),
+('Dough (Mochi - Bột)','Trái','Trái Dough (Mochi - Bột).','Giá bán mới: 45.000đ / 1 trái; giá vốn cần xác nhận.',45000,'1 trái','🍩'),
+('Gas','Trái','Trái Gas.','Giá bán mới: 45.000đ / 1 trái.',45000,'1 trái','☁️'),
+('T-Rex - Khủng Long','Trái','Trái T-Rex - Khủng Long.','Giá bán mới: 45.000đ / 1 trái.',45000,'1 trái','🦖'),
+('Mammoth - Ma Mút','Trái','Trái Mammoth - Ma Mút.','Giá bán mới: 30.000đ / 1 trái; cần xác nhận giá vốn vì dữ liệu cũ ghi 35.000đ.',30000,'1 trái','🦣'),
+('Lightning - Trái Lôi','Trái','Trái Lightning - Lôi.','Giá bán mới: 50.000đ / 1 trái.',50000,'1 trái','⚡'),
+('Venom - Độc','Trái','Trái Venom - Độc.','Giá bán mới: 130.000đ / 1 trái; giá vốn cần shop xác nhận.',130000,'1 trái','☠️'),
+('Yeti','Trái','Trái Yeti.','Giá bán mới: 95.000đ / 1 trái.',95000,'1 trái','❄️'),
+('Kitsune','Trái','Trái Kitsune.','Giá bán mới: 160.000đ / 1 trái.',160000,'1 trái','🦊'),
+('Magnet - Nam Châm','Trái','Trái Magnet - Nam Châm.','Giá bán mới: 180.000đ / 1 trái.',180000,'1 trái','🧲'),
 ('Huyền Cape','Trang bị','Trang bị Huyền Cape.','',15000,'mỗi chiếc','🧥'),
 ('Khiên Levi','Trang bị','Trang bị Khiên Levi.','Ghi chú giá khoảng 20.000–30.000đ, cần xác nhận.',25000,'một món','🛡️'),
 ('Cày 5m beli','Tạm thời','Hoạt động cày 5 triệu beli.','',10000,'một gói','💰'),
@@ -259,8 +260,35 @@ insert into public.products(name,category,description,details,price_vnd,unit,emo
 ('Up V2 Thú (Advanced)','Tạm thời','Nâng cấp V2 Thú Advanced.','7.000đ/chiêu.',7000,'mỗi chiêu','🐾'),
 ('Đánh Rip_indra','Tạm thời','Hỗ trợ hoạt động đánh Rip_indra.','',10000,'một lượt','⚔️'),
 ('Đánh Dough King','Tạm thời','Hỗ trợ hoạt động đánh Dough King.','',10000,'một lượt','👑'),
-('Cày mastery 1–300','Tạm thời','Cày mastery từ 1 đến 300.','',15000,'một gói','📈')
+('Cày mastery 1–300','Tạm thời','Cày mastery từ 1 đến 300.','',15000,'một gói','📈'),
+('Gravity','Trái','Trái Gravity.','Giá bán mới: 30.000đ / 1 trái; giá vốn cần xác nhận.',30000,'1 trái','🪐'),
+('Pain','Trái','Trái Pain.','Giá bán mới: 30.000đ / 1 trái; giá vốn cần xác nhận.',30000,'1 trái','🩷'),
+('Spirit - Linh Hồn','Trái','Trái Spirit - Linh Hồn.','Giá bán mới: 37.000đ / 1 trái; giá vốn cần xác nhận.',37000,'1 trái','👻'),
+('Tiger - Hổ (Báo Đốm cũ)','Trái','Trái Tiger - Hổ (Báo Đốm cũ).','Giá bán mới: 95.000đ / 1 trái; giá vốn cần xác nhận.',95000,'1 trái','🐯'),
+('Control - Điều Khiển','Trái','Trái Control - Điều Khiển.','Giá bán mới: 95.000đ / 1 trái; giá vốn cần xác nhận.',95000,'1 trái','🎛️')
 on conflict do nothing;
+
+-- Keep newly seeded products in a stable display order.
+update public.products set sort_order=id*100 where sort_order=0;
+update public.products set sort_order=2201 where category='Trái' and name='Shadow';
+update public.products set sort_order=2202 where category='Trái' and name='Blizzard';
+update public.products set sort_order=2203 where category='Trái' and name='Buddha - Phật Tổ';
+update public.products set sort_order=2204 where category='Trái' and name='Gravity';
+update public.products set sort_order=2205 where category='Trái' and name='Portal';
+update public.products set sort_order=2206 where category='Trái' and name='Mammoth - Ma Mút';
+update public.products set sort_order=2207 where category='Trái' and name='Pain';
+update public.products set sort_order=2208 where category='Trái' and name='Spirit - Linh Hồn';
+update public.products set sort_order=2209 where category='Trái' and name='Dough (Mochi - Bột)';
+update public.products set sort_order=2210 where category='Trái' and name='T-Rex - Khủng Long';
+update public.products set sort_order=2211 where category='Trái' and name='Gas';
+update public.products set sort_order=2212 where category='Trái' and name='Lightning - Trái Lôi';
+update public.products set sort_order=2213 where category='Trái' and name='Tiger - Hổ (Báo Đốm cũ)';
+update public.products set sort_order=2214 where category='Trái' and name='Yeti';
+update public.products set sort_order=2215 where category='Trái' and name='Control - Điều Khiển';
+update public.products set sort_order=2216 where category='Trái' and name='Venom - Độc';
+update public.products set sort_order=2217 where category='Trái' and name='Kitsune';
+update public.products set sort_order=2218 where category='Trái' and name='Magnet - Nam Châm';
+
 
 -- Promotions are enabled only for products with a sufficiently clear margin.
 update public.products
