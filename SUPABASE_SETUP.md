@@ -61,12 +61,19 @@ và
 
 Lưu ý: Website chưa tích hợp cổng thanh toán, email thông báo đơn tự động hoặc đồng bộ giỏ hàng giữa nhiều thiết bị.
 
+## Bảng giá trái mới
+Đã đồng bộ từ bảng giá shop gửi ngày 28/12/2026. Danh sách đang hiển thị 18 trái, đơn vị 1 trái:
+- Shadow 25.000đ; Blizzard 25.000đ; Buddha - Phật Tổ 30.000đ; Gravity 30.000đ; Portal 30.000đ; Mammoth - Ma Mút 30.000đ.
+- Pain 30.000đ; Spirit - Linh Hồn 37.000đ; Dough (Mochi - Bột) 45.000đ; T-Rex - Khủng Long 45.000đ; Gas 45.000đ; Lightning - Trái Lôi 50.000đ.
+- Tiger - Hổ (Báo Đốm cũ) 95.000đ; Yeti 95.000đ; Control - Điều Khiển 95.000đ; Venom - Độc 130.000đ; Kitsune 160.000đ; Magnet - Nam Châm 180.000đ.
+- Thứ tự hiển thị được lưu trong `products.sort_order`; sản phẩm mới và hình minh họa được đồng bộ vào website.
+- Lưu ý: giá vốn Mammoth trong dữ liệu cũ là 35.000đ, cao hơn giá bán mới trong ảnh (30.000đ). Món này chưa được áp dụng ưu đãi và cần shop xác nhận lại giá vốn.
+- Venom đã sửa về 130.000đ; giá cũ 1.000.000.000.000.000đ là lỗi dữ liệu.
 
 ## Ưu đãi theo biên lợi nhuận
-- Một vật phẩm đủ điều kiện: giảm 5%; từ hai vật phẩm đủ điều kiện: mức giảm tối đa 8%.
-- Giới hạn giảm trên mỗi sản phẩm nằm ở cột `products.promo_discount_cap`: 0 = không giảm, 5 = tối đa 5%, 8 = tối đa 8%.
-- Đang bật tối đa 8% cho Portal, Shadow, Blizzard và Gas; tối đa 5% cho Lôi, Yeti và Magnet.
-- Món chưa xác nhận giá vốn hoặc có biên lãi mỏng giữ nguyên giá. Dịch vụ không tham gia chương trình.
-- Trình duyệt hiển thị số tiền dự kiến; RPC `create_order` xác định lại chiết khấu từ cơ sở dữ liệu trước khi lưu đơn.
-- Khi thêm sản phẩm mới hoặc đổi giá, chỉ bật mức giảm sau khi kiểm tra phần lãi còn lại; không suy ra giá vốn chỉ từ giá bán.
+- Một vật phẩm đủ điều kiện: giảm 5%; từ hai vật phẩm đủ điều kiện: giảm tối đa 8%.
+- Đang bật mức giảm tối đa 8% cho Buddha, Portal, Shadow, Blizzard, Gas, T-Rex, Lightning, Yeti, Kitsune và Magnet.
+- Gravity, Pain, Spirit, Tiger, Control, Mammoth, Dough, Venom và các món chưa xác nhận được biên lãi giữ nguyên giá.
+- Giới hạn giảm trên mỗi sản phẩm nằm ở `products.promo_discount_cap`: 0 = không giảm, 5 = tối đa 5%, 8 = tối đa 8%. RPC `create_order` xác định lại chiết khấu từ dữ liệu máy chủ trước khi lưu đơn.
+- Khi đổi giá vốn/giá bán, chỉ mở ưu đãi sau khi kiểm tra lãi còn lại; không dựa riêng vào giá bán.
 
