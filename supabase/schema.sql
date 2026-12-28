@@ -292,17 +292,15 @@ update public.products set sort_order=2218 where category='Trái' and name='Magn
 
 -- Promotions are enabled only for products with a sufficiently clear margin.
 update public.products
-set promo_discount_cap = case name
-  when 'Portal' then 8
-  when 'Shadow' then 8
-  when 'Blizzard' then 8
-  when 'Gas' then 8
-  when 'Lôi' then 5
-  when 'Yeti' then 5
-  when 'Magnet' then 5
+set promo_discount_cap = case
+  when name in (
+    'Buddha - Phật Tổ','Portal','Shadow','Blizzard','Gas',
+    'Yeti','Kitsune','Magnet - Nam Châm'
+  ) then 8
+  when name in ('T-Rex - Khủng Long','Lightning - Trái Lôi') then 5
   else 0
 end
-where category in ('Trái','Kiếm','Súng','Trang bị');
+where category = 'Trái';
 
 -- Admins can manage member profile status. Role changes remain a manual SQL operation.
 drop policy if exists "admin manage profiles" on public.profiles;
