@@ -222,11 +222,11 @@ button:focus-visible,.btn:focus-visible,.chip:focus-visible,.add:focus-visible,.
     <div class="promo-offer"><span>MUA TỪ 2 MÓN ĐỦ ĐIỀU KIỆN</span><strong>TỐI ĐA 8%</strong></div>
    </div>
    <div class="promo-items-list">
-    <p><b>GIẢM TỐI ĐA 8%:</b> Portal · Shadow · Blizzard · Gas</p>
-    <p><b>GIẢM TỐI ĐA 5%:</b> Lôi · Yeti · Magnet</p>
+    <p><b>GIẢM TỐI ĐA 8%:</b> Buddha · Portal · Shadow · Blizzard · Gas</p>
+    <p><b>GIẢM TỐI ĐA 8%:</b> T-Rex · Lightning · Yeti · Kitsune · Magnet</p>
    </div>
    <a class="btn" href="#catalog">Chọn vật phẩm nhận ưu đãi ↗</a>
-   <p class="promo-footnote">Ưu đãi theo biên lợi nhuận, chỉ áp dụng món có nhãn ƯU ĐÃI. Portal, Shadow, Blizzard, Gas: tối đa 8%; Lôi, Yeti, Magnet: tối đa 5%. Món chưa rõ giá vốn hoặc lãi mỏng giữ nguyên giá.</p>
+   <p class="promo-footnote">Một trái đủ điều kiện giảm 5%; từ 2 trái đủ điều kiện giảm tối đa 8%. Áp dụng cho Buddha, Portal, Shadow, Blizzard, Gas, T-Rex, Lightning, Yeti, Kitsune và Magnet. Các món chưa rõ giá vốn hoặc lãi mỏng giữ nguyên giá.</p>
   </div>
  </div></div>
 </section>
@@ -291,19 +291,24 @@ let products = [
 {id:21,c:"Súng",n:"Kabucha",p:10000,u:"Một món",e:"🔫",d:"Súng Kabucha.",x:"Giá ghi trên giấy: 10.000đ."},
 {id:22,c:"Súng",n:"Venom Bow",p:12000,u:"Một món",e:"🏹",d:"Súng Venom Bow.",x:"Giá ghi trên giấy: 12.000đ."},
 {id:23,c:"Súng",n:"Các súng khác",p:10000,u:"Mỗi món",e:"🔫",d:"Nhận hỗ trợ các loại súng khác ngoài danh sách.",x:"Giá ghi trên giấy: từ 10.000đ."},
-{id:24,c:"Trái",n:"Buddha",p:22000,u:"Giá niêm yết",e:"🍈",d:"Trái Buddha. Bảng ghi giá gốc 20.000đ và giá niêm yết 22.000đ.",x:"Giá vốn: 20.000đ · Giá niêm yết: 22.000đ."},
-{id:25,c:"Trái",n:"Portal",p:26000,u:"Giá niêm yết",e:"🌀",d:"Trái Portal.",x:"Giá vốn: 20.000đ · Giá niêm yết: 26.000đ."},
-{id:26,c:"Trái",n:"Shadow",p:18000,u:"Giá niêm yết",e:"🌑",d:"Trái Shadow.",x:"Giá vốn: 15.000đ · Giá niêm yết: 18.000đ."},
-{id:27,c:"Trái",n:"Blizzard",p:20000,u:"Giá niêm yết",e:"❄️",d:"Trái Blizzard.",x:"Giá vốn: 15.000đ · Giá niêm yết: 20.000đ."},
-{id:28,c:"Trái",n:"Dough",p:35000,u:"Giá niêm yết (ghi chú mờ)",e:"🍩",d:"Trái Dough.",x:"Giá vốn: 30.000đ. Giá niêm yết có nét ghi sửa, gần 35.000đ; vui lòng xác nhận lại."},
-{id:29,c:"Trái",n:"Gas",p:35000,u:"Giá niêm yết",e:"☁️",d:"Trái Gas.",x:"Giá vốn: 30.000đ · Giá niêm yết: 35.000đ."},
-{id:30,c:"Trái",n:"T-Rex",p:37000,u:"Giá niêm yết",e:"🦖",d:"Trái T-Rex.",x:"Giá vốn: 35.000đ · Giá niêm yết: 37.000đ."},
-{id:31,c:"Trái",n:"Mammoth",p:37000,u:"Giá niêm yết",e:"🦣",d:"Trái Mammoth.",x:"Giá vốn: 35.000đ · Giá niêm yết: 37.000đ."},
-{id:32,c:"Trái",n:"Lôi",p:45000,u:"Tên trên giấy: Lôi",e:"⚡",d:"Dòng cuối bảng trái ghi 'Lôi'.",x:"Giá vốn: 40.000đ · Giá niêm yết: 45.000đ. Tên vật phẩm giữ như cách ghi trên giấy."},
-{id:33,c:"Trái",n:"Venom (No Tired)",p:68000,u:"Hiện chưa bán? / giá niêm yết",e:"☠️",d:"Nhóm trái Venom ở phần có ghi chú 'hiện chưa bán'.",x:"Giá vốn: 60.000đ · Giá niêm yết: 68.000đ. Ghi chú bên trái có chữ 'No Tried' không rõ; cần xác nhận trạng thái."},
-{id:34,c:"Trái",n:"Yeti",p:80000,u:"Giá niêm yết",e:"❄️",d:"Trái Yeti.",x:"Giá vốn: 70.000đ · Giá niêm yết: 80.000đ."},
-{id:35,c:"Trái",n:"Kitsune",p:125000,u:"Giá niêm yết",e:"🦊",d:"Trái Kitsune.",x:"Giá vốn: 120.000đ · Giá niêm yết: 125.000đ."},
-{id:36,c:"Trái",n:"Magnet",p:170000,u:"Giá niêm yết",e:"🧲",d:"Trái Magnet.",x:"Giá vốn: 150.000đ · Giá niêm yết: 170.000đ."},
+{id:26,c:"Trái",n:"Shadow",p:25000,u:"1 trái",e:"🌑",d:"Trái Shadow.",x:"Giá bán mới theo bảng giá shop cung cấp: 25.000đ / 1 trái. Giá vốn tham khảo trước đây: 15.000đ."},
+{id:27,c:"Trái",n:"Blizzard",p:25000,u:"1 trái",e:"❄️",d:"Trái Blizzard.",x:"Giá bán mới theo bảng giá shop cung cấp: 25.000đ / 1 trái. Giá vốn tham khảo trước đây: 15.000đ."},
+{id:24,c:"Trái",n:"Buddha - Phật Tổ",p:30000,u:"1 trái",e:"🟡",d:"Trái Buddha - Phật Tổ.",x:"Giá bán mới theo bảng giá shop cung cấp: 30.000đ / 1 trái. Giá vốn tham khảo trước đây: 20.000đ."},
+{id:47,c:"Trái",n:"Gravity",p:30000,u:"1 trái",e:"🪐",d:"Trái Gravity.",x:"Giá bán mới theo bảng giá shop cung cấp: 30.000đ / 1 trái. Giá vốn chưa được xác nhận."},
+{id:25,c:"Trái",n:"Portal",p:30000,u:"1 trái",e:"🌀",d:"Trái Portal.",x:"Giá bán mới theo bảng giá shop cung cấp: 30.000đ / 1 trái. Giá vốn tham khảo trước đây: 20.000đ."},
+{id:31,c:"Trái",n:"Mammoth - Ma Mút",p:30000,u:"1 trái",e:"🦣",d:"Trái Mammoth - Ma Mút.",x:"Giá bán mới theo bảng giá shop cung cấp: 30.000đ / 1 trái. Lưu ý: giá vốn cũ ghi 35.000đ, cần shop xác nhận."},
+{id:48,c:"Trái",n:"Pain",p:30000,u:"1 trái",e:"🩷",d:"Trái Pain.",x:"Giá bán mới theo bảng giá shop cung cấp: 30.000đ / 1 trái. Giá vốn chưa được xác nhận."},
+{id:49,c:"Trái",n:"Spirit - Linh Hồn",p:37000,u:"1 trái",e:"👻",d:"Trái Spirit - Linh Hồn.",x:"Giá bán mới theo bảng giá shop cung cấp: 37.000đ / 1 trái. Giá vốn chưa được xác nhận."},
+{id:28,c:"Trái",n:"Dough (Mochi - Bột)",p:45000,u:"1 trái",e:"🍩",d:"Trái Dough (Mochi - Bột).",x:"Giá bán mới theo bảng giá shop cung cấp: 45.000đ / 1 trái. Giá vốn cần shop xác nhận."},
+{id:30,c:"Trái",n:"T-Rex - Khủng Long",p:45000,u:"1 trái",e:"🦖",d:"Trái T-Rex - Khủng Long.",x:"Giá bán mới theo bảng giá shop cung cấp: 45.000đ / 1 trái. Giá vốn tham khảo trước đây: 35.000đ."},
+{id:29,c:"Trái",n:"Gas",p:45000,u:"1 trái",e:"☁️",d:"Trái Gas.",x:"Giá bán mới theo bảng giá shop cung cấp: 45.000đ / 1 trái. Giá vốn tham khảo trước đây: 30.000đ."},
+{id:32,c:"Trái",n:"Lightning - Trái Lôi",p:50000,u:"1 trái",e:"⚡",d:"Trái Lightning - Lôi.",x:"Giá bán mới theo bảng giá shop cung cấp: 50.000đ / 1 trái. Giá vốn tham khảo trước đây: 40.000đ."},
+{id:50,c:"Trái",n:"Tiger - Hổ (Báo Đốm cũ)",p:95000,u:"1 trái",e:"🐯",d:"Trái Tiger - Hổ (Báo Đốm cũ).",x:"Giá bán mới theo bảng giá shop cung cấp: 95.000đ / 1 trái. Giá vốn chưa được xác nhận."},
+{id:34,c:"Trái",n:"Yeti",p:95000,u:"1 trái",e:"❄️",d:"Trái Yeti.",x:"Giá bán mới theo bảng giá shop cung cấp: 95.000đ / 1 trái. Giá vốn tham khảo trước đây: 70.000đ."},
+{id:51,c:"Trái",n:"Control - Điều Khiển",p:95000,u:"1 trái",e:"🎛️",d:"Trái Control - Điều Khiển.",x:"Giá bán mới theo bảng giá shop cung cấp: 95.000đ / 1 trái. Giá vốn chưa được xác nhận."},
+{id:33,c:"Trái",n:"Venom - Độc",p:130000,u:"1 trái",e:"☠️",d:"Trái Venom - Độc.",x:"Giá bán mới theo bảng giá shop cung cấp: 130.000đ / 1 trái. Giá vốn chưa được xác nhận."},
+{id:35,c:"Trái",n:"Kitsune",p:160000,u:"1 trái",e:"🦊",d:"Trái Kitsune.",x:"Giá bán mới theo bảng giá shop cung cấp: 160.000đ / 1 trái. Giá vốn tham khảo trước đây: 120.000đ."},
+{id:36,c:"Trái",n:"Magnet - Nam Châm",p:180000,u:"1 trái",e:"🧲",d:"Trái Magnet - Nam Châm.",x:"Giá bán mới theo bảng giá shop cung cấp: 180.000đ / 1 trái. Giá vốn tham khảo trước đây: 150.000đ."},
 {id:37,c:"Trang bị",n:"Huyền Cape",p:15000,u:"Mỗi chiếc",e:"🧥",d:"Trang bị Huyền Cape.",x:"Giá ghi trên giấy: 15.000đ/chiếc."},
 {id:38,c:"Trang bị",n:"Khiên Levi",p:25000,u:"20.000–30.000đ (khoảng giá ghi chú)",e:"🛡️",d:"Trang bị Khiên Levi.",x:"Ghi chú ghi khoảng 20.000–30.000đ trong thời gian 1 tuần; giá cụ thể cần shop báo lại."},
 {id:39,c:"Tạm thời",n:"Cày 2m beli",p:40000,u:"Up V2 Thú (Normal)",e:"💰",d:"Hoạt động cày 2 triệu beli.",x:"Giá ghi nhìn thấy khoảng 40.000đ; ghi chú bên cạnh: Up V2 Thú (Normal) 5.000đ/chiêu. Cần xác nhận đúng gói."},
@@ -315,7 +320,7 @@ let products = [
 {id:45,c:"Tạm thời",n:"Đánh Dough King",p:10000,u:"Một lượt",e:"👑",d:"Hỗ trợ hoạt động đánh Dough King.",x:"Giá ghi trên giấy: 10.000đ."},
 {id:46,c:"Tạm thời",n:"Cày mastery 1–300",p:15000,u:"Một mục",e:"📈",d:"Dịch vụ cày mastery từ cấp 1 đến 300.",x:"Giá ghi trên giấy: 15.000đ."}
 ];
-const FALLBACK_PROMO_CAPS={"Portal":8,"Shadow":8,"Blizzard":8,"Gas":8,"Lôi":5,"Yeti":5,"Magnet":5};
+const FALLBACK_PROMO_CAPS={"Buddha - Phật Tổ":8,"Portal":8,"Shadow":8,"Blizzard":8,"Gas":8,"T-Rex - Khủng Long":8,"Lightning - Trái Lôi":8,"Yeti":8,"Kitsune":8,"Magnet - Nam Châm":8};
 products.forEach(p=>{if(p.promoCap===undefined)p.promoCap=FALLBACK_PROMO_CAPS[p.n]||0});
 const categories=["Tất cả",...new Set(products.map(p=>p.c))];
 const CART_KEY="haitacstore7s-cart-v1";
@@ -336,7 +341,12 @@ const FRUIT_ART = Object.freeze({
  "venom":"https://bloxdex.gg/media/e/17919/715296ee9302685d-512.webp",
  "yeti":"https://bloxdex.gg/media/e/17943/f194c42a01e10e88-512.webp",
  "kitsune":"https://bloxdex.gg/media/e/17938/be07ec067c6f44dd-512.webp",
- "magnet":"https://bloxdex.gg/media/e/17948/896b3a0f6578535a-512.webp"
+ "magnet":"https://bloxdex.gg/media/e/17948/896b3a0f6578535a-512.webp",
+ "gravity":"https://wiki-media.bloxodes.com/994732206/fruits/gravity-fdf048d6fc36ff5c.webp",
+ "pain":"https://wiki-media.bloxodes.com/994732206/fruits/pain-de81d21cc8060837.webp",
+ "spirit":"https://wiki-media.bloxodes.com/994732206/fruits/spirit-ac5edcd55fbe6411.webp",
+ "tiger":"https://wiki-media.bloxodes.com/994732206/fruits/tiger-78947303bcd6952d.webp",
+ "control":"https://wiki-media.bloxodes.com/994732206/fruits/control-9ff928f751839c63.webp"
 });
 const ITEM_ART = Object.freeze({
  "cursed-dual-katana":"https://bloxfruitsdatabase.com/item-images/cursed-dual-katana.webp",
@@ -359,13 +369,29 @@ function fruitArtKey(p){
 }
 function fruitVisual(p,large=false){
  const key=String(p.n||"").toLowerCase().trim();
- let src="";
+ let fruitKey="";
  if(p.c==="Trái"){
-  let fruitKey=key;
-  if(key==="lôi"||key==="loi")fruitKey="lightning";
-  if(key.startsWith("venom"))fruitKey="venom";
-  src=FRUIT_ART[fruitKey]||"";
- }else if(p.c==="Kiếm"){
+  if(key.startsWith("buddha"))fruitKey="buddha";
+  else if(key.startsWith("portal"))fruitKey="portal";
+  else if(key.startsWith("shadow"))fruitKey="shadow";
+  else if(key.startsWith("blizzard"))fruitKey="blizzard";
+  else if(key.startsWith("dough"))fruitKey="dough";
+  else if(key.startsWith("gas"))fruitKey="gas";
+  else if(key.startsWith("t-rex"))fruitKey="t-rex";
+  else if(key.startsWith("mammoth"))fruitKey="mammoth";
+  else if(key.startsWith("lightning")||key.startsWith("lôi"))fruitKey="lightning";
+  else if(key.startsWith("venom"))fruitKey="venom";
+  else if(key.startsWith("yeti"))fruitKey="yeti";
+  else if(key.startsWith("kitsune"))fruitKey="kitsune";
+  else if(key.startsWith("magnet"))fruitKey="magnet";
+  else if(key.startsWith("gravity"))fruitKey="gravity";
+  else if(key.startsWith("pain"))fruitKey="pain";
+  else if(key.startsWith("spirit"))fruitKey="spirit";
+  else if(key.startsWith("tiger"))fruitKey="tiger";
+  else if(key.startsWith("control"))fruitKey="control";
+ }
+ let src=fruitKey?FRUIT_ART[fruitKey]:"";
+ if(p.c==="Kiếm"){
   if(key.startsWith("song đao"))src=ITEM_ART["cursed-dual-katana"];
   else if(key.startsWith("ttk"))src=ITEM_ART["true-triple-katana"];
   else if(key.includes("hallow scythe"))src=ITEM_ART["hallow-scythe"];
@@ -475,7 +501,7 @@ if(!SUPABASE_URL.includes('YOUR-PROJECT')&&!SUPABASE_ANON_KEY.includes('YOUR_SUP
   const storage=localStorage.getItem(storageKey)?localStorage:(sessionStorage.getItem(storageKey)?sessionStorage:localStorage);
   const sb=createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{storage,persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
   window.storeSupabase=sb;
-  const {data,error}=await sb.from("products").select("id,name,category,description,details,price_vnd,unit,emoji,promo_discount_cap").eq("active",true).order("id");
+  const {data,error}=await sb.from("products").select("id,name,category,description,details,price_vnd,unit,emoji,promo_discount_cap,sort_order").eq("active",true).order("sort_order").order("id");
   if(error)throw error;
   if(data?.length){products=data.map(p=>({id:p.id,c:p.category,n:p.name,p:Number(p.price_vnd),u:p.unit,e:p.emoji,d:p.description,x:p.details,promoCap:Number(p.promo_discount_cap||0)}));categories.splice(0,categories.length,"Tất cả",...new Set(products.map(p=>p.c)));window.storeCatalogReady=true;renderFilters();renderGrid();renderCart();$("productCount").textContent=products.length;}
   else throw new Error("Chưa có sản phẩm đang bán trong cơ sở dữ liệu.");
