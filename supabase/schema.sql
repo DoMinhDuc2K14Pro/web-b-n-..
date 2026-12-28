@@ -350,3 +350,235 @@ end;
 $$;
 revoke all on function public.consume_member_registration_attempt(text) from public, anon, authenticated;
 grant execute on function public.consume_member_registration_attempt(text) to service_role;
+
+
+
+-- Private cost register and server-side margin guard for promotions.
+-- Never grant this table to anon/authenticated or select it from the storefront.
+create table if not exists public.product_costs (
+  product_id bigint primary key references public.products(id) on delete cascade,
+  cost_vnd bigint not null check (cost_vnd >= 0),
+  updated_at timestamptz not null default now()
+);
+alter table public.product_costs enable row level security;
+revoke all on table public.product_costs from public, anon, authenticated;
+grant all on table public.product_costs to service_role;
+
+insert into public.product_costs(product_id,cost_vnd) values
+ (22,20000),(23,20000),(24,15000),(25,15000),(27,30000),
+ (28,35000),(29,35000),(30,40000),(32,70000),(33,120000),(34,150000)
+on conflict(product_id) do update
+set cost_vnd=excluded.cost_vnd, updated_at=now();
+
+create or replace function public.apply_margin_protected_promo_cap()
+returns trigger
+language plpgsql
+security definer
+set search_path=public
+as $$
+declare
+  v_cost bigint;
+  v_allowed numeric;
+begin
+  if new.category <> 'Trái' or coalesce(new.promo_discount_cap,0)=0 then
+    new.promo_discount_cap := 0;
+    return new;
+  end if;
+
+  select cost_vnd into v_cost
+  from public.product_costs
+  where product_id=new.id;
+
+  if v_cost is null or new.price_vnd <= v_cost + 5000 then
+    new.promo_discount_cap := 0;
+    return new;
+  end if;
+
+  v_allowed := floor(((new.price_vnd - v_cost - 5000)::numeric * 100) / new.price_vnd);
+  if v_allowed < 5 then
+    new.promo_discount_cap := 0;
+  elsif v_allowed < 8 and new.promo_discount_cap > 5 then
+    new.promo_discount_cap := 5;
+  elsif new.promo_discount_cap not in (0,5,8) then
+    new.promo_discount_cap := 0;
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists products_margin_promo_guard on public.products;
+create trigger products_margin_promo_guard
+before insert or update of category, price_vnd, promo_discount_cap
+on public.products
+for each row execute function public.apply_margin_protected_promo_cap();
+
+create or replace function public.recheck_product_promo_after_cost_change()
+returns trigger
+language plpgsql
+security definer
+set search_path=public
+as $$
+declare
+  v_product_id bigint;
+begin
+  if tg_op='DELETE' then
+    v_product_id := old.product_id;
+  else
+    v_product_id := new.product_id;
+  end if;
+  update public.products
+  set promo_discount_cap = promo_discount_cap
+  where id=v_product_id;
+  return null;
+end;
+$$;
+
+drop trigger if exists product_costs_margin_promo_guard on public.product_costs;
+create trigger product_costs_margin_promo_guard
+after insert or update of cost_vnd or delete
+on public.product_costs
+for each row execute function public.recheck_product_promo_after_cost_change();
+
+-- Enable only products with known costs; keep a minimum 5,000đ gross-profit buffer after discount.
+update public.products
+set promo_discount_cap = case
+  when name in ('Buddha - Phật Tổ','Portal','Shadow','Blizzard','Gas','Yeti','Kitsune','Magnet - Nam Châm') then 8
+  when name in ('T-Rex - Khủng Long','Lightning - Trái Lôi') then 5
+  else 0
+end
+where category='Trái';
+
+-- Mammoth's recorded cost is 35,000đ while its current price is 30,000đ; pause orders pending cost/price confirmation.
+update public.products
+set active=false,
+    details='Tạm ngừng nhận đơn: giá bán 30.000đ thấp hơn giá vốn đã lưu 35.000đ. Chỉ mở lại sau khi shop xác nhận giá vốn hoặc cập nhật giá bán.'
+where id=29 and name='Mammoth - Ma Mút' and category='Trái';
+
+create or replace function public.create_order(p_items jsonb, p_customer_note text default '')
+returns uuid
+language plpgsql
+security definer
+set search_path=public
+as $$
+declare
+  v_order_id uuid;
+  v_total bigint;
+  v_subtotal bigint;
+  v_eligible_count integer;
+  v_count integer;
+  v_discount bigint;
+  v_discount_rate numeric := 0;
+  v_promo_note text;
+begin
+  if auth.uid() is null then raise exception 'Bạn cần đăng nhập để gửi đơn.'; end if;
+  if not exists(select 1 from public.profiles where id=auth.uid() and is_suspended=false) then
+    raise exception 'Tài khoản đang bị khóa.';
+  end if;
+  if p_items is null or jsonb_typeof(p_items) <> 'array' then
+    raise exception 'Danh sách sản phẩm không hợp lệ.';
+  end if;
+  if jsonb_array_length(p_items)=0 then raise exception 'Giỏ hàng đang trống.'; end if;
+
+  select count(*) into v_count
+  from jsonb_to_recordset(p_items) as x(product_id bigint, quantity integer);
+  if v_count=0 or v_count>50 then raise exception 'Số dòng sản phẩm không hợp lệ.'; end if;
+  if exists(
+    select 1 from jsonb_to_recordset(p_items) as x(product_id bigint, quantity integer)
+    where x.product_id is null or x.quantity is null or x.quantity<1 or x.quantity>50
+  ) then raise exception 'Số lượng sản phẩm không hợp lệ.'; end if;
+  if exists(
+    select 1
+    from (select x.product_id from jsonb_to_recordset(p_items) as x(product_id bigint, quantity integer) group by x.product_id) q
+    left join public.products p on p.id=q.product_id
+    where p.id is null or p.active is not true
+  ) then raise exception 'Có sản phẩm không còn kinh doanh. Vui lòng tải lại bảng giá.'; end if;
+
+  if exists(
+    select 1
+    from (
+      select product_id
+      from jsonb_to_recordset(p_items) as x(product_id bigint, quantity integer)
+      group by product_id
+    ) x
+    join public.products p on p.id=x.product_id
+    join public.product_costs pc on pc.product_id=p.id
+    where p.price_vnd < pc.cost_vnd
+  ) then
+    raise exception 'Có sản phẩm đang có giá bán thấp hơn giá vốn đã lưu. Shop cần cập nhật giá trước khi nhận đơn.';
+  end if;
+
+  select
+    sum(p.price_vnd*x.quantity)::bigint,
+    sum(case
+      when p.category='Trái'
+       and p.promo_discount_cap > 0
+       and pc.cost_vnd is not null
+       and p.price_vnd > pc.cost_vnd + 5000
+      then x.quantity else 0 end)::integer
+  into v_subtotal,v_eligible_count
+  from (
+    select product_id,sum(quantity)::integer quantity
+    from jsonb_to_recordset(p_items) as x(product_id bigint, quantity integer)
+    group by product_id
+  ) x
+  join public.products p on p.id=x.product_id
+  left join public.product_costs pc on pc.product_id=p.id;
+
+  v_eligible_count := coalesce(v_eligible_count,0);
+  v_discount_rate := case when v_eligible_count>=2 then 0.08
+                           when v_eligible_count=1 then 0.05
+                           else 0 end;
+
+  select coalesce(sum(round(
+    p.price_vnd*x.quantity *
+    least(
+      v_discount_rate,
+      p.promo_discount_cap::numeric/100,
+      greatest(0,(p.price_vnd-pc.cost_vnd-5000)::numeric/p.price_vnd)
+    )
+  )),0)::bigint
+  into v_discount
+  from (
+    select product_id,sum(quantity)::integer quantity
+    from jsonb_to_recordset(p_items) as x(product_id bigint, quantity integer)
+    group by product_id
+  ) x
+  join public.products p on p.id=x.product_id
+  join public.product_costs pc on pc.product_id=p.id
+  where p.category='Trái'
+    and p.promo_discount_cap>0
+    and p.price_vnd>pc.cost_vnd+5000;
+
+  v_total := v_subtotal - v_discount;
+  v_promo_note := case
+    when v_eligible_count>=2 then 'Ưu đãi 2+ trái đủ điều kiện: tối đa 8%; sàn lãi gộp 5.000đ/trái trước chi phí khác'
+    when v_eligible_count=1 then 'Ưu đãi 1 trái đủ điều kiện: tối đa 5%; sàn lãi gộp 5.000đ/trái trước chi phí khác'
+    else 'Đơn này không có trái đủ điều kiện nhận giảm giá'
+  end;
+
+  insert into public.orders(user_id,total_vnd,customer_note)
+  values(
+    auth.uid(),
+    v_total,
+    left(concat_ws(chr(10),
+      coalesce(left(p_customer_note,650),''),
+      v_promo_note || ' | Tạm tính: ' || v_subtotal || 'đ | Giảm: ' || v_discount || 'đ | Thành tiền: ' || v_total || 'đ'
+    ),1000)
+  )
+  returning id into v_order_id;
+
+  insert into public.order_items(order_id,product_id,product_name,unit_price_vnd,quantity)
+  select v_order_id,p.id,p.name,p.price_vnd,x.quantity
+  from (
+    select product_id,sum(quantity)::integer quantity
+    from jsonb_to_recordset(p_items) as x(product_id bigint, quantity integer)
+    group by product_id
+  ) x
+  join public.products p on p.id=x.product_id;
+
+  return v_order_id;
+end;
+$$;
+
+revoke all on function public.create_order(jsonb,text) from public, anon;
+grant execute on function public.create_order(jsonb,text) to authenticated;
