@@ -336,10 +336,10 @@ body.sale-modal-open{overflow:hidden}
 </section>
 <section class="wheel-section" id="vong-quay">
  <div class="wrap">
-  <div class="section-head"><div><div class="eyebrow">🎁 QUÀ TẶNG THÀNH VIÊN</div><h2>Vòng quay may mắn</h2><p class="wheel-intro">Quay miễn phí, không cần mua hàng. Nhận voucher cho lần mua trái tiếp theo — phần thưởng được xác nhận bởi hệ thống.</p></div></div>
+  <div class="section-head"><div><div class="eyebrow">🎁 QUÀ TẶNG THÀNH VIÊN</div><h2>Vòng quay may mắn</h2><p class="wheel-intro">Mỗi lượt quay có giá 5.000đ. Thanh toán một lần nhận một lượt, dùng cho một trong hai vòng. Hiện cổng thanh toán và thủ tục đang được hoàn thiện nên chưa thu tiền, chưa mở lượt quay.</p></div></div>
   <div class="wheel-grid">
    <article class="wheel-card neon-frame">
-    <div class="wheel-head"><h3>🍀 May Mắn</h3><span class="wheel-free">1 LƯỢT / NGÀY</span></div><p class="wheel-subtitle">Mỗi ngày một cơ hội nhận voucher giảm giá.</p>
+    <div class="wheel-head"><h3>🍀 May Mắn</h3><span class="wheel-free">5.000Đ / LƯỢT</span></div><p class="wheel-subtitle">Mỗi ngày một cơ hội nhận voucher giảm giá.</p>
     <div class="wheel-stage"><div class="wheel-disc-wrap"><div class="wheel-pointer"></div><div class="wheel-disc lucky" id="wheelLuckyDisc">
      <span class="wheel-label l0">0%<small>May mắn</small></span><span class="wheel-label l1">1%</span><span class="wheel-label l2">2%</span><span class="wheel-label l3">3%</span><span class="wheel-label l4">5%</span><div class="wheel-hub">☠</div>
     </div></div></div>
@@ -348,7 +348,7 @@ body.sale-modal-open{overflow:hidden}
     <p class="wheel-odds">Tỷ lệ: 0% (25%) · 1% (35%) · 2% (22%) · 3% (13%) · 5% (5%).</p>
    </article>
    <article class="wheel-card super neon-frame">
-    <div class="wheel-head"><h3>💎 Siêu May Mắn</h3><span class="wheel-free">1 LƯỢT / 7 NGÀY</span></div><p class="wheel-subtitle">Vòng quay đặc biệt với voucher giá trị cao hơn.</p>
+    <div class="wheel-head"><h3>💎 Siêu May Mắn</h3><span class="wheel-free">5.000Đ / LƯỢT</span></div><p class="wheel-subtitle">Vòng quay đặc biệt với voucher giá trị cao hơn.</p>
     <div class="wheel-stage"><div class="wheel-disc-wrap"><div class="wheel-pointer"></div><div class="wheel-disc super" id="wheelSuperDisc">
      <span class="wheel-label l0">0%<small>May mắn</small></span><span class="wheel-label l1">3%</span><span class="wheel-label l2">5%</span><span class="wheel-label l3">8%</span><span class="wheel-label l4">10%</span><div class="wheel-hub">👑</div>
     </div></div></div>
@@ -358,7 +358,7 @@ body.sale-modal-open{overflow:hidden}
    </article>
   </div>
   <div class="wheel-rewards"><h3>🎟️ Voucher của bạn</h3><div class="spin-reward-list" id="spinRewardList"><div class="wheel-status">Đăng nhập để xem voucher đã trúng.</div></div>
-   <p class="wheel-rules">Mỗi voucher dùng một lần, có hạn 7 ngày (vòng thường) hoặc 14 ngày (vòng siêu may mắn). Sao chép mã, chọn trái đủ điều kiện rồi dán vào ô Mã voucher trong giỏ hàng. Voucher thay thế, không cộng dồn ưu đãi tự động. Chỉ áp dụng cho trái có giá vốn đã xác nhận; hệ thống tự giới hạn mức giảm để giữ tối thiểu 5.000đ lãi gộp/trái trước chi phí khác. Không cần mua hàng để quay.</p>
+   <p class="wheel-rules">Mỗi lượt quay có giá 5.000đ và chỉ được cấp sau khi cổng thanh toán xác nhận tiền đã về. Một lượt trả tiền dùng cho một vòng bất kỳ. Hiện tính năng đang tạm khóa để hoàn tất cổng thanh toán và thủ tục cần thiết; website chưa thu tiền và chưa cho quay. Voucher trúng dùng một lần, có hạn 7 ngày (vòng thường) hoặc 14 ngày (vòng siêu may mắn), không cộng dồn ưu đãi tự động. Voucher chỉ áp dụng cho trái có giá vốn đã xác nhận; máy chủ giới hạn mức giảm để giữ tối thiểu 5.000đ lãi gộp/trái trước các chi phí khác.</p>
   </div>
  </div>
 </section>
@@ -562,10 +562,21 @@ function renderSpinRewards(rewards=[]){
 }
 function renderWheelStatus(data){
  const a=$("spinLuckyBtn"),b=$("spinSuperBtn");
- if(a){a.disabled=!data.lucky_available;a.textContent=data.lucky_available?"🎡 QUAY MIỄN PHÍ":"ĐÃ QUAY HÔM NAY"}
- if(b){b.disabled=!data.super_available;b.textContent=data.super_available?"💎 QUAY SIÊU MAY MẮN":"ĐÃ DÙNG LƯỢT TUẦN NÀY"}
- paintWheelStatus("spinLuckyStatus",data.lucky_available?"Lượt quay hôm nay đã sẵn sàng! Không cần mua hàng.":"Bạn đã dùng lượt hôm nay. Lượt mới mở lúc 00:00 ngày mai.",data.lucky_available);
- paintWheelStatus("spinSuperStatus",data.super_available?"Lượt Siêu May Mắn của bạn đang sẵn sàng!":"Bạn đã dùng lượt Siêu May Mắn trong 7 ngày gần đây.",data.super_available);
+ const enabled=Boolean(data.wheel_enabled);
+ const price=Number(data.spin_price_vnd||5000).toLocaleString("vi-VN")+"đ";
+ const credits=Number(data.paid_credits||0);
+ if(!enabled){
+  if(a){a.disabled=true;a.textContent="💳 "+price+" / LƯỢT · SẮP MỞ"}
+  if(b){b.disabled=true;b.textContent="💎 "+price+" / LƯỢT · SẮP MỞ"}
+  const msg="Mỗi lượt "+price+". Hiện shop đang hoàn tất cổng thanh toán và thủ tục cần thiết; chưa nhận tiền, chưa cấp lượt quay.";
+  paintWheelStatus("spinLuckyStatus",msg);
+  paintWheelStatus("spinSuperStatus",msg);
+ }else{
+  if(a){a.disabled=!data.lucky_available;a.textContent=data.lucky_available?"🎡 QUAY (CÒN "+credits+" LƯỢT)":"💳 CẦN MUA LƯỢT"}
+  if(b){b.disabled=!data.super_available;b.textContent=data.super_available?"💎 SIÊU MAY MẮN (CÒN "+credits+" LƯỢT)":"💳 CẦN MUA LƯỢT"}
+  paintWheelStatus("spinLuckyStatus",data.lucky_available?"Bạn có "+credits+" lượt đã thanh toán. Chọn quay ngay!":"Bạn chưa có lượt đã thanh toán. Mỗi lượt "+price+".",data.lucky_available);
+  paintWheelStatus("spinSuperStatus",data.super_available?"Bạn có "+credits+" lượt đã thanh toán. Chọn quay ngay!":"Bạn chưa có lượt đã thanh toán. Mỗi lượt "+price+".",data.super_available);
+ }
  renderSpinRewards(data.rewards||[]);
 }
 async function refreshSpinStatus(){
@@ -573,10 +584,12 @@ async function refreshSpinStatus(){
  try{
   const {data:{session},error:sessionError}=await window.storeSupabase.auth.getSession();if(sessionError)throw sessionError;
   if(!session){
-   $("spinLuckyBtn").disabled=false;$("spinSuperBtn").disabled=false;
-   $("spinLuckyBtn").textContent="🔐 ĐĂNG NHẬP ĐỂ QUAY";$("spinSuperBtn").textContent="🔐 ĐĂNG NHẬP ĐỂ QUAY";
-   paintWheelStatus("spinLuckyStatus","Đăng nhập miễn phí để nhận lượt quay mỗi ngày.");
-   paintWheelStatus("spinSuperStatus","Đăng nhập miễn phí để mở vòng Siêu May Mắn mỗi tuần.");
+   $("spinLuckyBtn").disabled=true;$("spinSuperBtn").disabled=true;
+   $("spinLuckyBtn").textContent="💳 5.000đ / LƯỢT · SẮP MỞ";
+   $("spinSuperBtn").textContent="💎 5.000đ / LƯỢT · SẮP MỞ";
+   const msg="Mỗi lượt quay 5.000đ. Đăng nhập sẽ dùng để gắn lượt đã thanh toán với tài khoản. Hiện thanh toán chưa mở, website chưa thu tiền.";
+   paintWheelStatus("spinLuckyStatus",msg);
+   paintWheelStatus("spinSuperStatus",msg);
    renderSpinRewards([]);return;
   }
   const {data,error}=await window.storeSupabase.rpc("get_my_spin_status");if(error)throw error;renderWheelStatus(data||{});
