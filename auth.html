@@ -270,7 +270,7 @@ $('form').onsubmit = async e => {
     if (sessionError) throw sessionError;
     message('Đăng nhập thành công. Đang mở cửa hàng…', 'success');
     const next = new URLSearchParams(window.location.search).get('next');
-    window.location.href = next === 'checkout' ? './hai-tac-store.html?checkout=1' : './hai-tac-store.html';
+    window.location.href = next === 'checkout' ? './hai-tac-store.html?checkout=1' : next === 'wheel' ? './hai-tac-store.html?wheel=1#vong-quay' : './hai-tac-store.html';
   } catch (err) {
     message(extractError(err), 'error');
   } finally {
