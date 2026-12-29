@@ -86,3 +86,15 @@ Lưu ý: Website chưa tích hợp cổng thanh toán, email thông báo đơn t
 - Mammoth hiện tạm ngừng nhận đơn vì giá bán 30.000đ thấp hơn giá vốn đã lưu 35.000đ. Chỉ mở lại khi shop xác nhận giá vốn hoặc điều chỉnh giá bán.
 - Giá vốn còn lại chưa được xác nhận thì không bật ưu đãi. Lãi gộp 5.000đ chưa trừ phí cổng thanh toán, chi phí quảng cáo hoặc các chi phí kinh doanh khác.
 
+
+## Vòng quay May Mắn và Siêu May Mắn
+- SQL cài đặt đầy đủ: `supabase/lucky-wheels.sql`; nội dung cũng đã được gộp vào cuối `supabase/schema.sql`.
+- `spin_wheel('lucky')`: một lượt miễn phí mỗi ngày theo múi giờ Asia/Bangkok. Tỷ lệ: 0% 25%, 1% 35%, 2% 22%, 3% 13%, 5% 5%. Voucher trúng có hạn 7 ngày.
+- `spin_wheel('super_lucky')`: một lượt miễn phí mỗi 7 ngày. Tỷ lệ: 0% 20%, 3% 35%, 5% 25%, 8% 15%, 10% 5%. Voucher trúng có hạn 14 ngày.
+- Cả hai vòng đều yêu cầu đăng nhập nhưng không yêu cầu mua hàng. Giới hạn lượt được kiểm tra ở máy chủ, có khóa hồ sơ trong lúc quay.
+- Mỗi voucher gắn với user_id, có mã riêng, dùng một lần và không cho anon/authenticated đọc bảng `store_spin_rewards` trực tiếp. Chỉ RPC `spin_wheel`, `get_my_spin_status` được gọi bởi authenticated.
+- Khi nhập voucher trong giỏ hàng, RPC `create_order(p_items,p_customer_note,p_coupon_code)` thay thế ưu đãi tự động, không cộng dồn; voucher chỉ giảm trên trái có giá vốn trong `product_costs`.
+- Máy chủ chặn đơn có giá thấp hơn giá vốn; chiết khấu voucher không thể làm lãi gộp thấp hơn 5.000đ/trái trước các chi phí khác. Nếu thay đổi giá vốn, trigger cập nhật trần khuyến mãi tự động.
+- Phần thưởng 0% là lượt chưa trúng voucher. Xác suất được hiển thị ngay dưới mỗi vòng quay.
+- Kiểm thử transaction đã xác nhận voucher 10% cho Buddha 30.000đ / vốn 20.000đ giảm 3.000đ, thành tiền 27.000đ, lãi gộp 7.000đ. Test được rollback, không lưu đơn/voucher thử.
+
