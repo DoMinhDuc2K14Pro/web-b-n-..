@@ -98,3 +98,14 @@ Lưu ý: Website chưa tích hợp cổng thanh toán, email thông báo đơn t
 - Phần thưởng 0% là lượt chưa trúng voucher. Xác suất được hiển thị ngay dưới mỗi vòng quay.
 - Kiểm thử transaction đã xác nhận voucher 10% cho Buddha 30.000đ / vốn 20.000đ giảm 3.000đ, thành tiền 27.000đ, lãi gộp 7.000đ. Test được rollback, không lưu đơn/voucher thử.
 
+
+## Vòng quay tính phí 5.000đ/lượt (đang khóa chờ cấu hình)
+- Cả Vòng May Mắn và Siêu May Mắn đều có giá 5.000đ cho mỗi lượt. Một lần thanh toán hợp lệ cấp đúng một spin credit; khách chọn dùng credit cho một trong hai vòng. Không còn cơ chế lượt miễn phí mỗi ngày/tuần.
+- SQL triển khai: `supabase/paid-spin-setup.sql`; bản đầy đủ đã được gộp vào cuối `supabase/schema.sql`.
+- `public.store_wheel_settings` hiện đặt `spin_price_vnd=5000`, `enabled=false`. Cả giao diện và RPC đều chặn quay khi cổng thanh toán chưa bật.
+- `public.store_spin_payments` lưu đơn thanh toán, cố định 5.000đ/lượt, trạng thái pending/paid/cancelled/expired. `public.store_spin_credits` chỉ được cộng thông qua RPC `grant_paid_spin_credit`, dành riêng cho service_role sau khi webhook xác minh chữ ký payOS, order code, số tiền và mã giao dịch.
+- Mỗi lượt quay sẽ trừ một credit ở máy chủ trước khi xác định phần thưởng; không dựa vào biến phía trình duyệt. Webhook gọi lặp không được cộng credit lần hai.
+- Chưa bật thanh toán thật: cần tài khoản payOS đã xác thực, payment channel và API keys (Client ID, API Key, Checksum Key) được lưu bằng Supabase Edge Function Secrets, tuyệt đối không đưa vào frontend hoặc chat.
+- Chỉ bật `store_wheel_settings.enabled=true` sau khi tích hợp và thử nghiệm webhook thành công, đồng thời hoàn tất việc xác nhận thủ tục pháp lý áp dụng cho hình thức vòng quay thu phí. Trước thời điểm đó, website hiển thị 5.000đ/lượt nhưng nút quay bị khóa và không thu tiền.
+- Nghị định 239/2026/NĐ-CP sửa đổi quy định về chương trình khuyến mãi có yếu tố may rủi; không tự suy luận rằng một lượt quay thu phí độc lập được phép triển khai mà chưa được rà soát pháp lý.
+
