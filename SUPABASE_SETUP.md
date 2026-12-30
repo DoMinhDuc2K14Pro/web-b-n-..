@@ -87,25 +87,18 @@ Lưu ý: Website chưa tích hợp cổng thanh toán, email thông báo đơn t
 - Giá vốn còn lại chưa được xác nhận thì không bật ưu đãi. Lãi gộp 5.000đ chưa trừ phí cổng thanh toán, chi phí quảng cáo hoặc các chi phí kinh doanh khác.
 
 
-## Vòng quay May Mắn và Siêu May Mắn
-- SQL cài đặt đầy đủ: `supabase/lucky-wheels.sql`; nội dung cũng đã được gộp vào cuối `supabase/schema.sql`.
-- `spin_wheel('lucky')`: một lượt miễn phí mỗi ngày theo múi giờ Asia/Bangkok. Tỷ lệ: 0% 25%, 1% 35%, 2% 22%, 3% 13%, 5% 5%. Voucher trúng có hạn 7 ngày.
-- `spin_wheel('super_lucky')`: một lượt miễn phí mỗi 7 ngày. Tỷ lệ: 0% 20%, 3% 35%, 5% 25%, 8% 15%, 10% 5%. Voucher trúng có hạn 14 ngày.
-- Cả hai vòng đều yêu cầu đăng nhập nhưng không yêu cầu mua hàng. Giới hạn lượt được kiểm tra ở máy chủ, có khóa hồ sơ trong lúc quay.
-- Mỗi voucher gắn với user_id, có mã riêng, dùng một lần và không cho anon/authenticated đọc bảng `store_spin_rewards` trực tiếp. Chỉ RPC `spin_wheel`, `get_my_spin_status` được gọi bởi authenticated.
-- Khi nhập voucher trong giỏ hàng, RPC `create_order(p_items,p_customer_note,p_coupon_code)` thay thế ưu đãi tự động, không cộng dồn; voucher chỉ giảm trên trái có giá vốn trong `product_costs`.
-- Máy chủ chặn đơn có giá thấp hơn giá vốn; chiết khấu voucher không thể làm lãi gộp thấp hơn 5.000đ/trái trước các chi phí khác. Nếu thay đổi giá vốn, trigger cập nhật trần khuyến mãi tự động.
-- Phần thưởng 0% là lượt chưa trúng voucher. Xác suất được hiển thị ngay dưới mỗi vòng quay.
-- Kiểm thử transaction đã xác nhận voucher 10% cho Buddha 30.000đ / vốn 20.000đ giảm 3.000đ, thành tiền 27.000đ, lãi gộp 7.000đ. Test được rollback, không lưu đơn/voucher thử.
+## Vòng quay tính phí và ghi nhận tiền trực tiếp
 
+- Vòng May Mắn: 5.000đ/lượt; Vòng Siêu May Mắn: 8.000đ/lượt. Lượt thanh toán và lượt quay được tách theo vòng; không thể đổi chéo.
+- Mọi lượt đều phải được cấp sau khi shop xác nhận đã nhận tiền. Hiện luồng PayOS tự động chưa triển khai hoàn chỉnh nên `store_wheel_settings.enabled=false`; website không thu tiền và không cho quay.
+- `public.store_spin_credits` lưu riêng `lucky_credits` và `super_credits`. RPC `spin_wheel` trừ đúng loại lượt tương ứng.
+- Voucher May Mắn giảm tối đa 2.500đ/đơn; voucher Siêu May Mắn giảm tối đa 4.000đ/đơn; không cộng dồn khuyến mãi. RPC `create_order` vẫn giữ tối thiểu 5.000đ lãi gộp mỗi trái đủ điều kiện trước các chi phí khác.
+- PayOS chỉ được mở sau khi có checkout, webhook xác minh chữ ký, mã đơn, số tiền, tham chiếu giao dịch và kiểm thử chống cộng lượt trùng.
 
-## Vòng quay tính phí 5.000đ/lượt (đang khóa chờ cấu hình)
-- Cả Vòng May Mắn và Siêu May Mắn đều có giá 5.000đ cho mỗi lượt. Một lần thanh toán hợp lệ cấp đúng một spin credit; khách chọn dùng credit cho một trong hai vòng. Không còn cơ chế lượt miễn phí mỗi ngày/tuần.
-- SQL triển khai: `supabase/paid-spin-setup.sql`; bản đầy đủ đã được gộp vào cuối `supabase/schema.sql`.
-- `public.store_wheel_settings` hiện đặt `lucky_price_vnd=5000`, `super_price_vnd=8000`, `enabled=false`. Cả giao diện và RPC đều chặn quay khi cổng thanh toán chưa bật.
-- `public.store_spin_payments` lưu đơn thanh toán theo loại vòng: 5.000đ hoặc 8.000đ/lượt, trạng thái pending/paid/cancelled/expired. `public.store_spin_credits` chỉ được cộng thông qua RPC `grant_paid_spin_credit`, dành riêng cho service_role sau khi webhook xác minh chữ ký payOS, order code, số tiền và mã giao dịch.
-- Mỗi lượt quay sẽ trừ một credit ở máy chủ trước khi xác định phần thưởng; không dựa vào biến phía trình duyệt. Webhook gọi lặp không được cộng credit lần hai.
-- Chưa bật thanh toán thật: cần tài khoản payOS đã xác thực, payment channel và API keys (Client ID, API Key, Checksum Key) được lưu bằng Supabase Edge Function Secrets, tuyệt đối không đưa vào frontend hoặc chat.
-- Chỉ bật `store_wheel_settings.enabled=true` sau khi tích hợp và thử nghiệm webhook thành công, đồng thời hoàn tất việc xác nhận thủ tục pháp lý áp dụng cho hình thức vòng quay thu phí. Trước thời điểm đó, website hiển thị 5.000đ/lượt nhưng nút quay bị khóa và không thu tiền.
-- Nghị định 239/2026/NĐ-CP sửa đổi quy định về chương trình khuyến mãi có yếu tố may rủi; không tự suy luận rằng một lượt quay thu phí độc lập được phép triển khai mà chưa được rà soát pháp lý.
+## Admin ghi nhận tiền mặt đã thu trực tiếp
 
+- Trong `admin-panel.html`, mở tab **Cộng lượt quay**. Tìm tài khoản thành viên, chọn loại vòng, nhập số lượt (1–20) và ghi chú (ví dụ: đã nhận tiền mặt trên lớp).
+- Hệ thống tự tính số tiền phải khớp: 5.000đ × số lượt May Mắn hoặc 8.000đ × số lượt Siêu May Mắn. Admin phải đánh dấu xác nhận đã thực sự nhận đủ tiền trước khi gửi.
+- RPC `admin_grant_manual_spin_credits` xác thực `public.is_admin()` ở máy chủ; tài khoản thường không có quyền cộng lượt. Mỗi thao tác có `idempotency_key` để ngăn cộng hai lần khi gửi lại do lỗi mạng.
+- Lịch sử `store_manual_spin_grants` lưu tài khoản nhận, admin thực hiện, loại vòng, số lượt, số tiền, ghi chú và thời gian. Bảng bị khóa quyền đọc trực tiếp từ trình duyệt; admin xem qua RPC `admin_list_manual_spin_grants`.
+- SQL: `supabase/admin-manual-spin-grants.sql`; đã gộp vào cuối `supabase/schema.sql`.
