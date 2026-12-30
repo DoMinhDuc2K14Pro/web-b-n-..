@@ -189,7 +189,7 @@ revoke all on function public.get_my_spin_status() from public,anon;
 grant execute on function public.get_my_spin_status() to authenticated;
 
 -- create_order must be the voucher-safe version from supabase/schema.sql:
--- 2,500 VND maximum discount per lucky voucher; 4,000 VND per super-lucky voucher.
+-- 7,000 VND maximum discount per lucky voucher; 10,500 VND per super-lucky voucher.
 -- It must retain the minimum 5,000 VND gross margin per eligible fruit and disable promo stacking.
 
 
@@ -265,3 +265,7 @@ grant execute on function public.get_my_spin_status() to authenticated;
 }
 
 commit;
+
+
+-- Final margin-safe odds/caps migration: run after the voucher-aware create_order RPC.
+-- See supabase/balanced-spin-odds-and-caps.sql.
