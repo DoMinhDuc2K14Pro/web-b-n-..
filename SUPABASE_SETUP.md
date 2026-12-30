@@ -95,10 +95,11 @@ Lưu ý: Website chưa tích hợp cổng thanh toán, email thông báo đơn t
 - Voucher May Mắn giảm tối đa 2.500đ/đơn; voucher Siêu May Mắn giảm tối đa 4.000đ/đơn; không cộng dồn khuyến mãi. RPC `create_order` vẫn giữ tối thiểu 5.000đ lãi gộp mỗi trái đủ điều kiện trước các chi phí khác.
 - PayOS chỉ được mở sau khi có checkout, webhook xác minh chữ ký, mã đơn, số tiền, tham chiếu giao dịch và kiểm thử chống cộng lượt trùng.
 
-## Admin ghi nhận tiền mặt đã thu trực tiếp
+## Admin xác nhận tiền mặt/chuyển khoản và cộng lượt
 
-- Trong `admin-panel.html`, mở tab **Cộng lượt quay**. Tìm tài khoản thành viên, chọn loại vòng, nhập số lượt (1–20) và ghi chú (ví dụ: đã nhận tiền mặt trên lớp).
-- Hệ thống tự tính số tiền phải khớp: 5.000đ × số lượt May Mắn hoặc 8.000đ × số lượt Siêu May Mắn. Admin phải đánh dấu xác nhận đã thực sự nhận đủ tiền trước khi gửi.
-- RPC `admin_grant_manual_spin_credits` xác thực `public.is_admin()` ở máy chủ; tài khoản thường không có quyền cộng lượt. Mỗi thao tác có `idempotency_key` để ngăn cộng hai lần khi gửi lại do lỗi mạng.
-- Lịch sử `store_manual_spin_grants` lưu tài khoản nhận, admin thực hiện, loại vòng, số lượt, số tiền, ghi chú và thời gian. Bảng bị khóa quyền đọc trực tiếp từ trình duyệt; admin xem qua RPC `admin_list_manual_spin_grants`.
-- SQL: `supabase/admin-manual-spin-grants.sql`; đã gộp vào cuối `supabase/schema.sql`.
+- Trong `admin-panel.html`, mở tab **Cộng lượt quay**. Tìm tài khoản thành viên, chọn phương thức (tiền mặt trực tiếp hoặc chuyển khoản ngân hàng), loại vòng, số lượt (1–20) và ghi chú đối soát.
+- Hệ thống tự tính số tiền phải khớp: 5.000đ × số lượt May Mắn hoặc 8.000đ × số lượt Siêu May Mắn. Admin phải xác nhận đã nhận đủ tiền mặt hoặc đã đối soát thấy tiền chuyển khoản vào tài khoản trước khi gửi; khi xác nhận thành công, lượt được cộng ngay.
+- RPC `admin_grant_spin_credits_by_confirmed_payment` kiểm tra `public.is_admin()`, tài khoản thành viên còn hoạt động, phương thức, số tiền và số lượt ở máy chủ. Mỗi thao tác có `idempotency_key` để chống cộng trùng khi gửi lại do lỗi mạng.
+- Lịch sử `store_manual_spin_grants` lưu người nhận, admin, loại vòng, số lượt, số tiền, phương thức, ghi chú và thời gian. Bảng không mở quyền đọc trực tiếp cho trình duyệt; admin xem qua RPC `admin_list_manual_spin_grants`.
+- PayOS xác minh webhook là luồng riêng; hiện checkout online vẫn tắt. Không tự coi trạng thái đơn hàng sản phẩm là đã thanh toán vòng quay.
+- SQL: `supabase/admin-manual-spin-grants.sql` và `supabase/admin-confirm-spin-payments.sql`; đã gộp vào cuối `supabase/schema.sql`.
