@@ -190,4 +190,76 @@ grant execute on function public.get_my_spin_status() to authenticated;
 -- 2,500 VND maximum discount per lucky voucher; 4,000 VND per super-lucky voucher.
 -- It must retain the minimum 5,000 VND gross margin per eligible fruit and disable promo stacking.
 
+
+
+-- Manual cash credits remain usable for that member while online checkout is disabled.
+create or replace function public.spin_wheel(p_wheel_type text)
+returns jsonb language plpgsql security definer set search_path=public
+as $$
+declare
+ v_now timestamptz:=now();v_prize smallint;v_roll numeric;v_code text;v_expires timestamptz;
+ v_spin_id uuid;v_credits integer;v_enabled boolean;v_price integer;v_max_discount integer;
+begin
+ if auth.uid() is null then raise exception 'Bạn cần đăng nhập để quay.';end if;
+ if p_wheel_type is null or p_wheel_type not in ('lucky','super_lucky') then raise exception 'Loại vòng quay không hợp lệ.';end if;
+ perform 1 from public.profiles where id=auth.uid() and is_suspended=false for update;
+ if not found then raise exception 'Tài khoản không hợp lệ hoặc đang bị khóa.';end if;
+ select enabled,case when p_wheel_type='lucky' then lucky_price_vnd else super_price_vnd end into v_enabled,v_price
+ from public.store_wheel_settings where id=1;
+ if p_wheel_type='lucky' then
+  update public.store_spin_credits set lucky_credits=lucky_credits-1,updated_at=now()
+  where user_id=auth.uid() and lucky_credits>0 returning lucky_credits into v_credits;
+  v_max_discount:=2500;
+  if not found then raise exception 'Bạn chưa có lượt May Mắn đã được ghi nhận thanh toán. Giá: %đ.',coalesce(v_price,5000);end if;
+  v_roll:=random();
+  if v_roll<0.55 then v_prize:=0;elsif v_roll<0.80 then v_prize:=1;elsif v_roll<0.92 then v_prize:=2;elsif v_roll<0.98 then v_prize:=3;else v_prize:=5;end if;
+  if v_prize>0 then v_expires:=v_now+interval '7 days';end if;
+ else
+  update public.store_spin_credits set super_credits=super_credits-1,updated_at=now()
+  where user_id=auth.uid() and super_credits>0 returning super_credits into v_credits;
+  v_max_discount:=4000;
+  if not found then raise exception 'Bạn chưa có lượt Siêu May Mắn đã được ghi nhận thanh toán. Giá: %đ.',coalesce(v_price,8000);end if;
+  v_roll:=random();
+  if v_roll<0.50 then v_prize:=0;elsif v_roll<0.75 then v_prize:=3;elsif v_roll<0.90 then v_prize:=5;elsif v_roll<0.98 then v_prize:=8;else v_prize:=10;end if;
+  if v_prize>0 then v_expires:=v_now+interval '14 days';end if;
+ end if;
+ if v_prize>0 then v_code:='HT-'||upper(substr(replace(gen_random_uuid()::text,'-',''),1,8));end if;
+ insert into public.store_spin_rewards(user_id,wheel_type,prize_pct,coupon_code,expires_at)
+ values(auth.uid(),p_wheel_type,v_prize,v_code,v_expires) returning id into v_spin_id;
+ return jsonb_build_object('spin_id',v_spin_id,'wheel_type',p_wheel_type,'prize_pct',v_prize,
+  'max_discount_vnd',v_max_discount,'coupon_code',v_code,'expires_at',v_expires,'credits_remaining',v_credits);
+end;
+$$;
+revoke all on function public.spin_wheel(text) from public,anon;
+grant execute on function public.spin_wheel(text) to authenticated;
+
+create or replace function public.get_my_spin_status()
+returns jsonb language plpgsql security definer set search_path=public
+as $$
+declare
+ v_uid uuid:=auth.uid();v_rewards jsonb;v_lucky integer;v_super integer;
+ v_enabled boolean;v_lp integer;v_sp integer;
+begin
+ if v_uid is null then raise exception 'Bạn cần đăng nhập để xem lượt quay.';end if;
+ if not exists(select 1 from public.profiles where id=v_uid and is_suspended=false) then
+  raise exception 'Tài khoản không hợp lệ hoặc đang bị khóa.';
+ end if;
+ select enabled,lucky_price_vnd,super_price_vnd into v_enabled,v_lp,v_sp from public.store_wheel_settings where id=1;
+ select lucky_credits,super_credits into v_lucky,v_super from public.store_spin_credits where user_id=v_uid;
+ select coalesce(jsonb_agg(jsonb_build_object('coupon_code',coupon_code,'prize_pct',prize_pct,
+  'wheel_type',wheel_type,'expires_at',expires_at) order by created_at desc),'[]'::jsonb)
+ into v_rewards from public.store_spin_rewards
+ where user_id=v_uid and prize_pct>0 and redeemed_at is null and expires_at>now();
+ return jsonb_build_object(
+  'wheel_enabled',coalesce(v_enabled,false) or coalesce(v_lucky,0)>0 or coalesce(v_super,0)>0,
+  'spin_price_vnd',coalesce(v_lp,5000),'lucky_price_vnd',coalesce(v_lp,5000),
+  'super_price_vnd',coalesce(v_sp,8000),'paid_credits',coalesce(v_lucky,0)+coalesce(v_super,0),
+  'lucky_credits',coalesce(v_lucky,0),'super_credits',coalesce(v_super,0),
+  'lucky_available',coalesce(v_lucky,0)>0,'super_available',coalesce(v_super,0)>0,'rewards',v_rewards);
+end;
+$$;
+revoke all on function public.get_my_spin_status() from public,anon;
+grant execute on function public.get_my_spin_status() to authenticated;
+}
+
 commit;
