@@ -90,7 +90,7 @@ Lưu ý: Website chưa tích hợp cổng thanh toán, email thông báo đơn t
 ## Vòng quay tính phí và ghi nhận tiền trực tiếp
 
 - Vòng May Mắn: 5.000đ/lượt; Vòng Siêu May Mắn: 8.000đ/lượt. Lượt thanh toán và lượt quay được tách theo vòng; không thể đổi chéo.
-- Mọi lượt đều phải được cấp sau khi shop xác nhận đã nhận tiền. Hiện luồng PayOS tự động chưa triển khai hoàn chỉnh nên `store_wheel_settings.enabled=false`; website không thu tiền và không cho quay.
+- Mọi lượt đều phải được cấp sau khi shop xác nhận đã nhận tiền. Hiện luồng PayOS tự động chưa triển khai hoàn chỉnh nên `store_wheel_settings.enabled=false`; website không thu tiền online. Tài khoản được admin ghi nhận tiền mặt và cộng credit riêng vẫn có thể sử dụng đúng credit đó để quay.
 - `public.store_spin_credits` lưu riêng `lucky_credits` và `super_credits`. RPC `spin_wheel` trừ đúng loại lượt tương ứng.
 - Voucher May Mắn giảm tối đa 2.500đ/đơn; voucher Siêu May Mắn giảm tối đa 4.000đ/đơn; không cộng dồn khuyến mãi. RPC `create_order` vẫn giữ tối thiểu 5.000đ lãi gộp mỗi trái đủ điều kiện trước các chi phí khác.
 - PayOS chỉ được mở sau khi có checkout, webhook xác minh chữ ký, mã đơn, số tiền, tham chiếu giao dịch và kiểm thử chống cộng lượt trùng.
