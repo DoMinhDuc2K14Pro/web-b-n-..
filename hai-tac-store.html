@@ -1012,7 +1012,26 @@ const tradeFruits=[
 {id:"phoenix",name:"Phoenix",regular:2750000,permanent:2010000000,demand:3,rarity:"Legendary"},
 {id:"sound",name:"Sound",regular:2500000,permanent:1880000000,demand:4,rarity:"Legendary"},
 {id:"creation",name:"Creation",regular:2000000,permanent:1620000000,demand:2,rarity:"Legendary"},
-{id:"spider",name:"Spider",regular:1500000,permanent:1680000000,demand:2,rarity:"Legendary"}
+{id:"spider",name:"Spider",regular:1500000,permanent:1680000000,demand:2,rarity:"Legendary"},
+{id:"love",name:"Love",regular:1500000,permanent:1560000000,demand:null,rarity:"Legendary"},
+{id:"magma",name:"Magma",regular:1150000,permanent:1020000000,demand:null,rarity:"Rare"},
+{id:"quake",name:"Quake",regular:1000000,permanent:1260000000,demand:null,rarity:"Legendary"},
+{id:"diamond",name:"Diamond",regular:1000000,permanent:690000000,demand:null,rarity:"Uncommon"},
+{id:"light",name:"Light",regular:800000,permanent:840000000,demand:null,rarity:"Rare"},
+{id:"ghost",name:"Ghost",regular:800000,permanent:945000000,demand:null,rarity:"Uncommon"},
+{id:"eagle",name:"Eagle",regular:800000,permanent:660000000,demand:null,rarity:"Beast"},
+{id:"rubber",name:"Rubber",regular:700000,permanent:885000000,demand:null,rarity:"Rare"},
+{id:"ice",name:"Ice",regular:550000,permanent:450000000,demand:null,rarity:"Uncommon"},
+{id:"sand",name:"Sand",regular:420000,permanent:540000000,demand:null,rarity:"Uncommon"},
+{id:"dark",name:"Dark",regular:400000,permanent:630000000,demand:null,rarity:"Uncommon"},
+{id:"flame",name:"Flame",regular:250000,permanent:330000000,demand:null,rarity:"Uncommon"},
+{id:"spike",name:"Spike",regular:180000,permanent:120000000,demand:null,rarity:"Common"},
+{id:"smoke",name:"Smoke",regular:100000,permanent:60000000,demand:null,rarity:"Common"},
+{id:"bomb",name:"Bomb",regular:80000,permanent:50000000,demand:null,rarity:"Common"},
+{id:"spring",name:"Spring",regular:60000,permanent:40000000,demand:null,rarity:"Common"},
+{id:"blade",name:"Blade",regular:50000,permanent:20000000,demand:null,rarity:"Common"},
+{id:"spin",name:"Spin",regular:7500,permanent:15000000,demand:null,rarity:"Common"},
+{id:"rocket",name:"Rocket",regular:5000,permanent:10000000,demand:null,rarity:"Common"}
 ];
 const byId=new Map();
 tradeFruits.forEach(f=>{
@@ -1038,7 +1057,7 @@ function renderSide(side){
  if(!state[side].length){box.innerHTML='<div class="trade-empty">'+(side==="give"?"Chưa chọn vật phẩm bạn đưa.":"Chưa chọn vật phẩm bạn nhận.")+'</div>'}
  else box.innerHTML=state[side].map((x,i)=>{
   const f=byId.get(x.key),sum=f.value*x.qty;
-  return '<div class="trade-item"><div><span class="trade-item-name">'+safe(f.name)+' <small>· '+(f.kind==="regular"?"Thường":"Vĩnh viễn")+'</small></span><span class="trade-item-meta">'+safe(f.rarity)+' · Nhu cầu '+f.demand+'/10 · '+short(f.value)+'/món</span><span class="trade-item-value">'+short(sum)+'</span></div><div class="trade-item-actions"><button type="button" data-trade-action="minus" data-side="'+side+'" data-index="'+i+'" aria-label="Giảm số lượng">−</button><span class="trade-qty">'+x.qty+'</span><button type="button" data-trade-action="plus" data-side="'+side+'" data-index="'+i+'" aria-label="Tăng số lượng">＋</button><button type="button" class="trade-remove" data-trade-action="remove" data-side="'+side+'" data-index="'+i+'" aria-label="Xóa vật phẩm">×</button></div></div>';
+  return '<div class="trade-item"><div><span class="trade-item-name">'+safe(f.name)+' <small>· '+(f.kind==="regular"?"Thường":"Vĩnh viễn")+'</small></span><span class="trade-item-meta">'+safe(f.rarity)+' · Nhu cầu '+(f.demand==null?"Chưa có dữ liệu":f.demand+"/10")+' · '+short(f.value)+'/món</span><span class="trade-item-value">'+short(sum)+'</span></div><div class="trade-item-actions"><button type="button" data-trade-action="minus" data-side="'+side+'" data-index="'+i+'" aria-label="Giảm số lượng">−</button><span class="trade-qty">'+x.qty+'</span><button type="button" data-trade-action="plus" data-side="'+side+'" data-index="'+i+'" aria-label="Tăng số lượng">＋</button><button type="button" class="trade-remove" data-trade-action="remove" data-side="'+side+'" data-index="'+i+'" aria-label="Xóa vật phẩm">×</button></div></div>';
  }).join("");
  const sum=total(side);
  el(side==="give"?"tradeGiveTotal":"tradeWantTotal").textContent=short(sum);
