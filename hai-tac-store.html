@@ -251,22 +251,17 @@ body.sale-modal-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.sale-dialog{animation:none!important}}
 </style>
 <style id="lucky-wheel-style">
-.wheel-section{padding:18px 0 68px}.wheel-section .section-head{margin-bottom:20px}.wheel-intro{color:#b9c8e3;font-size:13px;max-width:690px;margin:0}
+.tet-poster-section{padding:26px 0 30px}.tet-poster-card{position:relative;overflow:hidden;border-radius:22px;border:1px solid #987044;background:linear-gradient(140deg,#281322,#101a31 65%,#35162c);box-shadow:0 16px 46px #0008}.tet-poster-copy{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 18px;background:linear-gradient(90deg,#40152a,#171b31);border-bottom:1px solid #8d5e46}.tet-poster-copy h2{margin:0;color:#ffe28a;font-size:clamp(16px,2.5vw,22px)}.tet-poster-copy p{margin:4px 0 0;color:#c5cce0;font-size:11px}.tet-poster-image{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}.tet-poster-card:hover{border-color:#ffd36d;box-shadow:0 0 30px #ffbb4c35,0 16px 46px #0008}.wheel-section{padding:18px 0 68px}.wheel-section .section-head{margin-bottom:20px}.wheel-intro{color:#b9c8e3;font-size:13px;max-width:690px;margin:0}
 .wheel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .wheel-card{position:relative;overflow:hidden;padding:20px;border-radius:20px;border:1px solid #536d9e;background:linear-gradient(145deg,#182647,#12172d 65%,#25143a);box-shadow:0 12px 40px #0006}
 .wheel-card.super{background:linear-gradient(145deg,#3d194e,#171d3c 62%,#472020);border-color:#d69b54;box-shadow:0 0 24px #ffb14a22,0 15px 40px #0007}
 .wheel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:5px}.wheel-head h3{font-size:22px;margin:0;color:#ffe66d}.wheel-card.super .wheel-head h3{color:#ffc8fa;text-shadow:0 0 14px #fa6bdf66}
 .wheel-free{font-size:10px;letter-spacing:.7px;font-weight:950;color:#83ffcf;border:1px solid #4ccf9b88;background:#153a35;padding:5px 9px;border-radius:999px;white-space:nowrap}.wheel-subtitle{margin:0;color:#aebfdf;font-size:12px}
 .wheel-stage{display:grid;place-items:center;padding:16px 0 12px}.wheel-disc-wrap{position:relative;width:min(100%,310px);aspect-ratio:1/1;display:grid;place-items:center;filter:drop-shadow(0 10px 24px #0008)}
-.wheel-pointer{position:absolute;z-index:4;top:-2px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:15px solid transparent;border-right:15px solid transparent;border-top:0;border-bottom:31px solid #fff0a5;filter:drop-shadow(0 0 7px #ffb33d)}
-.wheel-disc{position:relative;width:100%;height:100%;border-radius:50%;border:8px solid #d8c58b;box-shadow:0 0 0 3px #362c59,0 0 24px #63eaff66,inset 0 0 18px #0008;transition:transform 5.2s cubic-bezier(.12,.78,.16,1);overflow:hidden}
-.wheel-disc:before{content:"";position:absolute;inset:5px;border:2px dashed #ffffffa0;border-radius:50%;pointer-events:none}
-.wheel-disc.lucky{background:conic-gradient(from 0deg,#1c77a2 0deg 90deg,#7544ae 90deg 216deg,#087c78 216deg 295.2deg,#ac6130 295.2deg 342deg,#b12f68 342deg 360deg)}
-.wheel-disc.super{background:conic-gradient(from 0deg,#225a9d 0deg 72deg,#8136a5 72deg 198deg,#b14a2d 198deg 288deg,#147d78 288deg 342deg,#bd8a18 342deg 360deg)}
-.wheel-label{position:absolute;z-index:2;display:grid;place-items:center;width:43px;min-height:25px;text-align:center;color:#fff;font-size:15px;font-weight:1000;text-shadow:0 2px 4px #000;line-height:1.05;transform:translate(-50%,-50%);pointer-events:none}
-.wheel-label small{display:block;font-size:8px;letter-spacing:.1px}
-.wheel-label.l0{left:75%;top:25%}.wheel-label.l1{left:66%;top:81%}.wheel-label.l2{left:16%;top:59%}.wheel-label.l3{left:27%;top:24%}.wheel-label.l4{left:45%;top:15%}
-.wheel-disc.super .wheel-label.l0{left:71%;top:22%}.wheel-disc.super .wheel-label.l1{left:75%;top:75%}.wheel-disc.super .wheel-label.l2{left:19%;top:66%}.wheel-disc.super .wheel-label.l3{left:25%;top:25%}.wheel-disc.super .wheel-label.l4{left:45%;top:15%}
+.wheel-pointer{position:absolute;z-index:5;top:-2px;left:50%;transform:translateX(-50%);transform-origin:50% 2px;width:0;height:0;border-left:15px solid transparent;border-right:15px solid transparent;border-top:0;border-bottom:31px solid #fff0a5;filter:drop-shadow(0 0 7px #ffb33d)}.wheel-pointer.ticking{animation:wheel-pointer-tick .12s steps(2,end) infinite alternate}@keyframes wheel-pointer-tick{from{transform:translateX(-50%) rotate(-5deg)}to{transform:translateX(-50%) rotate(5deg)}}
+.wheel-disc{position:relative;width:100%;height:100%;border-radius:50%;border:8px solid #d8c58b;box-shadow:0 0 0 3px #362c59,0 0 24px #63eaff66,inset 0 0 18px #0008;transition:transform 6.2s cubic-bezier(.08,.72,.12,1);overflow:hidden;will-change:transform}
+.wheel-disc:before{content:"";position:absolute;inset:5px;border:2px dashed #ffffffa0;border-radius:50%;pointer-events:none;z-index:3}.wheel-disc:after{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from 0deg,transparent 0deg 17.35deg,#ffffffc7 17.35deg 18deg);pointer-events:none;z-index:1}
+.wheel-label{position:absolute;z-index:2;display:grid;place-items:center;width:40px;min-height:23px;text-align:center;color:#fff;font-size:11px;font-weight:1000;text-shadow:0 2px 4px #000;line-height:1.05;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap}
 .wheel-hub{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:60px;height:60px;border:4px solid #ffe68d;border-radius:50%;background:radial-gradient(circle,#4c3774,#0a132a 70%);color:#ffe66d;font-size:25px;box-shadow:0 0 20px #ffda7355}
 .wheel-spin{width:100%;margin:2px 0 9px;background:linear-gradient(100deg,#ffe66d,#ff9b45);box-shadow:0 0 22px #ffae3b3d;color:#1b1421}.wheel-card.super .wheel-spin{background:linear-gradient(100deg,#ff79df,#ffbf65);box-shadow:0 0 24px #ff60d655}.wheel-spin:disabled{opacity:.5;cursor:not-allowed;filter:grayscale(.5);transform:none}
 .wheel-status{min-height:38px;padding:9px 11px;border-radius:11px;border:1px solid #465b80;background:#0b1428;color:#cbd9f3;font-size:11px;line-height:1.5}.wheel-card.super .wheel-status{border-color:#74466f;background:#1d142b}
@@ -274,9 +269,9 @@ body.sale-modal-open{overflow:hidden}
 .spin-reward-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.spin-reward{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;border:1px solid #425578;border-radius:11px;background:#0c1528}
 .spin-reward b{color:#8bffd0;font-size:13px}.spin-reward small{display:block;color:#9eabc5;font-size:10px;margin-top:2px}.spin-reward button{border:1px solid #536c96;background:#1d2d4b;color:#f2f6ff;padding:7px 9px;border-radius:9px;font-size:10px;font-weight:850;cursor:pointer;white-space:nowrap}.spin-reward button:hover{border-color:#ffe66d;color:#ffe66d}
 .wheel-rules{margin:12px 0 0;color:#9fb0d0;font-size:10px;line-height:1.6}
-@media(max-width:820px){.wheel-grid{grid-template-columns:1fr}.wheel-card{padding:16px}.wheel-disc-wrap{width:min(100%,290px)}}
+@media(max-width:820px){.wheel-grid{grid-template-columns:1fr}.wheel-card{padding:16px}.wheel-disc-wrap{width:min(100%,290px)}}@media(max-width:620px){.tet-poster-section{padding:18px 0 22px}.tet-poster-copy{align-items:flex-start;flex-direction:column}.tet-poster-copy .btn{width:100%}}
 @media(max-width:520px){.spin-reward-list{grid-template-columns:1fr}.wheel-head h3{font-size:19px}.wheel-section{padding-bottom:48px}}
-@media(prefers-reduced-motion:reduce){.wheel-disc{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.wheel-disc{transition:none!important}.wheel-pointer.ticking{animation:none!important}}
 </style>
 </head>
 <body>
@@ -312,6 +307,10 @@ body.sale-modal-open{overflow:hidden}
 <main>
 <section class="hero" id="home"><div class="wrap hero-grid"><div><div class="eyebrow">⚡ SHOP GAME · CẬP NHẬT GIÁ</div><h1>Chọn đồ xịn.<br><span>Ra khơi ngay.</span></h1><p>Tra cứu bảng giá dịch vụ, kiếm, trái, súng, trang bị và các hoạt động trong game. Bấm vào từng món để xem mô tả, giá và quy cách trước khi tạo đơn.</p><div class="hero-cta"><a class="btn" href="#catalog">Khám phá bảng giá ↗</a><button class="btn ghost" onclick="openCart()">🛒 Xem giỏ hàng</button></div></div>
 <div class="hero-card neon-frame"><small>HaiTacStore7S</small><h2>Kho đồ dành cho<br>hành trình của bạn</h2><p>Giao diện tối, dễ nhìn trên điện thoại. Giá niêm yết rõ ràng, sản phẩm có chi tiết riêng.</p><div class="quick"><div class="neon-frame"><b>⚔️ Kiếm</b><span>Danh mục vũ khí</span></div><div class="neon-frame"><b>🍈 Trái</b><span>Danh mục trái ác quỷ</span></div><div class="neon-frame"><b>🔫 Súng</b><span>Trang bị chiến đấu</span></div><div class="neon-frame"><b>🧭 Dịch vụ</b><span>Cày thuê & hoạt động</span></div></div></div></div></section>
+<section class="tet-poster-section" id="tet-poster"><div class="wrap"><div class="tet-poster-card neon-frame">
+ <div class="tet-poster-copy"><div><h2>🎊 XUÂN ĐÃ ĐẾN – TẾT ĐÃ VỀ CÙNG HẢI TẶC STORE</h2><p>Ưu đãi dịch vụ Blox Fruits · Cày chay · Không sử dụng hack</p></div><a class="btn" href="#catalog">⚡ XEM DỊCH VỤ</a></div>
+ <a href="./assets/poster-tet-hai-tac.webp" target="_blank" rel="noopener"><img class="tet-poster-image" src="./assets/poster-tet-hai-tac.webp" alt="Poster Tết HẢI TẶC STORE quảng cáo Blox Fruits và dịch vụ shop" loading="lazy" decoding="async"></a>
+</div></div></section>
 <section class="promo-section" id="uu-dai">
  <div class="wrap"><div class="promo-layout neon-frame">
   <div class="promo-image-frame"><img id="promoBannerImage" alt="Đại tiệc giảm giá HaiTacStore7S: một trái giảm 5%, từ hai trái đủ điều kiện giảm tối đa 8%" loading="lazy" decoding="async"></div>
@@ -336,29 +335,25 @@ body.sale-modal-open{overflow:hidden}
 </section>
 <section class="wheel-section" id="vong-quay">
  <div class="wrap">
-  <div class="section-head"><div><div class="eyebrow">🎁 QUÀ TẶNG THÀNH VIÊN</div><h2>Vòng quay may mắn</h2><p class="wheel-intro">Mỗi lượt quay có giá 5.000đ. Thanh toán một lần nhận một lượt, dùng cho một trong hai vòng. Hiện cổng thanh toán và thủ tục đang được hoàn thiện nên chưa thu tiền, chưa mở lượt quay.</p></div></div>
+  <div class="section-head"><div><div class="eyebrow">🎁 QUÀ TẶNG THÀNH VIÊN</div><h2>Vòng quay may mắn</h2><p class="wheel-intro">Mỗi vòng có giá riêng và lượt đã mua chỉ dùng cho đúng vòng đó: May Mắn 5.000đ/lượt · Siêu May Mắn 8.000đ/lượt. Shop chưa mở thanh toán nên hiện chưa thu tiền, chưa cấp lượt quay.</p></div></div>
   <div class="wheel-grid">
    <article class="wheel-card neon-frame">
-    <div class="wheel-head"><h3>🍀 May Mắn</h3><span class="wheel-free">5.000Đ / LƯỢT</span></div><p class="wheel-subtitle">Dùng một lượt đã thanh toán để thử vận may nhận voucher.</p>
-    <div class="wheel-stage"><div class="wheel-disc-wrap"><div class="wheel-pointer"></div><div class="wheel-disc lucky" id="wheelLuckyDisc">
-     <span class="wheel-label l0">0%<small>May mắn</small></span><span class="wheel-label l1">1%</span><span class="wheel-label l2">2%</span><span class="wheel-label l3">3%</span><span class="wheel-label l4">5%</span><div class="wheel-hub">☠</div>
-    </div></div></div>
-    <button class="btn wheel-spin" id="spinLuckyBtn" type="button" onclick="spinWheel('lucky')" disabled>🎡 ĐANG KẾT NỐI...</button>
+    <div class="wheel-head"><h3>🍀 May Mắn</h3><span class="wheel-free">5.000Đ / LƯỢT</span></div><p class="wheel-subtitle">5.000đ cho một lượt riêng của vòng May Mắn.</p>
+    <div class="wheel-stage"><div class="wheel-disc-wrap"><div class="wheel-pointer" id="wheelLuckyPointer"></div><div class="wheel-disc lucky" id="wheelLuckyDisc"><div class="wheel-hub">☠</div></div></div></div>
+    <button class="btn wheel-spin" id="spinLuckyBtn" type="button" onclick="spinWheel('lucky')" disabled>🍀 5.000đ / LƯỢT · SẮP MỞ</button>
     <div class="wheel-status" id="spinLuckyStatus" role="status" aria-live="polite">Đang kiểm tra lượt quay...</div>
-    <p class="wheel-odds">Tỷ lệ: 0% (25%) · 1% (35%) · 2% (22%) · 3% (13%) · 5% (5%).</p>
+    <p class="wheel-odds">Cơ hội: 0% (55%) · 1% (25%) · 2% (10%) · 3% (5%) · 5% (5%). Mỗi voucher giảm tối đa 2.500đ/đơn.</p>
    </article>
    <article class="wheel-card super neon-frame">
-    <div class="wheel-head"><h3>💎 Siêu May Mắn</h3><span class="wheel-free">5.000Đ / LƯỢT</span></div><p class="wheel-subtitle">Vòng nâng cao với cơ hội nhận voucher giá trị cao hơn.</p>
-    <div class="wheel-stage"><div class="wheel-disc-wrap"><div class="wheel-pointer"></div><div class="wheel-disc super" id="wheelSuperDisc">
-     <span class="wheel-label l0">0%<small>May mắn</small></span><span class="wheel-label l1">3%</span><span class="wheel-label l2">5%</span><span class="wheel-label l3">8%</span><span class="wheel-label l4">10%</span><div class="wheel-hub">👑</div>
-    </div></div></div>
-    <button class="btn wheel-spin" id="spinSuperBtn" type="button" onclick="spinWheel('super_lucky')" disabled>💎 QUAY SIÊU MAY MẮN</button>
+    <div class="wheel-head"><h3>💎 Siêu May Mắn</h3><span class="wheel-free">8.000Đ / LƯỢT</span></div><p class="wheel-subtitle">8.000đ cho một lượt riêng của vòng Siêu May Mắn.</p>
+    <div class="wheel-stage"><div class="wheel-disc-wrap"><div class="wheel-pointer" id="wheelSuperPointer"></div><div class="wheel-disc super" id="wheelSuperDisc"><div class="wheel-hub">👑</div></div></div></div>
+    <button class="btn wheel-spin" id="spinSuperBtn" type="button" onclick="spinWheel('super_lucky')" disabled>💎 8.000đ / LƯỢT · SẮP MỞ</button>
     <div class="wheel-status" id="spinSuperStatus" role="status" aria-live="polite">Đang kiểm tra lượt quay...</div>
-    <p class="wheel-odds">Tỷ lệ: 0% (20%) · 3% (35%) · 5% (25%) · 8% (15%) · 10% (5%).</p>
+    <p class="wheel-odds">Cơ hội: 0% (50%) · 3% (25%) · 5% (15%) · 8% (5%) · 10% (5%). Mỗi voucher giảm tối đa 4.000đ/đơn.</p>
    </article>
   </div>
   <div class="wheel-rewards"><h3>🎟️ Voucher của bạn</h3><div class="spin-reward-list" id="spinRewardList"><div class="wheel-status">Đăng nhập để xem voucher đã trúng.</div></div>
-   <p class="wheel-rules">Mỗi lượt quay có giá 5.000đ và chỉ được cấp sau khi cổng thanh toán xác nhận tiền đã về. Một lượt trả tiền dùng cho một vòng bất kỳ. Hiện tính năng đang tạm khóa để hoàn tất cổng thanh toán và thủ tục cần thiết; website chưa thu tiền và chưa cho quay. Voucher trúng dùng một lần, có hạn 7 ngày (vòng thường) hoặc 14 ngày (vòng siêu may mắn), không cộng dồn ưu đãi tự động. Voucher chỉ áp dụng cho trái có giá vốn đã xác nhận; máy chủ giới hạn mức giảm để giữ tối thiểu 5.000đ lãi gộp/trái trước các chi phí khác.</p>
+   <p class="wheel-rules">Mỗi lượt chỉ dùng cho đúng vòng đã mua, không đổi chéo: May Mắn 5.000đ; Siêu May Mắn 8.000đ. Shop chỉ cấp lượt sau khi cổng thanh toán xác nhận tiền về. Hiện cổng thanh toán chưa tích hợp xong nên cả hai vòng vẫn khóa, website chưa thu tiền và chưa cho quay. Voucher dùng một lần, có hạn 7 ngày (May Mắn) hoặc 14 ngày (Siêu May Mắn), không cộng dồn ưu đãi tự động; chỉ áp dụng cho trái có giá vốn đã xác nhận. Mức giảm thực tế bị giới hạn tối đa 2.500đ/đơn hoặc 4.000đ/đơn theo vòng, đồng thời vẫn giữ tối thiểu 5.000đ lãi gộp/trái trước chi phí khác.</p>
   </div>
  </div>
 </section>
@@ -553,29 +548,47 @@ function closeDetail(){$("modal").classList.remove("open")}
 function add(id){if((cart[id]||0)>=50){toast("Mỗi sản phẩm tối đa 50 đơn vị");return}cart[id]=(cart[id]||0)+1;saveCart();renderCart();toast("Đã thêm vào giỏ hàng")}
 function change(id,n){cart[id]=(cart[id]||0)+n;if(cart[id]>50){toast("Mỗi sản phẩm tối đa 50 đơn vị");cart[id]=50}if(cart[id]<=0)delete cart[id];saveCart();renderCart()}
 const wheelRotation={lucky:0,super_lucky:0};
+const wheelConfig={
+ lucky:{slots:[...Array(11).fill(0),...Array(5).fill(1),...Array(2).fill(2),3,5],maxDiscount:2500,price:5000,colors:{0:"#1c77a2",1:"#7544ae",2:"#087c78",3:"#ac6130",5:"#b12f68"}},
+ super_lucky:{slots:[...Array(10).fill(0),...Array(5).fill(3),...Array(3).fill(5),8,10],maxDiscount:4000,price:8000,colors:{0:"#225a9d",3:"#8136a5",5:"#b14a2d",8:"#147d78",10:"#bd8a18"}}
+};
+function buildWheel(type){
+ const cfg=wheelConfig[type],disc=$(type==="lucky"?"wheelLuckyDisc":"wheelSuperDisc");
+ if(!disc||disc.dataset.built==="1")return;
+ const sectors=cfg.slots.map((prize,i)=>cfg.colors[prize]+" "+(i*18)+"deg "+((i+1)*18)+"deg");
+ disc.style.background="conic-gradient(from 0deg,"+sectors.join(",")+")";
+ cfg.slots.forEach((prize,i)=>{
+  const label=document.createElement("span"),angle=(i+.5)*18*Math.PI/180,r=35;
+  label.className="wheel-label";label.textContent=prize+"%";
+  label.style.left=(50+r*Math.cos(angle-Math.PI/2))+"%";
+  label.style.top=(50+r*Math.sin(angle-Math.PI/2))+"%";
+  disc.appendChild(label);
+ });
+ disc.dataset.built="1";
+}
+buildWheel("lucky");buildWheel("super_lucky");
 function wheelDate(value){if(!value)return "";const d=new Date(value);return Number.isNaN(d.getTime())?"":d.toLocaleString("vi-VN",{dateStyle:"short",timeStyle:"short"})}
 function paintWheelStatus(id,message,ok=false){const el=$(id);if(!el)return;el.textContent=message;el.style.borderColor=ok?"#2c9c79":""}
 function renderSpinRewards(rewards=[]){
  const box=$("spinRewardList");if(!box)return;
  if(!rewards.length){box.innerHTML='<div class="wheel-status">Bạn chưa có voucher còn hiệu lực. Thử quay để nhận quà nhé!</div>';return}
- box.innerHTML=rewards.map(x=>{const code=String(x.coupon_code||"");const safe=escapeHTML(code);return '<div class="spin-reward"><div><b>Giảm '+Number(x.prize_pct)+'%</b><small>'+safe+' · Hạn '+escapeHTML(wheelDate(x.expires_at))+'</small></div><button type="button" onclick="copySpinCoupon(\''+safe+'\')">Sao chép mã</button></div>'}).join("");
+ box.innerHTML=rewards.map(x=>{const code=String(x.coupon_code||"");const safe=escapeHTML(code);const cap=x.wheel_type==="lucky"?2500:4000;const wheel=x.wheel_type==="lucky"?"May Mắn":"Siêu May Mắn";return '<div class="spin-reward"><div><b>Giảm '+Number(x.prize_pct)+'% · tối đa '+cap.toLocaleString("vi-VN")+'đ</b><small>'+wheel+' · '+safe+' · Hạn '+escapeHTML(wheelDate(x.expires_at))+'</small></div><button type="button" onclick="copySpinCoupon(\\''+safe+'\\')">Sao chép mã</button></div>'}).join("");
 }
 function renderWheelStatus(data){
- const a=$("spinLuckyBtn"),b=$("spinSuperBtn");
- const enabled=Boolean(data.wheel_enabled);
- const price=Number(data.spin_price_vnd||5000).toLocaleString("vi-VN")+"đ";
- const credits=Number(data.paid_credits||0);
+ const a=$("spinLuckyBtn"),b=$("spinSuperBtn"),enabled=Boolean(data.wheel_enabled);
+ const luckyPrice=Number(data.lucky_price_vnd||5000).toLocaleString("vi-VN")+"đ";
+ const superPrice=Number(data.super_price_vnd||8000).toLocaleString("vi-VN")+"đ";
+ const luckyCredits=Number(data.lucky_credits||0),superCredits=Number(data.super_credits||0);
  if(!enabled){
-  if(a){a.disabled=true;a.textContent="💳 "+price+" / LƯỢT · SẮP MỞ"}
-  if(b){b.disabled=true;b.textContent="💎 "+price+" / LƯỢT · SẮP MỞ"}
-  const msg="Mỗi lượt "+price+". Hiện shop đang hoàn tất cổng thanh toán và thủ tục cần thiết; chưa nhận tiền, chưa cấp lượt quay.";
-  paintWheelStatus("spinLuckyStatus",msg);
-  paintWheelStatus("spinSuperStatus",msg);
+  if(a){a.disabled=true;a.textContent="🍀 "+luckyPrice+" / LƯỢT · SẮP MỞ"}
+  if(b){b.disabled=true;b.textContent="💎 "+superPrice+" / LƯỢT · SẮP MỞ"}
+  paintWheelStatus("spinLuckyStatus","Vòng May Mắn: "+luckyPrice+"/lượt. Shop chưa mở cổng thanh toán nên chưa thu tiền, chưa cấp lượt.");
+  paintWheelStatus("spinSuperStatus","Vòng Siêu May Mắn: "+superPrice+"/lượt. Shop chưa mở cổng thanh toán nên chưa thu tiền, chưa cấp lượt.");
  }else{
-  if(a){a.disabled=!data.lucky_available;a.textContent=data.lucky_available?"🎡 QUAY (CÒN "+credits+" LƯỢT)":"💳 CẦN MUA LƯỢT"}
-  if(b){b.disabled=!data.super_available;b.textContent=data.super_available?"💎 SIÊU MAY MẮN (CÒN "+credits+" LƯỢT)":"💳 CẦN MUA LƯỢT"}
-  paintWheelStatus("spinLuckyStatus",data.lucky_available?"Bạn có "+credits+" lượt đã thanh toán. Chọn quay ngay!":"Bạn chưa có lượt đã thanh toán. Mỗi lượt "+price+".",data.lucky_available);
-  paintWheelStatus("spinSuperStatus",data.super_available?"Bạn có "+credits+" lượt đã thanh toán. Chọn quay ngay!":"Bạn chưa có lượt đã thanh toán. Mỗi lượt "+price+".",data.super_available);
+  if(a){a.disabled=!data.lucky_available;a.textContent=data.lucky_available?"🎡 QUAY (CÒN "+luckyCredits+" LƯỢT)":"💳 MUA LƯỢT · "+luckyPrice}
+  if(b){b.disabled=!data.super_available;b.textContent=data.super_available?"💎 SIÊU MAY MẮN (CÒN "+superCredits+" LƯỢT)":"💳 MUA LƯỢT · "+superPrice}
+  paintWheelStatus("spinLuckyStatus",data.lucky_available?"Bạn có "+luckyCredits+" lượt May Mắn đã thanh toán.":"Bạn chưa có lượt May Mắn. Giá "+luckyPrice+".",data.lucky_available);
+  paintWheelStatus("spinSuperStatus",data.super_available?"Bạn có "+superCredits+" lượt Siêu May Mắn đã thanh toán.":"Bạn chưa có lượt Siêu May Mắn. Giá "+superPrice+".",data.super_available);
  }
  renderSpinRewards(data.rewards||[]);
 }
@@ -585,11 +598,10 @@ async function refreshSpinStatus(){
   const {data:{session},error:sessionError}=await window.storeSupabase.auth.getSession();if(sessionError)throw sessionError;
   if(!session){
    $("spinLuckyBtn").disabled=true;$("spinSuperBtn").disabled=true;
-   $("spinLuckyBtn").textContent="💳 5.000đ / LƯỢT · SẮP MỞ";
-   $("spinSuperBtn").textContent="💎 5.000đ / LƯỢT · SẮP MỞ";
-   const msg="Mỗi lượt quay 5.000đ. Đăng nhập sẽ dùng để gắn lượt đã thanh toán với tài khoản. Hiện thanh toán chưa mở, website chưa thu tiền.";
-   paintWheelStatus("spinLuckyStatus",msg);
-   paintWheelStatus("spinSuperStatus",msg);
+   $("spinLuckyBtn").textContent="🍀 5.000đ / LƯỢT · SẮP MỞ";
+   $("spinSuperBtn").textContent="💎 8.000đ / LƯỢT · SẮP MỞ";
+   paintWheelStatus("spinLuckyStatus","Vòng May Mắn 5.000đ/lượt. Đăng nhập để gắn lượt thanh toán vào tài khoản. Hiện shop chưa thu tiền.");
+   paintWheelStatus("spinSuperStatus","Vòng Siêu May Mắn 8.000đ/lượt. Lượt chỉ dùng cho vòng này. Hiện shop chưa thu tiền.");
    renderSpinRewards([]);return;
   }
   const {data,error}=await window.storeSupabase.rpc("get_my_spin_status");if(error)throw error;renderWheelStatus(data||{});
@@ -600,13 +612,23 @@ function copySpinCoupon(code){
  if(navigator.clipboard?.writeText)navigator.clipboard.writeText(value).then(()=>toast("Đã sao chép voucher "+value)).catch(()=>fallback(value));else fallback(value);
 }
 async function animateLuckyWheel(type,prize){
- const disc=$(type==="lucky"?"wheelLuckyDisc":"wheelSuperDisc");if(!disc)return;
- const centerMap=type==="lucky"?{0:45,1:153,2:255.6,3:318.6,5:351}:{0:36,3:135,5:243,8:315,10:351};
- const center=centerMap[Number(prize)]??45,current=wheelRotation[type]||0;
- const target=Math.ceil((current+1800)/360)*360+360-center;
+ const disc=$(type==="lucky"?"wheelLuckyDisc":"wheelSuperDisc");
+ const pointer=$(type==="lucky"?"wheelLuckyPointer":"wheelSuperPointer");
+ if(!disc)return;
+ const slots=wheelConfig[type].slots;
+ const matches=slots.map((p,i)=>p===Number(prize)?i:-1).filter(i=>i>=0);
+ const selected=matches.length?matches[Math.floor(Math.random()*matches.length)]:0;
+ const center=(selected+.5)*18,current=wheelRotation[type]||0;
+ const turns=7+Math.floor(Math.random()*3);
+ let target=Math.ceil((current+turns*360)/360)*360+(360-center);
+ while(target<=current)target+=360;
  disc.style.transition="none";disc.style.transform="rotate("+current+"deg)";void disc.offsetWidth;
- disc.style.transition="transform 5.2s cubic-bezier(.12,.78,.16,1)";disc.style.transform="rotate("+target+"deg)";
- wheelRotation[type]=target;await new Promise(resolve=>setTimeout(resolve,5350));
+ pointer?.classList.add("ticking");
+ disc.style.transition="transform 6.2s cubic-bezier(.08,.72,.12,1)";
+ disc.style.transform="rotate("+target+"deg)";
+ wheelRotation[type]=target;
+ await new Promise(resolve=>setTimeout(resolve,6500));
+ pointer?.classList.remove("ticking");
 }
 async function spinWheel(type){
  const button=$(type==="lucky"?"spinLuckyBtn":"spinSuperBtn"),statusId=type==="lucky"?"spinLuckyStatus":"spinSuperStatus";
@@ -614,14 +636,15 @@ async function spinWheel(type){
  try{
   const {data:{session},error:sessionError}=await window.storeSupabase.auth.getSession();if(sessionError)throw sessionError;
   if(!session){location.href="./auth.html?next=wheel";return}
-  button.disabled=true;button.textContent="✨ ĐANG QUAY...";
-  paintWheelStatus(statusId,"Hệ thống đang xác nhận lượt quay và chọn phần thưởng...");
+  button.disabled=true;button.textContent="✨ VÒNG QUAY ĐANG TĂNG TỐC...";
+  paintWheelStatus(statusId,"Hệ thống đang xác nhận lượt đã thanh toán và chọn ô trúng thưởng...");
   const {data,error}=await window.storeSupabase.rpc("spin_wheel",{p_wheel_type:type});if(error)throw error;
   await animateLuckyWheel(type,data.prize_pct);
+  const cap=Number(data.max_discount_vnd||(type==="lucky"?2500:4000)).toLocaleString("vi-VN");
   if(Number(data.prize_pct)>0){
-   paintWheelStatus(statusId,"🎉 CHÚC MỪNG! Voucher giảm "+Number(data.prize_pct)+"%: "+data.coupon_code+". Hạn dùng: "+wheelDate(data.expires_at)+". Không cộng dồn ưu đãi khác.",true);
+   paintWheelStatus(statusId,"🎉 CHÚC MỪNG! Voucher giảm "+Number(data.prize_pct)+"%, tối đa "+cap+"đ/đơn: "+data.coupon_code+". Hạn dùng: "+wheelDate(data.expires_at)+". Không cộng dồn ưu đãi khác.",true);
    toast("Bạn trúng voucher giảm "+Number(data.prize_pct)+"%!");
-  }else paintWheelStatus(statusId,"🍀 Lượt này chưa trúng voucher. Bạn vẫn có thể thử vòng còn lại nếu còn lượt.");
+  }else paintWheelStatus(statusId,"🍀 Lượt này chưa trúng voucher. Mỗi vòng có lượt riêng; bạn có thể quay khi còn lượt đã thanh toán.");
   await refreshSpinStatus();
   if(Number(data.prize_pct)>0)$("spinRewardList")?.scrollIntoView({behavior:"smooth",block:"nearest"});
  }catch(e){paintWheelStatus(statusId,e?.message||"Không quay được lúc này. Hãy thử lại.");await refreshSpinStatus()}
