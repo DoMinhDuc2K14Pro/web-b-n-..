@@ -431,7 +431,7 @@ body.sale-modal-open{overflow:hidden}
    <p>Chọn trái bạn đưa và trái bạn nhận. Công cụ tự cộng giá trị, so sánh chênh lệch và gợi ý giao dịch đang lời, cân bằng hay lỗ theo giá trị cộng đồng.</p></div>
   </div>
   <div class="trade-panel neon-frame">
-   <div class="trade-panel-top"><div><b>⚔️ So sánh hai bên giao dịch</b><br><small>92 mục có giá trị: 43 trái (Thường/Vĩnh viễn), 40 skin và 9 gamepass · Beli quy đổi, không phải giá bán VNĐ</small></div><button class="trade-reset" id="tradeReset" type="button">↺ Xóa giao dịch</button></div>
+   <div class="trade-panel-top"><div><b>⚔️ So sánh hai bên giao dịch</b><br><small>93 mục có giá trị: 43 trái (Thường/Vĩnh viễn), 41 skin và 9 gamepass · Beli quy đổi, không phải giá bán VNĐ</small></div><button class="trade-reset" id="tradeReset" type="button">↺ Xóa giao dịch</button></div>
    <div class="trade-columns">
     <article class="trade-side give">
      <div class="trade-side-head"><h3>📤 BẠN ĐƯA</h3><div class="trade-side-total" id="tradeGiveTotal">0</div></div>
@@ -462,7 +462,7 @@ body.sale-modal-open{overflow:hidden}
     <p class="trade-analysis-note" id="tradeAnalysisNote">Thêm vật phẩm ở cả hai bên để xem đánh giá. FAIR được xác định khi hai tổng giá trị chênh không quá 5%.</p>
     <button class="trade-copy-btn" id="tradeCopy" type="button">📋 Sao chép kết quả</button>
    </div>
-   <p class="trade-source">Dữ liệu cộng đồng tham chiếu 29–30/12/2026: <a href="https://bloxfruitsvalues.com/value-list/fruits" target="_blank" rel="noopener noreferrer">43 trái</a>, <a href="https://bloxfruitsvalues.com/value-list/skins" target="_blank" rel="noopener noreferrer">skin</a> và <a href="https://bloxfruitsvalues.com/value-list/gamepasses" target="_blank" rel="noopener noreferrer">gamepass</a> từ Blox Fruits Values; giá trị Permanent đối chiếu <a href="https://allthings.how/blox-fruits-fruit-values-and-robux-prices/" target="_blank" rel="noopener noreferrer">All Things How</a>. Danh sách này gồm các mục có giá trị số đã đọc được; giá trị có thể thay đổi theo thị trường và không phải giá chính thức trong game.</p>
+   <p class="trade-source">Dữ liệu cộng đồng tham chiếu 29–30/12/2026: <a href="https://bloxfruitsvalues.com/value-list/fruits" target="_blank" rel="noopener noreferrer">43 trái</a>, <a href="https://bloxfruitsvalues.com/value-list/skins" target="_blank" rel="noopener noreferrer">skin</a> và <a href="https://bloxfruitsvalues.com/value-list/gamepasses" target="_blank" rel="noopener noreferrer">gamepass</a> từ Blox Fruits Values; giá trị Permanent đối chiếu <a href="https://allthings.how/blox-fruits-fruit-values-and-robux-prices/" target="_blank" rel="noopener noreferrer">All Things How</a> và <a href="https://bloxfruits.trade/permanent-values" target="_blank" rel="noopener noreferrer">Trade Hub</a>. Danh sách này gồm các mục có giá trị số đã đọc được; giá trị có thể thay đổi theo thị trường và không phải giá chính thức trong game.</p>
   </div>
  </div>
 </section>
@@ -1101,7 +1101,7 @@ function populate(side){
  const select=el(side==="give"?"tradeGiveSelect":"tradeWantSelect");
  const search=el(side==="give"?"tradeGiveSearch":"tradeWantSearch").value.trim().toLocaleLowerCase("vi");
  const current=select.value;
- const options=Array.from(byId.values()).filter(x=>(x.label+" "+x.rarity).toLocaleLowerCase("vi").includes(search));
+ const options=Array.from(byId.values()).filter(x=>(x.label+" "+(x.rarity||"")+" "+(x.typeLabel||"")).toLocaleLowerCase("vi").includes(search));
  select.innerHTML='<option value="">Chọn vật phẩm...</option>'+options.map(x=>'<option value="'+x.key+'">'+safe(x.label)+' · '+short(x.value)+'</option>').join("");
  if(options.some(x=>x.key===current))select.value=current;
 }
