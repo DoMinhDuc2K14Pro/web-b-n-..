@@ -92,7 +92,12 @@ Lưu ý: Website chưa tích hợp cổng thanh toán, email thông báo đơn t
 - Vòng May Mắn: 5.000đ/lượt; Vòng Siêu May Mắn: 8.000đ/lượt. Lượt thanh toán và lượt quay được tách theo vòng; không thể đổi chéo.
 - Mọi lượt đều phải được cấp sau khi shop xác nhận đã nhận tiền. Hiện luồng PayOS tự động chưa triển khai hoàn chỉnh nên `store_wheel_settings.enabled=false`; website không thu tiền online. Tài khoản được admin ghi nhận tiền mặt và cộng credit riêng vẫn có thể sử dụng đúng credit đó để quay.
 - `public.store_spin_credits` lưu riêng `lucky_credits` và `super_credits`. RPC `spin_wheel` trừ đúng loại lượt tương ứng.
-- Voucher May Mắn giảm tối đa 2.500đ/đơn; voucher Siêu May Mắn giảm tối đa 4.000đ/đơn; không cộng dồn khuyến mãi. RPC `create_order` vẫn giữ tối thiểu 5.000đ lãi gộp mỗi trái đủ điều kiện trước các chi phí khác.
+- Tỷ lệ May Mắn: 0% 35% (7 ô), 1% 25% (5 ô), 2% 20% (4 ô), 3% 10% (2 ô), 5% 10% (2 ô). Tổng cơ hội nhận voucher: 65%. Hạn mức voucher 7.000đ/đơn.
+- Tỷ lệ Siêu May Mắn: 0% 30% (6 ô), 3% 25% (5 ô), 5% 20% (4 ô), 8% 15% (3 ô), 10% 10% (2 ô). Tổng cơ hội nhận voucher: 70%. Hạn mức voucher 10.500đ/đơn.
+- Giá lượt giữ nguyên: 5.000đ May Mắn và 8.000đ Siêu May Mắn. Giới hạn giảm không cộng dồn với ưu đãi tự động. Ở kịch bản bảo thủ mọi voucher trúng đều dùng hết cap, chi phí voucher kỳ vọng tối đa lần lượt là 65% × 7.000đ = 4.550đ và 70% × 10.500đ = 7.350đ, vẫn thấp hơn giá lượt.
+- Khách trúng mức cao có thể nhận giảm nhiều hơn phí quay nếu đơn đủ lớn: 5% trên tối thiểu 140.000đ trái đủ điều kiện có thể đạt cap 7.000đ; 10% trên tối thiểu 105.000đ có thể đạt cap 10.500đ. Hạn mức thực nhận còn phụ thuộc biên lãi của sản phẩm trong đơn.
+- RPC `create_order` chỉ áp dụng voucher cho trái có giá vốn đã xác nhận, giữ tối thiểu 5.000đ lãi gộp trên mỗi trái đủ điều kiện sau voucher, và không cộng dồn ưu đãi khác. Mammoth hoặc mặt hàng không còn đủ biên lãi sẽ không tạo thêm giảm giá.
+- SQL bổ sung: `supabase/balanced-spin-odds-and-caps.sql` (chạy sau khi đã có `spin_wheel` hỗ trợ credit admin và RPC voucher-aware `create_order(jsonb,text,text)`).
 - PayOS chỉ được mở sau khi có checkout, webhook xác minh chữ ký, mã đơn, số tiền, tham chiếu giao dịch và kiểm thử chống cộng lượt trùng.
 
 ## Admin xác nhận tiền mặt/chuyển khoản và cộng lượt
