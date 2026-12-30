@@ -46,12 +46,13 @@ button:focus-visible,.btn:focus-visible,.chip:focus-visible,.add:focus-visible,.
 <section id="spinGrants" class="panel">
  <div class="box">
   <h2>🎟️ Ghi nhận tiền thu trực tiếp và cộng lượt quay</h2>
-  <p class="muted">Dùng khi khách đã đưa tiền mặt trực tiếp cho shop (ví dụ: trên lớp). Chọn đúng tài khoản và loại vòng; hệ thống tự tính số tiền phải khớp. Mỗi lượt chỉ dùng cho đúng vòng đã thu tiền.</p>
+  <p class="muted">Dùng khi shop đã nhận tiền mặt hoặc xác nhận tiền chuyển khoản. Chọn đúng tài khoản, phương thức và loại vòng; hệ thống tự tính số tiền, xác nhận xong sẽ cộng lượt ngay.</p>
   <form id="spinGrantForm">
    <div class="formrow"><input id="spinGrantSearch" type="search" placeholder="Tìm tên hoặc username khách..." style="flex:1;min-width:220px"><select id="spinGrantUser" required style="flex:2;min-width:260px"><option value="">-- Chọn tài khoản khách --</option></select></div>
    <div class="formrow"><select id="spinGrantType" required><option value="lucky">🍀 Vòng May Mắn · 5.000đ/lượt</option><option value="super_lucky">💎 Vòng Siêu May Mắn · 8.000đ/lượt</option></select><input id="spinGrantQuantity" type="number" min="1" max="20" value="1" required style="width:130px;flex:0 0 130px"><input id="spinGrantAmount" type="text" readonly aria-label="Số tiền cần xác nhận" value="5.000đ" style="width:150px;flex:0 0 150px"><span class="muted" style="align-self:center">Số lượt · Tổng tiền đã thu</span></div>
-   <div class="formrow"><textarea id="spinGrantNote" required minlength="3" maxlength="300" placeholder="Ghi chú: Ví dụ đã nhận tiền mặt trên lớp, buổi học ngày 30/12..." style="width:100%;min-height:78px"></textarea></div>
-   <label style="display:flex;gap:9px;align-items:flex-start;font-size:12px;color:#c7d4ea"><input id="spinGrantReceived" type="checkbox" required style="margin-top:2px"><span>Tôi xác nhận đã thực sự nhận đủ số tiền mặt hiển thị ở trên từ khách.</span></label>
+   <div class="formrow"><select id="spinGrantMethod" required><option value="cash_in_person">💵 Tiền mặt trực tiếp</option><option value="bank_transfer">🏦 Chuyển khoản ngân hàng</option></select></div>
+   <div class="formrow"><textarea id="spinGrantNote" required minlength="3" maxlength="300" placeholder="Ghi chú: Ví dụ đã nhận tiền mặt trên lớp hoặc chuyển khoản đã đối soát..." style="width:100%;min-height:78px"></textarea></div>
+   <label style="display:flex;gap:9px;align-items:flex-start;font-size:12px;color:#c7d4ea"><input id="spinGrantReceived" type="checkbox" required style="margin-top:2px"><span>Tôi xác nhận đã thực sự nhận đủ số tiền hiển thị ở trên (đã nhận tiền mặt hoặc đã đối soát tiền chuyển khoản).</span></label>
    <div class="formrow"><button id="spinGrantSubmit" type="submit">✅ Xác nhận đã thu tiền và cộng lượt</button><button id="spinGrantReset" class="ghost" type="button">Làm mới biểu mẫu</button></div>
    <p id="spinGrantResult" class="muted" role="status" aria-live="polite"></p>
   </form>
@@ -87,8 +88,8 @@ async function refreshManualGrantHistory(){
  if(error){box.innerHTML='<p class="muted">Không tải được lịch sử: '+safeText(error.message)+'</p>';return}
  const rows=Array.isArray(data)?data:[];
  if(!rows.length){box.innerHTML='<p class="muted">Chưa có giao dịch cộng lượt trực tiếp nào.</p>';return}
- box.innerHTML=table(['Thành viên','Vòng','Số lượt','Tiền đã nhận','Admin thực hiện','Ghi chú','Thời gian'],
- rows.map(g=>'<tr><td>'+safeText(g.member_name)+'<br><small>'+safeText(g.user_id.slice(0,8))+'</small></td><td>'+(g.wheel_type==='lucky'?'🍀 May Mắn':'💎 Siêu May Mắn')+'</td><td>'+Number(g.spin_count)+'</td><td>'+money(g.amount_paid_vnd)+'</td><td>'+safeText(g.admin_name)+'</td><td>'+safeText(g.note)+'</td><td>'+new Date(g.created_at).toLocaleString('vi-VN')+'</td></tr>').join(''));
+ box.innerHTML=table(['Thành viên','Vòng','Số lượt','Phương thức','Tiền đã nhận','Admin thực hiện','Ghi chú','Thời gian'],
+ rows.map(g=>'<tr><td>'+safeText(g.member_name)+'<br><small>'+safeText(g.user_id.slice(0,8))+'</small></td><td>'+(g.wheel_type==='lucky'?'🍀 May Mắn':'💎 Siêu May Mắn')+'</td><td>'+Number(g.spin_count)+'</td><td>'+(g.payment_method==='bank_transfer'?'🏦 Chuyển khoản':'💵 Tiền mặt')+'</td><td>'+money(g.amount_paid_vnd)+'</td><td>'+safeText(g.admin_name)+'</td><td>'+safeText(g.note)+'</td><td>'+new Date(g.created_at).toLocaleString('vi-VN')+'</td></tr>').join(''));
 }
 $('spinGrantSearch').oninput=()=>populateSpinGrantUsers();
 $('spinGrantType').onchange=updateSpinGrantAmount;
@@ -96,20 +97,21 @@ $('spinGrantQuantity').oninput=updateSpinGrantAmount;
 $('spinGrantReset').onclick=()=>{$('spinGrantForm').reset();manualGrantActionKey=window.crypto?.randomUUID?.()||('mg-'+Date.now()+'-'+Math.random().toString(36).slice(2));updateSpinGrantAmount();populateSpinGrantUsers()};
 $('spinGrantForm').onsubmit=async e=>{
  e.preventDefault();
- const userId=$('spinGrantUser').value,type=$('spinGrantType').value,qty=Number($('spinGrantQuantity').value);
+ const userId=$('spinGrantUser').value,type=$('spinGrantType').value,qty=Number($('spinGrantQuantity').value),method=$('spinGrantMethod').value;
  const amount=qty*(type==='lucky'?5000:8000),note=$('spinGrantNote').value.trim();
  const user=usersCache.find(u=>u.id===userId&&!u.is_suspended);
  if(!user){alert('Hãy chọn một tài khoản thành viên đang hoạt động.');return}
  if(!$('spinGrantReceived').checked){alert('Bạn cần xác nhận đã thực sự nhận đủ tiền từ khách.');return}
  if(!Number.isInteger(qty)||qty<1||qty>20||note.length<3){alert('Kiểm tra lại số lượt và ghi chú.');return}
  const label=type==='lucky'?'May Mắn':'Siêu May Mắn';
- if(!confirm('Xác nhận đã thu '+money(amount)+' tiền mặt của '+(user.full_name||user.username)+' và cộng '+qty+' lượt '+label+'?'))return;
+ const methodLabel=method==='bank_transfer'?'chuyển khoản':'tiền mặt';
+ if(!confirm('Xác nhận đã nhận '+money(amount)+' bằng '+methodLabel+' từ '+(user.full_name||user.username)+' và cộng '+qty+' lượt '+label+'?'))return;
  const submit=$('spinGrantSubmit');submit.disabled=true;submit.textContent='Đang ghi nhận...';
  $('spinGrantResult').textContent='Đang xác minh quyền admin và ghi sổ giao dịch...';
  try{
-  const{data,error}=await sb.rpc('admin_grant_manual_spin_credits',{
+  const{data,error}=await sb.rpc('admin_grant_spin_credits_by_confirmed_payment',{
    p_user_id:userId,p_wheel_type:type,p_quantity:qty,p_amount_paid_vnd:amount,
-   p_note:note,p_action_key:manualGrantActionKey
+   p_payment_method:method,p_note:note,p_action_key:manualGrantActionKey
   });
   if(error)throw error;
   $('spinGrantResult').textContent=(data.already_recorded?'Giao dịch này đã được ghi nhận trước đó. ':'Đã cộng thành công. ')+
