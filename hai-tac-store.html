@@ -431,7 +431,7 @@ body.sale-modal-open{overflow:hidden}
    <p>Chọn trái bạn đưa và trái bạn nhận. Công cụ tự cộng giá trị, so sánh chênh lệch và gợi ý giao dịch đang lời, cân bằng hay lỗ theo giá trị cộng đồng.</p></div>
   </div>
   <div class="trade-panel neon-frame">
-   <div class="trade-panel-top"><div><b>⚔️ So sánh hai bên giao dịch</b><br><small>Giá trị tính theo Beli quy đổi · Không phải giá bán VNĐ trong shop</small></div><button class="trade-reset" id="tradeReset" type="button">↺ Xóa giao dịch</button></div>
+   <div class="trade-panel-top"><div><b>⚔️ So sánh hai bên giao dịch</b><br><small>92 mục có giá trị: 43 trái (Thường/Vĩnh viễn), 40 skin và 9 gamepass · Beli quy đổi, không phải giá bán VNĐ</small></div><button class="trade-reset" id="tradeReset" type="button">↺ Xóa giao dịch</button></div>
    <div class="trade-columns">
     <article class="trade-side give">
      <div class="trade-side-head"><h3>📤 BẠN ĐƯA</h3><div class="trade-side-total" id="tradeGiveTotal">0</div></div>
@@ -462,7 +462,7 @@ body.sale-modal-open{overflow:hidden}
     <p class="trade-analysis-note" id="tradeAnalysisNote">Thêm vật phẩm ở cả hai bên để xem đánh giá. FAIR được xác định khi hai tổng giá trị chênh không quá 5%.</p>
     <button class="trade-copy-btn" id="tradeCopy" type="button">📋 Sao chép kết quả</button>
    </div>
-   <p class="trade-source">Dữ liệu trao đổi cộng đồng, bản tham chiếu ngày 30/12/2026. Giá trị Regular tham khảo <a href="https://bloxfruitsvalues.com/value-list/fruits" target="_blank" rel="noopener noreferrer">Blox Fruits Values</a>; giá trị Permanent đối chiếu <a href="https://allthings.how/blox-fruits-fruit-values-and-robux-prices/" target="_blank" rel="noopener noreferrer">All Things How</a>. Đây là giá trị ước tính, có thể thay đổi theo nhu cầu và xu hướng; không phải giá chính thức của game.</p>
+   <p class="trade-source">Dữ liệu cộng đồng tham chiếu 29–30/12/2026: <a href="https://bloxfruitsvalues.com/value-list/fruits" target="_blank" rel="noopener noreferrer">43 trái</a>, <a href="https://bloxfruitsvalues.com/value-list/skins" target="_blank" rel="noopener noreferrer">skin</a> và <a href="https://bloxfruitsvalues.com/value-list/gamepasses" target="_blank" rel="noopener noreferrer">gamepass</a> từ Blox Fruits Values; giá trị Permanent đối chiếu <a href="https://allthings.how/blox-fruits-fruit-values-and-robux-prices/" target="_blank" rel="noopener noreferrer">All Things How</a>. Danh sách này gồm các mục có giá trị số đã đọc được; giá trị có thể thay đổi theo thị trường và không phải giá chính thức trong game.</p>
   </div>
  </div>
 </section>
@@ -988,7 +988,7 @@ document.addEventListener("pointerdown",function(event){
 </script>
 <script id="trade-calculator-script">
 (()=>{
-const tradeFruits=[
+const tradeItems=[
 {id:"dragon-west",name:"Dragon (West)",regular:3450000000,permanent:6810000000,demand:10,rarity:"Mythical"},
 {id:"dragon-east",name:"Dragon (East)",regular:2850000000,permanent:6810000000,demand:10,rarity:"Mythical"},
 {id:"kitsune",name:"Kitsune",regular:540000000,permanent:5160000000,demand:10,rarity:"Mythical"},
@@ -1031,12 +1031,66 @@ const tradeFruits=[
 {id:"spring",name:"Spring",regular:60000,permanent:40000000,demand:null,rarity:"Common"},
 {id:"blade",name:"Blade",regular:50000,permanent:20000000,demand:null,rarity:"Common"},
 {id:"spin",name:"Spin",regular:7500,permanent:15000000,demand:null,rarity:"Common"},
-{id:"rocket",name:"Rocket",regular:5000,permanent:10000000,demand:null,rarity:"Common"}
+{id:"rocket",name:"Rocket",regular:5000,permanent:10000000,demand:null,rarity:"Common",typeLabel:"Trái"},
+{id:"skin-frostbound-dragon",name:"Frostbound Dragon (North)",singleValue:12630000000,demand:null,typeLabel:"Skin giới hạn"},
+{id:"skin-galaxy-empyrean-kitsune",name:"Galaxy Empyrean Kitsune",singleValue:11700000000,demand:null,typeLabel:"Skin giới hạn"},
+{id:"skin-empyrean-kitsune",name:"Empyrean Kitsune",singleValue:9270000000,demand:null,typeLabel:"Skin giới hạn"},
+{id:"skin-ember-dragon",name:"Ember Dragon (West)",singleValue:8730000000,demand:null,typeLabel:"Skin giới hạn"},
+{id:"skin-parrot-eagle",name:"Parrot Eagle",singleValue:8010000000,demand:null,typeLabel:"Skin giới hạn"},
+{id:"skin-purple-lightning",name:"Purple Lightning",singleValue:6630000000,demand:null,typeLabel:"Skin giới hạn"},
+{id:"skin-super-spirit-pain",name:"Super Spirit Pain",singleValue:3630000000,demand:null,typeLabel:"Skin giới hạn"},
+{id:"skin-arcsteel-magnet",name:"Arcsteel Magnet",singleValue:3360000000,demand:null,typeLabel:"Skin giới hạn"},
+{id:"skin-divine-portal",name:"Divine Portal",singleValue:2610000000,demand:null,typeLabel:"Skin giới hạn"},
+{id:"skin-ravenous-venom",name:"Ravenous Venom",singleValue:2580000000,demand:null,typeLabel:"Skin giới hạn"},
+{id:"skin-runic-fiend-yeti",name:"Runic Fiend Yeti",singleValue:2550000000,demand:null,typeLabel:"Skin giới hạn"},
+{id:"skin-red-lightning",name:"Red Lightning",singleValue:2250000000,demand:null,typeLabel:"Skin giới hạn"},
+{id:"skin-dog-blade",name:"Dog Blade",singleValue:2100000000,demand:null,typeLabel:"Skin giới hạn"},
+{id:"skin-snow-leopard-tiger",name:"Snow Leopard Tiger",singleValue:1620000000,demand:null,typeLabel:"Skin giới hạn"},
+{id:"skin-fiend-yeti",name:"Fiend Yeti",singleValue:1200000000,demand:null,typeLabel:"Skin giới hạn"},
+{id:"skin-werewolf-tiger",name:"Werewolf Tiger",singleValue:1200000000,demand:null,typeLabel:"Skin giới hạn"},
+{id:"skin-celestial-pain",name:"Celestial Pain",singleValue:1040000000,demand:null,typeLabel:"Skin giới hạn"},
+{id:"skin-sadness-pain",name:"Sadness Pain",singleValue:720000000,demand:null,typeLabel:"Skin giới hạn"},
+{id:"skin-daydream-portal",name:"Daydream Portal",singleValue:550000000,demand:null,typeLabel:"Skin giới hạn"},
+{id:"skin-azura-bomb",name:"Azura Bomb",singleValue:520000000,demand:null,typeLabel:"Skin giới hạn"},
+{id:"skin-nuclear-bomb",name:"Nuclear Bomb",singleValue:490000000,demand:null,typeLabel:"Skin giới hạn"},
+{id:"skin-starlight-gravity",name:"Starlight Gravity",singleValue:480000000,demand:null,typeLabel:"Skin giới hạn"},
+{id:"skin-matrix-eagle",name:"Matrix Eagle",singleValue:480000000,demand:null,typeLabel:"Skin giới hạn"},
+{id:"skin-thermite-bomb",name:"Thermite Bomb",singleValue:450000000,demand:null,typeLabel:"Skin giới hạn"},
+{id:"skin-frustration-pain",name:"Frustration Pain",singleValue:390000000,demand:null,typeLabel:"Skin giới hạn"},
+{id:"skin-green-lightning",name:"Green Lightning",singleValue:350000000,demand:null,typeLabel:"Skin giới hạn"},
+{id:"skin-yellow-lightning",name:"Yellow Lightning",singleValue:320000000,demand:null,typeLabel:"Skin giới hạn"},
+{id:"skin-hellfire-gas",name:"Hellfire Gas",singleValue:240000000,demand:null,typeLabel:"Skin giới hạn"},
+{id:"skin-rose-quartz-diamond",name:"Rose Quartz Diamond",singleValue:180000000,demand:null,typeLabel:"Skin giới hạn"},
+{id:"skin-emerald-diamond",name:"Emerald Diamond",singleValue:140000000,demand:null,typeLabel:"Skin giới hạn"},
+{id:"skin-sundown-dark",name:"Sundown Dark",singleValue:120000000,demand:null,typeLabel:"Skin giới hạn"},
+{id:"skin-ruby-diamond",name:"Ruby Diamond",singleValue:100000000,demand:null,typeLabel:"Skin giới hạn"},
+{id:"skin-torment-pain",name:"Torment Pain",singleValue:90000000,demand:null,typeLabel:"Skin giới hạn"},
+{id:"skin-moonstone-ice",name:"Moonstone Ice",singleValue:90000000,demand:null,typeLabel:"Skin giới hạn"},
+{id:"skin-requiem-eagle",name:"Requiem Eagle",singleValue:50000000,demand:null,typeLabel:"Skin giới hạn"},
+{id:"skin-glacier-eagle",name:"Glacier Eagle",singleValue:25000000,demand:null,typeLabel:"Skin giới hạn"},
+{id:"skin-scarlet-ghost",name:"Scarlet Ghost",singleValue:20000000,demand:null,typeLabel:"Skin giới hạn"},
+{id:"skin-topaz-diamond",name:"Topaz Diamond",singleValue:15000000,demand:null,typeLabel:"Skin giới hạn"},
+{id:"skin-celebration-bomb",name:"Celebration Bomb",singleValue:15000000,demand:null,typeLabel:"Skin giới hạn"},
+{id:"skin-lime-blade",name:"Lime Blade",singleValue:10000000,demand:null,typeLabel:"Skin giới hạn"},
+{id:"skin-bluesteel-rocket",name:"Bluesteel Rocket",singleValue:10000000,demand:null,typeLabel:"Skin giới hạn"},
+{id:"gp-fruit-notifier",name:"Fruit Notifier",singleValue:3030000000,demand:9,typeLabel:"Gamepass"},
+{id:"gp-mythical-scrolls",name:"Mythical Scrolls",singleValue:1260000000,demand:4,typeLabel:"Gamepass"},
+{id:"gp-dark-blade",name:"Dark Blade",singleValue:885000000,demand:9,typeLabel:"Gamepass"},
+{id:"gp-legendary-scrolls",name:"Legendary Scrolls",singleValue:510000000,demand:3,typeLabel:"Gamepass"},
+{id:"gp-2x-mastery",name:"2x Mastery",singleValue:330000000,demand:10,typeLabel:"Gamepass"},
+{id:"gp-2x-money",name:"2x Money",singleValue:330000000,demand:10,typeLabel:"Gamepass"},
+{id:"gp-fruit-storage",name:"+1 Fruit Storage",singleValue:300000000,demand:10,typeLabel:"Gamepass"},
+{id:"gp-2x-boss-drops",name:"2x Boss Drops",singleValue:180000000,demand:8,typeLabel:"Gamepass"},
+{id:"gp-fast-boats",name:"Fast Boats",singleValue:180000000,demand:9,typeLabel:"Gamepass"}
 ];
 const byId=new Map();
-tradeFruits.forEach(f=>{
- byId.set(f.id+"|regular",{...f,key:f.id+"|regular",kind:"regular",label:f.name+" · Thường",value:f.regular});
- byId.set(f.id+"|permanent",{...f,key:f.id+"|permanent",kind:"permanent",label:f.name+" · Vĩnh viễn",value:f.permanent});
+tradeItems.forEach(f=>{
+ if(Number.isFinite(f.singleValue)){
+  byId.set(f.id+"|single",{...f,key:f.id+"|single",kind:"single",label:f.name,value:f.singleValue});
+ }else{
+  byId.set(f.id+"|regular",{...f,key:f.id+"|regular",kind:"regular",label:f.name+" · Thường",value:f.regular});
+  byId.set(f.id+"|permanent",{...f,key:f.id+"|permanent",kind:"permanent",label:f.name+" · Vĩnh viễn",value:f.permanent});
+ }
 });
 const state={give:[],want:[]};
 const el=id=>document.getElementById(id);
@@ -1057,7 +1111,7 @@ function renderSide(side){
  if(!state[side].length){box.innerHTML='<div class="trade-empty">'+(side==="give"?"Chưa chọn vật phẩm bạn đưa.":"Chưa chọn vật phẩm bạn nhận.")+'</div>'}
  else box.innerHTML=state[side].map((x,i)=>{
   const f=byId.get(x.key),sum=f.value*x.qty;
-  return '<div class="trade-item"><div><span class="trade-item-name">'+safe(f.name)+' <small>· '+(f.kind==="regular"?"Thường":"Vĩnh viễn")+'</small></span><span class="trade-item-meta">'+safe(f.rarity)+' · Nhu cầu '+(f.demand==null?"Chưa có dữ liệu":f.demand+"/10")+' · '+short(f.value)+'/món</span><span class="trade-item-value">'+short(sum)+'</span></div><div class="trade-item-actions"><button type="button" data-trade-action="minus" data-side="'+side+'" data-index="'+i+'" aria-label="Giảm số lượng">−</button><span class="trade-qty">'+x.qty+'</span><button type="button" data-trade-action="plus" data-side="'+side+'" data-index="'+i+'" aria-label="Tăng số lượng">＋</button><button type="button" class="trade-remove" data-trade-action="remove" data-side="'+side+'" data-index="'+i+'" aria-label="Xóa vật phẩm">×</button></div></div>';
+  return '<div class="trade-item"><div><span class="trade-item-name">'+safe(f.name)+(f.kind==="regular"?" <small>· Thường</small>":f.kind==="permanent"?" <small>· Vĩnh viễn</small>":"") + '</span><span class="trade-item-meta">'+safe(f.typeLabel||"Trái")+(f.rarity?" · "+safe(f.rarity):"")+' · Nhu cầu '+(f.demand==null?"Chưa có dữ liệu":f.demand+"/10")+' · '+short(f.value)+'/món</span><span class="trade-item-value">'+short(sum)+'</span></div><div class="trade-item-actions"><button type="button" data-trade-action="minus" data-side="'+side+'" data-index="'+i+'" aria-label="Giảm số lượng">−</button><span class="trade-qty">'+x.qty+'</span><button type="button" data-trade-action="plus" data-side="'+side+'" data-index="'+i+'" aria-label="Tăng số lượng">＋</button><button type="button" class="trade-remove" data-trade-action="remove" data-side="'+side+'" data-index="'+i+'" aria-label="Xóa vật phẩm">×</button></div></div>';
  }).join("");
  const sum=total(side);
  el(side==="give"?"tradeGiveTotal":"tradeWantTotal").textContent=short(sum);
