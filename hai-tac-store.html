@@ -432,13 +432,13 @@ body.sale-modal-open{overflow:hidden}
    <p>Chọn trái bạn đưa và trái bạn nhận. Công cụ tự cộng giá trị, so sánh chênh lệch và gợi ý giao dịch đang lời, cân bằng hay lỗ theo giá trị cộng đồng.</p></div>
   </div>
   <div class="trade-panel neon-frame">
-   <div class="trade-panel-top"><div><b>⚔️ So sánh hai bên giao dịch</b><br><small>93 mục có giá trị: 43 trái (Thường/Vĩnh viễn), 41 skin và 9 gamepass · Beli quy đổi, không phải giá bán VNĐ</small></div><button class="trade-reset" id="tradeReset" type="button">↺ Xóa giao dịch</button></div>
+   <div class="trade-panel-top"><div><b>⚔️ So sánh hai bên giao dịch</b><br><small>43 Trái Ác Quỷ (Regular / Permanent) · 41 Skin · 9 Gamepass · giá trị quy đổi Beli, không phải giá bán VNĐ</small></div><button class="trade-reset" id="tradeReset" type="button">↺ Xóa giao dịch</button></div>
    <div class="trade-columns">
     <article class="trade-side give">
      <div class="trade-side-head"><h3>📤 BẠN ĐƯA</h3><div class="trade-side-total" id="tradeGiveTotal">0</div></div>
      <div class="trade-picker">
       <div class="trade-filter-row"><select id="tradeGiveCategory" aria-label="Danh mục vật phẩm"><option value="all">Tất cả danh mục</option><option value="fruits">🍈 Trái Ác Quỷ (43)</option><option value="skins">✨ Skin (41)</option><option value="gamepasses">🎟️ Gamepass (9)</option></select><select id="tradeGiveFruitType" aria-label="Dạng trái"><option value="regular">Regular</option><option value="permanent">Permanent</option></select></div>
-      <input id="tradeGiveSearch" type="search" placeholder="🔎 Tìm trái muốn đưa..." autocomplete="off">
+      <input id="tradeGiveSearch" type="search" placeholder="🔎 Tìm trái, skin hoặc gamepass..." autocomplete="off">
       <div class="trade-picker-bottom"><select id="tradeGiveSelect" aria-label="Chọn trái bạn đưa"><option value="">Chọn vật phẩm...</option></select><input id="tradeGiveQty" type="number" min="1" max="99" value="1" aria-label="Số lượng"><button class="trade-add-btn" id="tradeGiveAdd" type="button">＋ Thêm</button></div>
      </div>
      <div class="trade-items" id="tradeGiveItems"><div class="trade-empty">Chưa chọn vật phẩm bạn đưa.</div></div>
@@ -447,7 +447,7 @@ body.sale-modal-open{overflow:hidden}
      <div class="trade-side-head"><h3>📥 BẠN NHẬN</h3><div class="trade-side-total" id="tradeWantTotal">0</div></div>
      <div class="trade-picker">
       <div class="trade-filter-row"><select id="tradeWantCategory" aria-label="Danh mục vật phẩm"><option value="all">Tất cả danh mục</option><option value="fruits">🍈 Trái Ác Quỷ (43)</option><option value="skins">✨ Skin (41)</option><option value="gamepasses">🎟️ Gamepass (9)</option></select><select id="tradeWantFruitType" aria-label="Dạng trái"><option value="regular">Regular</option><option value="permanent">Permanent</option></select></div>
-      <input id="tradeWantSearch" type="search" placeholder="🔎 Tìm trái muốn nhận..." autocomplete="off">
+      <input id="tradeWantSearch" type="search" placeholder="🔎 Tìm trái, skin hoặc gamepass..." autocomplete="off">
       <div class="trade-picker-bottom"><select id="tradeWantSelect" aria-label="Chọn trái bạn nhận"><option value="">Chọn vật phẩm...</option></select><input id="tradeWantQty" type="number" min="1" max="99" value="1" aria-label="Số lượng"><button class="trade-add-btn" id="tradeWantAdd" type="button">＋ Thêm</button></div>
      </div>
      <div class="trade-items" id="tradeWantItems"><div class="trade-empty">Chưa chọn vật phẩm bạn nhận.</div></div>
@@ -465,7 +465,7 @@ body.sale-modal-open{overflow:hidden}
     <p class="trade-analysis-note" id="tradeAnalysisNote">Thêm vật phẩm ở cả hai bên để xem đánh giá. FAIR được xác định khi hai tổng giá trị chênh không quá 5%.</p>
     <button class="trade-copy-btn" id="tradeCopy" type="button">📋 Sao chép kết quả</button>
    </div>
-   <p class="trade-source">Dữ liệu cộng đồng tham chiếu 29–30/12/2026: <a href="https://bloxfruitsvalues.com/value-list/fruits" target="_blank" rel="noopener noreferrer">43 trái</a>, <a href="https://bloxfruitsvalues.com/value-list/skins" target="_blank" rel="noopener noreferrer">skin</a> và <a href="https://bloxfruitsvalues.com/value-list/gamepasses" target="_blank" rel="noopener noreferrer">gamepass</a> từ Blox Fruits Values; giá trị Permanent đối chiếu <a href="https://allthings.how/blox-fruits-fruit-values-and-robux-prices/" target="_blank" rel="noopener noreferrer">All Things How</a> và <a href="https://bloxfruits.trade/permanent-values" target="_blank" rel="noopener noreferrer">Trade Hub</a>. Danh sách này gồm các mục có giá trị số đã đọc được; giá trị có thể thay đổi theo thị trường và không phải giá chính thức trong game.</p>
+   <p class="trade-source">Danh mục Trái Ác Quỷ gồm đủ 43 trái theo <a href="https://bloxfruitsvalues.com/value-list/fruits" target="_blank" rel="noopener noreferrer">Blox Fruits Values</a> (cập nhật 29/12/2026); mỗi trái có thể chọn Regular hoặc Permanent như trang gốc. Skin và Gamepass là danh sách riêng. Giá trị cộng đồng có thể thay đổi, không phải giá chính thức trong game.</p>
   </div>
  </div>
 </section>
@@ -1091,8 +1091,8 @@ tradeItems.forEach(f=>{
  if(Number.isFinite(f.singleValue)){
   byId.set(f.id+"|single",{...f,key:f.id+"|single",kind:"single",label:f.name,value:f.singleValue});
  }else{
-  byId.set(f.id+"|regular",{...f,key:f.id+"|regular",kind:"regular",label:f.name+" · Thường",value:f.regular});
-  byId.set(f.id+"|permanent",{...f,key:f.id+"|permanent",kind:"permanent",label:f.name+" · Vĩnh viễn",value:f.permanent});
+  byId.set(f.id+"|regular",{...f,key:f.id+"|regular",kind:"regular",label:f.name+" · Regular",value:f.regular});
+  byId.set(f.id+"|permanent",{...f,key:f.id+"|permanent",kind:"permanent",label:f.name+" · Permanent",value:f.permanent});
  }
 });
 const state={give:[],want:[]};
