@@ -315,6 +315,7 @@ body.sale-modal-open{overflow:hidden}
 .trade-side.want .trade-side-head h3{color:#f3aaff}
 .trade-side-total{font-size:14px;font-weight:1000;color:#ffe66d;text-align:right;white-space:nowrap}
 .trade-picker{display:grid;gap:8px;padding:10px;border-radius:13px;background:#0a1427;border:1px solid #34496e}
+.trade-filter-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(110px,.7fr);gap:7px}.trade-filter-row select{width:100%;min-width:0;background:#101d35!important;border:1px solid #435a83!important;color:#f5f8ff!important;border-radius:9px;padding:9px 8px;font-size:11px}.trade-filter-row select[hidden]{display:none}
 .trade-picker input,.trade-picker select{width:100%;min-width:0;background:#101d35!important;border:1px solid #435a83!important;color:#f5f8ff!important;border-radius:9px;padding:10px;font-size:12px}
 .trade-picker-bottom{display:grid;grid-template-columns:minmax(0,1fr) 76px auto;gap:7px}
 .trade-picker-bottom input{width:76px}
@@ -349,7 +350,7 @@ body.sale-modal-open{overflow:hidden}
 .trade-source{margin:12px 0 0;color:#8fa2c3;font-size:10px;line-height:1.6}
 .trade-source a{color:#76eaff;text-decoration:underline;text-underline-offset:2px}
 @media(max-width:820px){.trade-columns{grid-template-columns:1fr}.trade-panel{padding:13px}.trade-side{padding:12px}}
-@media(max-width:460px){.trade-picker-bottom{grid-template-columns:minmax(0,1fr) 63px auto;gap:5px}.trade-picker-bottom input{width:63px}.trade-add-btn{padding:8px 8px!important}.trade-kpis{gap:6px}.trade-kpi{padding:8px}.trade-kpi b{font-size:11px}.trade-item{padding:8px}.trade-item-actions button{width:25px;height:25px}}
+@media(max-width:460px){.trade-filter-row{grid-template-columns:minmax(0,1fr) minmax(95px,.72fr);gap:5px}.trade-filter-row select{font-size:10px;padding:8px 6px}.trade-picker-bottom{grid-template-columns:minmax(0,1fr) 63px auto;gap:5px}.trade-picker-bottom input{width:63px}.trade-add-btn{padding:8px 8px!important}.trade-kpis{gap:6px}.trade-kpi{padding:8px}.trade-kpi b{font-size:11px}.trade-item{padding:8px}.trade-item-actions button{width:25px;height:25px}}
 /* Suspense sequence for the reward wheel */
 .wheel-card.wheel-spinning{border-color:#ffe66d!important;box-shadow:0 0 0 1px #ffe66d77,0 0 30px #48f1ff52,0 0 55px #b77bff44,0 15px 45px #000a!important}
 .wheel-card.super.wheel-spinning{border-color:#ff9fe9!important;box-shadow:0 0 0 1px #ff9fe977,0 0 32px #ff79df6b,0 0 58px #ffe66d38,0 15px 45px #000a!important}
@@ -436,6 +437,7 @@ body.sale-modal-open{overflow:hidden}
     <article class="trade-side give">
      <div class="trade-side-head"><h3>📤 BẠN ĐƯA</h3><div class="trade-side-total" id="tradeGiveTotal">0</div></div>
      <div class="trade-picker">
+      <div class="trade-filter-row"><select id="tradeGiveCategory" aria-label="Danh mục vật phẩm"><option value="all">Tất cả danh mục</option><option value="fruits">🍈 Trái Ác Quỷ (43)</option><option value="skins">✨ Skin (41)</option><option value="gamepasses">🎟️ Gamepass (9)</option></select><select id="tradeGiveFruitType" aria-label="Dạng trái"><option value="regular">Regular</option><option value="permanent">Permanent</option></select></div>
       <input id="tradeGiveSearch" type="search" placeholder="🔎 Tìm trái muốn đưa..." autocomplete="off">
       <div class="trade-picker-bottom"><select id="tradeGiveSelect" aria-label="Chọn trái bạn đưa"><option value="">Chọn vật phẩm...</option></select><input id="tradeGiveQty" type="number" min="1" max="99" value="1" aria-label="Số lượng"><button class="trade-add-btn" id="tradeGiveAdd" type="button">＋ Thêm</button></div>
      </div>
@@ -444,6 +446,7 @@ body.sale-modal-open{overflow:hidden}
     <article class="trade-side want">
      <div class="trade-side-head"><h3>📥 BẠN NHẬN</h3><div class="trade-side-total" id="tradeWantTotal">0</div></div>
      <div class="trade-picker">
+      <div class="trade-filter-row"><select id="tradeWantCategory" aria-label="Danh mục vật phẩm"><option value="all">Tất cả danh mục</option><option value="fruits">🍈 Trái Ác Quỷ (43)</option><option value="skins">✨ Skin (41)</option><option value="gamepasses">🎟️ Gamepass (9)</option></select><select id="tradeWantFruitType" aria-label="Dạng trái"><option value="regular">Regular</option><option value="permanent">Permanent</option></select></div>
       <input id="tradeWantSearch" type="search" placeholder="🔎 Tìm trái muốn nhận..." autocomplete="off">
       <div class="trade-picker-bottom"><select id="tradeWantSelect" aria-label="Chọn trái bạn nhận"><option value="">Chọn vật phẩm...</option></select><input id="tradeWantQty" type="number" min="1" max="99" value="1" aria-label="Số lượng"><button class="trade-add-btn" id="tradeWantAdd" type="button">＋ Thêm</button></div>
      </div>
@@ -1100,8 +1103,18 @@ const safe=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"
 function populate(side){
  const select=el(side==="give"?"tradeGiveSelect":"tradeWantSelect");
  const search=el(side==="give"?"tradeGiveSearch":"tradeWantSearch").value.trim().toLocaleLowerCase("vi");
+ const category=el(side==="give"?"tradeGiveCategory":"tradeWantCategory").value;
+ const fruitType=el(side==="give"?"tradeGiveFruitType":"tradeWantFruitType").value;
+ const typeControl=el(side==="give"?"tradeGiveFruitType":"tradeWantFruitType");
  const current=select.value;
- const options=Array.from(byId.values()).filter(x=>(x.label+" "+(x.rarity||"")+" "+(x.typeLabel||"")).toLocaleLowerCase("vi").includes(search));
+ const options=Array.from(byId.values()).filter(x=>{
+  const isFruit=x.kind==="regular"||x.kind==="permanent";
+  const itemCategory=isFruit?"fruits":x.typeLabel==="Gamepass"?"gamepasses":"skins";
+  if(category!=="all"&&category!==itemCategory)return false;
+  if(isFruit&&x.kind!==fruitType)return false;
+  return (x.label+" "+(x.rarity||"")+" "+(x.typeLabel||"")).toLocaleLowerCase("vi").includes(search);
+ });
+ typeControl.hidden=category==="skins"||category==="gamepasses";
  select.innerHTML='<option value="">Chọn vật phẩm...</option>'+options.map(x=>'<option value="'+x.key+'">'+safe(x.label)+' · '+short(x.value)+'</option>').join("");
  if(options.some(x=>x.key===current))select.value=current;
 }
@@ -1111,7 +1124,7 @@ function renderSide(side){
  if(!state[side].length){box.innerHTML='<div class="trade-empty">'+(side==="give"?"Chưa chọn vật phẩm bạn đưa.":"Chưa chọn vật phẩm bạn nhận.")+'</div>'}
  else box.innerHTML=state[side].map((x,i)=>{
   const f=byId.get(x.key),sum=f.value*x.qty;
-  return '<div class="trade-item"><div><span class="trade-item-name">'+safe(f.name)+(f.kind==="regular"?" <small>· Thường</small>":f.kind==="permanent"?" <small>· Vĩnh viễn</small>":"") + '</span><span class="trade-item-meta">'+safe(f.typeLabel||"Trái")+(f.rarity?" · "+safe(f.rarity):"")+' · Nhu cầu '+(f.demand==null?"Chưa có dữ liệu":f.demand+"/10")+' · '+short(f.value)+'/món</span><span class="trade-item-value">'+short(sum)+'</span></div><div class="trade-item-actions"><button type="button" data-trade-action="minus" data-side="'+side+'" data-index="'+i+'" aria-label="Giảm số lượng">−</button><span class="trade-qty">'+x.qty+'</span><button type="button" data-trade-action="plus" data-side="'+side+'" data-index="'+i+'" aria-label="Tăng số lượng">＋</button><button type="button" class="trade-remove" data-trade-action="remove" data-side="'+side+'" data-index="'+i+'" aria-label="Xóa vật phẩm">×</button></div></div>';
+  return '<div class="trade-item"><div><span class="trade-item-name">'+safe(f.name)+(f.kind==="regular"?" <small>· Regular</small>":f.kind==="permanent"?" <small>· Permanent</small>":"") + '</span><span class="trade-item-meta">'+safe(f.typeLabel||"Trái")+(f.rarity?" · "+safe(f.rarity):"")+' · Nhu cầu '+(f.demand==null?"Chưa có dữ liệu":f.demand+"/10")+' · '+short(f.value)+'/món</span><span class="trade-item-value">'+short(sum)+'</span></div><div class="trade-item-actions"><button type="button" data-trade-action="minus" data-side="'+side+'" data-index="'+i+'" aria-label="Giảm số lượng">−</button><span class="trade-qty">'+x.qty+'</span><button type="button" data-trade-action="plus" data-side="'+side+'" data-index="'+i+'" aria-label="Tăng số lượng">＋</button><button type="button" class="trade-remove" data-trade-action="remove" data-side="'+side+'" data-index="'+i+'" aria-label="Xóa vật phẩm">×</button></div></div>';
  }).join("");
  const sum=total(side);
  el(side==="give"?"tradeGiveTotal":"tradeWantTotal").textContent=short(sum);
@@ -1166,6 +1179,10 @@ el("tradeGiveAdd").addEventListener("click",()=>add("give"));
 el("tradeWantAdd").addEventListener("click",()=>add("want"));
 el("tradeGiveSearch").addEventListener("input",()=>populate("give"));
 el("tradeWantSearch").addEventListener("input",()=>populate("want"));
+el("tradeGiveCategory").addEventListener("change",()=>populate("give"));
+el("tradeWantCategory").addEventListener("change",()=>populate("want"));
+el("tradeGiveFruitType").addEventListener("change",()=>populate("give"));
+el("tradeWantFruitType").addEventListener("change",()=>populate("want"));
 ["tradeGiveItems","tradeWantItems"].forEach(id=>el(id).addEventListener("click",event=>{
  const button=event.target.closest("[data-trade-action]");if(!button)return;
  change(button.dataset.side,Number(button.dataset.index),button.dataset.tradeAction);
