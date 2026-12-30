@@ -73,7 +73,7 @@ function populateSpinGrantUsers(users=usersCache){
  const active=users.filter(u=>u.role==='member'&&!u.is_suspended);
  const query=String($('spinGrantSearch')?.value||'').trim().toLowerCase();
  const filtered=active.filter(u=>(String(u.full_name||'')+' '+String(u.username||'')+' '+u.id).toLowerCase().includes(query));
- select.innerHTML='<option value="">-- Chọn tài khoản khách ('+filtered.length+') --option>'.replace('--option>','--option>')+filtered.map(u=>'<option value="'+safeText(u.id)+'">'+safeText(u.full_name||u.username||'Thành viên')+' · @'+safeText(u.username||'chưa có username')+' · '+safeText(u.id.slice(0,8))+'</option>').join('');
+ select.innerHTML='<option value="">-- Chọn tài khoản khách ('+filtered.length+') --</option>'+filtered.map(u=>'<option value="'+safeText(u.id)+'">'+safeText(u.full_name||u.username||'Thành viên')+' · @'+safeText(u.username||'chưa có username')+' · '+safeText(u.id.slice(0,8))+'</option>').join('');
  if(filtered.some(u=>u.id===current))select.value=current;
 }
 function updateSpinGrantAmount(){
