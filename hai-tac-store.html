@@ -826,7 +826,7 @@ async function spinWheel(type){
   paintWheelStatus(statusId,"Hệ thống đang xác nhận lượt đã thanh toán và chọn ô trúng thưởng...");
   const {data,error}=await window.storeSupabase.rpc("spin_wheel",{p_wheel_type:type});if(error)throw error;
   await animateLuckyWheel(type,data.prize_pct,statusId);
-  const cap=Number(data.max_discount_vnd||(type==="lucky"?2500:4000)).toLocaleString("vi-VN");
+  const cap=Number(data.max_discount_vnd||(type==="lucky"?7000:10500)).toLocaleString("vi-VN");
   if(Number(data.prize_pct)>0){
    paintWheelStatus(statusId,"🎉 CHÚC MỪNG! Voucher giảm "+Number(data.prize_pct)+"%, tối đa "+cap+"đ/đơn: "+data.coupon_code+". Hạn dùng: "+wheelDate(data.expires_at)+". Không cộng dồn ưu đãi khác.",true);
    toast("Bạn trúng voucher giảm "+Number(data.prize_pct)+"%!");
