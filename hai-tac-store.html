@@ -299,6 +299,71 @@ body.sale-modal-open{overflow:hidden}
 .wheel-prize-note{margin:10px 0 0;padding-top:8px;border-top:1px solid #435477;color:#b7c5df;font-size:10px;line-height:1.5}
 @media(max-width:520px){.logo{width:44px;height:44px;flex-basis:44px}.wheel-prize-row{grid-template-columns:100px minmax(25px,1fr) 72px;gap:6px}.wheel-prize-label small{font-size:8px}.wheel-prize-chance{font-size:9px}.wheel-prize-details{padding:10px}}
 </style>
+<style id="trade-calculator-style">
+.trade-calculator-section{padding:52px 0 58px;background:radial-gradient(ellipse at 12% 10%,#163a5b55,transparent 35%),radial-gradient(ellipse at 90% 20%,#5b236455,transparent 32%)}
+.trade-intro{max-width:780px;margin-bottom:20px}
+.trade-intro p{color:#bac9e3;font-size:13px;max-width:760px}
+.trade-panel{padding:20px;border:1px solid #50658e;border-radius:22px;background:linear-gradient(145deg,#101b34ed,#15152fea 65%,#17162d);box-shadow:0 18px 48px #0007,inset 0 0 24px #48f1ff09}
+.trade-panel-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.trade-panel-top small{color:#8fa8cc;font-size:11px}
+.trade-reset{background:#1a2b49!important;color:#e6f2ff!important;border:1px solid #53698f!important}
+.trade-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.trade-side{min-width:0;padding:15px;border:1px solid #40577f;border-radius:17px;background:linear-gradient(145deg,#12233c,#101629)}
+.trade-side.want{border-color:#6d4f8e;background:linear-gradient(145deg,#241d43,#151629)}
+.trade-side-head{display:flex;justify-content:space-between;align-items:flex-start;gap:9px;margin-bottom:12px}
+.trade-side-head h3{margin:0;color:#86f5ff;font-size:15px}
+.trade-side.want .trade-side-head h3{color:#f3aaff}
+.trade-side-total{font-size:14px;font-weight:1000;color:#ffe66d;text-align:right;white-space:nowrap}
+.trade-picker{display:grid;gap:8px;padding:10px;border-radius:13px;background:#0a1427;border:1px solid #34496e}
+.trade-picker input,.trade-picker select{width:100%;min-width:0;background:#101d35!important;border:1px solid #435a83!important;color:#f5f8ff!important;border-radius:9px;padding:10px;font-size:12px}
+.trade-picker-bottom{display:grid;grid-template-columns:minmax(0,1fr) 76px auto;gap:7px}
+.trade-picker-bottom input{width:76px}
+.trade-add-btn{padding:9px 11px!important;background:linear-gradient(105deg,#ffe66d,#48f1ff)!important;color:#07101d!important;white-space:nowrap;font-size:11px}
+.trade-items{display:grid;gap:8px;margin-top:11px;min-height:74px}
+.trade-empty{display:grid;place-items:center;text-align:center;min-height:74px;padding:15px;border:1px dashed #3f5275;border-radius:12px;color:#899dbc;font-size:11px}
+.trade-item{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:9px;padding:10px;border:1px solid #344d73;border-radius:12px;background:#0c172a}
+.trade-item-name{display:block;font-size:12px;color:#eff5ff;font-weight:900;overflow-wrap:anywhere}
+.trade-item-meta{display:block;color:#92a9cc;font-size:10px;margin-top:3px;line-height:1.45}
+.trade-item-value{display:block;color:#ffe66d;font-size:11px;font-weight:950;margin-top:4px}
+.trade-item-actions{display:flex;align-items:center;gap:4px}
+.trade-item-actions button{width:27px;height:27px;padding:0!important;border:1px solid #465c83;background:#1b2c4c!important;color:#ecf5ff!important;border-radius:8px;font-weight:950}
+.trade-item-actions .trade-remove{color:#ff9da8!important;border-color:#70414f;background:#321d2e!important}
+.trade-qty{min-width:17px;text-align:center;color:#fff;font-size:11px;font-weight:950}
+.trade-analysis{margin-top:15px;padding:16px;border:1px solid #4a5d82;border-radius:17px;background:linear-gradient(120deg,#111c34,#1a1835)}
+.trade-analysis-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.trade-result-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;border:1px solid #53698f;background:#182845;color:#bcd0ef;font-size:12px;font-weight:1000}
+.trade-result-badge.win{background:#143c35;border-color:#3eaa85;color:#9dffd9}
+.trade-result-badge.loss{background:#48232f;border-color:#b55b75;color:#ffc0cb}
+.trade-result-badge.fair{background:#273452;border-color:#7185aa;color:#e7edff}
+.trade-delta{font-size:12px;font-weight:900;color:#b8c9e8}
+.trade-meter{position:relative;height:12px;margin:16px 7px 8px;border-radius:99px;background:linear-gradient(90deg,#a64058 0%,#d88b69 35%,#8398b5 48%,#8398b5 52%,#56b99a 65%,#167e69 100%);box-shadow:inset 0 1px 4px #0009}
+.trade-meter:after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:2px;background:#fff;opacity:.65}
+.trade-meter-marker{position:absolute;z-index:2;top:50%;left:50%;width:19px;height:19px;border:3px solid #fff;border-radius:50%;background:#ffe66d;box-shadow:0 0 13px #ffe66d99;transform:translate(-50%,-50%);transition:left .35s cubic-bezier(.2,.8,.2,1)}
+.trade-meter-labels{display:flex;justify-content:space-between;color:#9eb0cf;font-size:9px;font-weight:800}
+.trade-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:15px}
+.trade-kpi{padding:10px;border:1px solid #3a4f75;border-radius:11px;background:#0b162a;min-width:0}
+.trade-kpi small{display:block;color:#91a5c7;font-size:9px;text-transform:uppercase;letter-spacing:.5px}
+.trade-kpi b{display:block;margin-top:4px;color:#f3f7ff;font-size:13px;overflow-wrap:anywhere}
+.trade-analysis-note{margin:12px 0 0;color:#aebfdb;font-size:11px;line-height:1.55}
+.trade-copy-btn{margin-top:13px;background:#1a2e4e!important;color:#e8f5ff!important;border:1px solid #53698f!important}
+.trade-source{margin:12px 0 0;color:#8fa2c3;font-size:10px;line-height:1.6}
+.trade-source a{color:#76eaff;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:820px){.trade-columns{grid-template-columns:1fr}.trade-panel{padding:13px}.trade-side{padding:12px}}
+@media(max-width:460px){.trade-picker-bottom{grid-template-columns:minmax(0,1fr) 63px auto;gap:5px}.trade-picker-bottom input{width:63px}.trade-add-btn{padding:8px 8px!important}.trade-kpis{gap:6px}.trade-kpi{padding:8px}.trade-kpi b{font-size:11px}.trade-item{padding:8px}.trade-item-actions button{width:25px;height:25px}}
+/* Suspense sequence for the reward wheel */
+.wheel-card.wheel-spinning{border-color:#ffe66d!important;box-shadow:0 0 0 1px #ffe66d77,0 0 30px #48f1ff52,0 0 55px #b77bff44,0 15px 45px #000a!important}
+.wheel-card.super.wheel-spinning{border-color:#ff9fe9!important;box-shadow:0 0 0 1px #ff9fe977,0 0 32px #ff79df6b,0 0 58px #ffe66d38,0 15px 45px #000a!important}
+.wheel-card.wheel-spinning .wheel-disc-wrap{animation:wheel-stage-vibrate .13s steps(2,end) infinite alternate;filter:drop-shadow(0 0 17px #48f1ffb0) drop-shadow(0 12px 25px #000a)}
+.wheel-card.wheel-spinning .wheel-hub{animation:wheel-hub-pulse .48s ease-in-out infinite alternate}
+.wheel-card.wheel-spinning .wheel-disc:before{animation:wheel-ring-flash .55s linear infinite}
+.wheel-card.wheel-spinning .wheel-spin{animation:wheel-button-pulse .7s ease-in-out infinite alternate}
+.wheel-pointer.ticking{animation:wheel-pointer-tick .1s steps(2,end) infinite alternate}
+@keyframes wheel-stage-vibrate{from{transform:translateX(-1px) rotate(-.25deg)}to{transform:translateX(1px) rotate(.25deg)}}
+@keyframes wheel-hub-pulse{from{box-shadow:0 0 12px #48f1ff65;filter:brightness(1)}to{box-shadow:0 0 30px #ffe66dbb,0 0 48px #b77bff66;filter:brightness(1.35)}}
+@keyframes wheel-ring-flash{to{transform:rotate(360deg);border-color:#ffe66d}}
+@keyframes wheel-button-pulse{from{filter:brightness(1);box-shadow:0 0 14px #48f1ff55}to{filter:brightness(1.25);box-shadow:0 0 26px #ffe66d99,0 0 34px #b77bff66}}
+@media(prefers-reduced-motion:reduce){.wheel-card.wheel-spinning .wheel-disc-wrap,.wheel-card.wheel-spinning .wheel-hub,.wheel-card.wheel-spinning .wheel-disc:before,.wheel-card.wheel-spinning .wheel-spin{animation:none!important}.wheel-pointer.ticking{animation:none!important}}
+</style>
 </head>
 <body>
 
@@ -329,7 +394,7 @@ body.sale-modal-open{overflow:hidden}
 </div>
 
 <div class="top"><div class="wrap"><span>⚓ HaiTacStore7S · SHOP GAME & VẬT PHẨM</span><span>Thanh toán và giao dịch theo xác nhận của shop</span></div></div>
-<header><div class="wrap nav"><a class="brand" href="#"><div class="logo"><img src="./assets/hai-tac-store-logo.webp" alt="" width="54" height="54"></div><div><b>HaiTacStore7S</b><small>GAME ITEMS · SERVICES</small></div></a><nav class="navlinks" id="mainNav"><a href="#home">Trang chủ</a><a href="#catalog">Bảng giá</a><a href="#uu-dai">Ưu đãi</a><a href="#vong-quay">Vòng quay</a><a href="#guide">Hướng dẫn</a><a href="./faq.html">Hỏi đáp</a><a href="./terms.html">Điều khoản</a><a href="./privacy.html">Bảo mật</a><a href="./auth.html">Tài khoản</a></nav><button class="menu-toggle" type="button" aria-label="Mở menu" aria-expanded="false" onclick="toggleMobileMenu()">☰</button><div style="display:flex;gap:7px"><a href="./auth.html" class="btn small ghost">Đăng nhập</a><a href="./admin-login.html" class="btn small">Admin</a></div></div></header>
+<header><div class="wrap nav"><a class="brand" href="#"><div class="logo"><img src="./assets/hai-tac-store-logo.webp" alt="" width="54" height="54"></div><div><b>HaiTacStore7S</b><small>GAME ITEMS · SERVICES</small></div></a><nav class="navlinks" id="mainNav"><a href="#home">Trang chủ</a><a href="#catalog">Bảng giá</a><a href="#uu-dai">Ưu đãi</a><a href="#calculator">Tính trade</a><a href="#vong-quay">Vòng quay</a><a href="#guide">Hướng dẫn</a><a href="./faq.html">Hỏi đáp</a><a href="./terms.html">Điều khoản</a><a href="./privacy.html">Bảo mật</a><a href="./auth.html">Tài khoản</a></nav><button class="menu-toggle" type="button" aria-label="Mở menu" aria-expanded="false" onclick="toggleMobileMenu()">☰</button><div style="display:flex;gap:7px"><a href="./auth.html" class="btn small ghost">Đăng nhập</a><a href="./admin-login.html" class="btn small">Admin</a></div></div></header>
 <main>
 <section class="hero" id="home"><div class="wrap hero-grid"><div><div class="eyebrow">⚡ SHOP GAME · CẬP NHẬT GIÁ</div><h1>Chọn đồ xịn.<br><span>Ra khơi ngay.</span></h1><p>Tra cứu bảng giá dịch vụ, kiếm, trái, súng, trang bị và các hoạt động trong game. Bấm vào từng món để xem mô tả, giá và quy cách trước khi tạo đơn.</p><div class="hero-cta"><a class="btn" href="#catalog">Khám phá bảng giá ↗</a><button class="btn ghost" onclick="openCart()">🛒 Xem giỏ hàng</button></div></div>
 <div class="hero-card logo-hero neon-frame"><img class="hero-logo-image" src="./assets/hai-tac-store-logo.webp" alt="Logo HẢI TẶC STORE – Uy tín · Chất lượng" width="320" height="320" decoding="async"></div></div></section>
@@ -359,6 +424,49 @@ body.sale-modal-open{overflow:hidden}
   </div>
  </div></div>
 </section>
+<section class="trade-calculator-section" id="calculator">
+ <div class="wrap">
+  <div class="section-head trade-intro">
+   <div><div class="eyebrow">⚖️ BỘ TÍNH GIAO DỊCH BLOX FRUITS</div><h2>Trade Calculator · Win / Fair / Loss</h2>
+   <p>Chọn trái bạn đưa và trái bạn nhận. Công cụ tự cộng giá trị, so sánh chênh lệch và gợi ý giao dịch đang lời, cân bằng hay lỗ theo giá trị cộng đồng.</p></div>
+  </div>
+  <div class="trade-panel neon-frame">
+   <div class="trade-panel-top"><div><b>⚔️ So sánh hai bên giao dịch</b><br><small>Giá trị tính theo Beli quy đổi · Không phải giá bán VNĐ trong shop</small></div><button class="trade-reset" id="tradeReset" type="button">↺ Xóa giao dịch</button></div>
+   <div class="trade-columns">
+    <article class="trade-side give">
+     <div class="trade-side-head"><h3>📤 BẠN ĐƯA</h3><div class="trade-side-total" id="tradeGiveTotal">0</div></div>
+     <div class="trade-picker">
+      <input id="tradeGiveSearch" type="search" placeholder="🔎 Tìm trái muốn đưa..." autocomplete="off">
+      <div class="trade-picker-bottom"><select id="tradeGiveSelect" aria-label="Chọn trái bạn đưa"><option value="">Chọn vật phẩm...</option></select><input id="tradeGiveQty" type="number" min="1" max="99" value="1" aria-label="Số lượng"><button class="trade-add-btn" id="tradeGiveAdd" type="button">＋ Thêm</button></div>
+     </div>
+     <div class="trade-items" id="tradeGiveItems"><div class="trade-empty">Chưa chọn vật phẩm bạn đưa.</div></div>
+    </article>
+    <article class="trade-side want">
+     <div class="trade-side-head"><h3>📥 BẠN NHẬN</h3><div class="trade-side-total" id="tradeWantTotal">0</div></div>
+     <div class="trade-picker">
+      <input id="tradeWantSearch" type="search" placeholder="🔎 Tìm trái muốn nhận..." autocomplete="off">
+      <div class="trade-picker-bottom"><select id="tradeWantSelect" aria-label="Chọn trái bạn nhận"><option value="">Chọn vật phẩm...</option></select><input id="tradeWantQty" type="number" min="1" max="99" value="1" aria-label="Số lượng"><button class="trade-add-btn" id="tradeWantAdd" type="button">＋ Thêm</button></div>
+     </div>
+     <div class="trade-items" id="tradeWantItems"><div class="trade-empty">Chưa chọn vật phẩm bạn nhận.</div></div>
+    </article>
+   </div>
+   <div class="trade-analysis" aria-live="polite">
+    <div class="trade-analysis-head"><span class="trade-result-badge" id="tradeResultBadge">⚖️ CHƯA CÓ GIAO DỊCH</span><span class="trade-delta" id="tradeDelta">Thêm vật phẩm ở cả hai bên</span></div>
+    <div class="trade-meter" aria-label="Mức chênh lệch giao dịch"><span class="trade-meter-marker" id="tradeMeterMarker"></span></div>
+    <div class="trade-meter-labels"><span>❌ LỖ NHIỀU</span><span>LỖ NHẸ</span><span>FAIR</span><span>LỜI NHẸ</span><span>WIN NHIỀU ✅</span></div>
+    <div class="trade-kpis">
+     <div class="trade-kpi"><small>Tổng bạn đưa</small><b id="tradeGiveKpi">0</b></div>
+     <div class="trade-kpi"><small>Tổng bạn nhận</small><b id="tradeWantKpi">0</b></div>
+     <div class="trade-kpi"><small>Chênh lệch</small><b id="tradeDiffKpi">—</b></div>
+    </div>
+    <p class="trade-analysis-note" id="tradeAnalysisNote">Thêm vật phẩm ở cả hai bên để xem đánh giá. FAIR được xác định khi hai tổng giá trị chênh không quá 5%.</p>
+    <button class="trade-copy-btn" id="tradeCopy" type="button">📋 Sao chép kết quả</button>
+   </div>
+   <p class="trade-source">Dữ liệu trao đổi cộng đồng, bản tham chiếu ngày 30/12/2026. Giá trị Regular tham khảo <a href="https://bloxfruitsvalues.com/value-list/fruits" target="_blank" rel="noopener noreferrer">Blox Fruits Values</a>; giá trị Permanent đối chiếu <a href="https://allthings.how/blox-fruits-fruit-values-and-robux-prices/" target="_blank" rel="noopener noreferrer">All Things How</a>. Đây là giá trị ước tính, có thể thay đổi theo nhu cầu và xu hướng; không phải giá chính thức của game.</p>
+  </div>
+ </div>
+</section>
+
 <section class="wheel-section" id="vong-quay">
  <div class="wrap">
   <div class="section-head"><div><div class="eyebrow">🎁 QUÀ TẶNG THÀNH VIÊN</div><h2>Vòng quay may mắn</h2><p class="wheel-intro">Mỗi vòng có giá riêng và lượt chỉ dùng cho đúng vòng đó: May Mắn 5.000đ/lượt · Siêu May Mắn 8.000đ/lượt. Shop chưa mở thanh toán online; tài khoản đã được admin ghi nhận tiền nhận thực tế vẫn có thể quay bằng số lượt tương ứng.</p></div></div>
@@ -659,24 +767,54 @@ function copySpinCoupon(code){
  const value=String(code||"").toUpperCase();if(!/^HT-[A-F0-9]{8}$/.test(value))return;
  if(navigator.clipboard?.writeText)navigator.clipboard.writeText(value).then(()=>toast("Đã sao chép voucher "+value)).catch(()=>fallback(value));else fallback(value);
 }
-async function animateLuckyWheel(type,prize){
+async async function animateLuckyWheel(type,prize,statusId){
  const disc=$(type==="lucky"?"wheelLuckyDisc":"wheelSuperDisc");
  const pointer=$(type==="lucky"?"wheelLuckyPointer":"wheelSuperPointer");
+ const button=$(type==="lucky"?"spinLuckyBtn":"spinSuperBtn");
+ const status=message=>paintWheelStatus(statusId,message,true);
  if(!disc)return;
+ const card=disc.closest(".wheel-card");
  const slots=wheelConfig[type].slots;
  const matches=slots.map((p,i)=>p===Number(prize)?i:-1).filter(i=>i>=0);
  const selected=matches.length?matches[Math.floor(Math.random()*matches.length)]:0;
  const center=(selected+.5)*18,current=wheelRotation[type]||0;
- const turns=7+Math.floor(Math.random()*3);
- let target=Math.ceil((current+turns*360)/360)*360+(360-center);
- while(target<=current)target+=360;
- disc.style.transition="none";disc.style.transform="rotate("+current+"deg)";void disc.offsetWidth;
+ const offset=(360-center-(((current%360)+360)%360)+360)%360;
+ const turns=8+Math.floor(Math.random()*3);
+ const target=current+turns*360+offset;
+ const stageOne=target-74,stageTwo=target-14,stageThree=target-2;
+ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+ const move=async(degrees,duration,easing)=>{
+  disc.style.transition="transform "+duration+"ms "+easing;
+  disc.style.transform="rotate("+degrees+"deg)";
+  await wait(duration+90);
+ };
+ disc.style.transition="none";
+ disc.style.transform="rotate("+current+"deg)";
+ void disc.offsetWidth;
+ card?.classList.add("wheel-spinning");
  pointer?.classList.add("ticking");
- disc.style.transition="transform 6.2s cubic-bezier(.08,.72,.12,1)";
- disc.style.transform="rotate("+target+"deg)";
- wheelRotation[type]=target;
- await new Promise(resolve=>setTimeout(resolve,6500));
+ if(pointer)pointer.style.animationDuration=".075s";
+ button.textContent="⚡ ĐANG TĂNG TỐC...";
+ status("⚡ Vòng quay đang tăng tốc, hệ thống đã khóa kết quả cho lượt này...");
+ await new Promise(resolve=>requestAnimationFrame(()=>resolve()));
+ await move(stageOne,1750,"cubic-bezier(.55,.02,.82,.35)");
+ if(pointer)pointer.style.animationDuration=".13s";
+ button.textContent="🎡 ĐANG QUAY...";
+ status("🎡 Tốc độ tối đa! Kim đang lướt qua các phần thưởng...");
+ await move(stageTwo,4350,"cubic-bezier(.12,.72,.08,1)");
+ if(pointer)pointer.style.animationDuration=".24s";
+ button.textContent="✨ CHẬM DẦN...";
+ status("✨ Vòng quay đang chậm lại... phần thưởng sắp được hé lộ!");
+ await move(stageThree,900,"cubic-bezier(.08,.42,.18,1)");
  pointer?.classList.remove("ticking");
+ if(pointer)pointer.style.animationDuration="";
+ button.textContent="🍀 SẮP DỪNG...";
+ status("🍀 Chỉ còn một chút nữa...");
+ await wait(380);
+ await move(target,420,"cubic-bezier(.16,.75,.24,1)");
+ wheelRotation[type]=target;
+ card?.classList.remove("wheel-spinning");
+ button.textContent="🎉 ĐÃ CÓ KẾT QUẢ";
 }
 async function spinWheel(type){
  const button=$(type==="lucky"?"spinLuckyBtn":"spinSuperBtn"),statusId=type==="lucky"?"spinLuckyStatus":"spinSuperStatus";
@@ -687,7 +825,7 @@ async function spinWheel(type){
   button.disabled=true;button.textContent="✨ VÒNG QUAY ĐANG TĂNG TỐC...";
   paintWheelStatus(statusId,"Hệ thống đang xác nhận lượt đã thanh toán và chọn ô trúng thưởng...");
   const {data,error}=await window.storeSupabase.rpc("spin_wheel",{p_wheel_type:type});if(error)throw error;
-  await animateLuckyWheel(type,data.prize_pct);
+  await animateLuckyWheel(type,data.prize_pct,statusId);
   const cap=Number(data.max_discount_vnd||(type==="lucky"?2500:4000)).toLocaleString("vi-VN");
   if(Number(data.prize_pct)>0){
    paintWheelStatus(statusId,"🎉 CHÚC MỪNG! Voucher giảm "+Number(data.prize_pct)+"%, tối đa "+cap+"đ/đơn: "+data.coupon_code+". Hạn dùng: "+wheelDate(data.expires_at)+". Không cộng dồn ưu đãi khác.",true);
@@ -848,4 +986,123 @@ document.addEventListener("pointerdown",function(event){
  window.setTimeout(()=>el.classList.remove("neon-tap"),1250);
 },true);
 </script>
-</body></html>
+<script id="trade-calculator-script">
+(()=>{
+const tradeFruits=[
+{id:"dragon-west",name:"Dragon (West)",regular:3450000000,permanent:6810000000,demand:10,rarity:"Mythical"},
+{id:"dragon-east",name:"Dragon (East)",regular:2850000000,permanent:6810000000,demand:10,rarity:"Mythical"},
+{id:"kitsune",name:"Kitsune",regular:540000000,permanent:5160000000,demand:10,rarity:"Mythical"},
+{id:"magnet",name:"Magnet",regular:360000000,permanent:4140000000,demand:8,rarity:"Mythical"},
+{id:"venom",name:"Venom",regular:120000000,permanent:4140000000,demand:6,rarity:"Mythical"},
+{id:"control",name:"Control",regular:90000000,permanent:5160000000,demand:7,rarity:"Mythical"},
+{id:"tiger",name:"Tiger",regular:80000000,permanent:3510000000,demand:7,rarity:"Mythical"},
+{id:"yeti",name:"Yeti",regular:70000000,permanent:3510000000,demand:6,rarity:"Mythical"},
+{id:"gas",name:"Gas",regular:60000000,permanent:2790000000,demand:10,rarity:"Mythical"},
+{id:"dough",name:"Dough",regular:30000000,permanent:2670000000,demand:10,rarity:"Mythical"},
+{id:"lightning",name:"Lightning",regular:20000000,permanent:2310000000,demand:6,rarity:"Legendary"},
+{id:"trex",name:"T-Rex",regular:20000000,permanent:2550000000,demand:8,rarity:"Mythical"},
+{id:"pain",name:"Pain",regular:10000000,permanent:2370000000,demand:5,rarity:"Legendary"},
+{id:"gravity",name:"Gravity",regular:10000000,permanent:2490000000,demand:5,rarity:"Mythical"},
+{id:"mammoth",name:"Mammoth",regular:10000000,permanent:2550000000,demand:5,rarity:"Mythical"},
+{id:"spirit",name:"Spirit",regular:10000000,permanent:2850000000,demand:7,rarity:"Mythical"},
+{id:"portal",name:"Portal",regular:10000000,permanent:2010000000,demand:10,rarity:"Legendary"},
+{id:"buddha",name:"Buddha",regular:10000000,permanent:1560000000,demand:10,rarity:"Legendary"},
+{id:"shadow",name:"Shadow",regular:6500000,permanent:2700000000,demand:5,rarity:"Mythical"},
+{id:"blizzard",name:"Blizzard",regular:5000000,permanent:2430000000,demand:5,rarity:"Legendary"},
+{id:"phoenix",name:"Phoenix",regular:2750000,permanent:2010000000,demand:3,rarity:"Legendary"},
+{id:"sound",name:"Sound",regular:2500000,permanent:1880000000,demand:4,rarity:"Legendary"},
+{id:"creation",name:"Creation",regular:2000000,permanent:1620000000,demand:2,rarity:"Legendary"},
+{id:"spider",name:"Spider",regular:1500000,permanent:1680000000,demand:2,rarity:"Legendary"}
+];
+const byId=new Map();
+tradeFruits.forEach(f=>{
+ byId.set(f.id+"|regular",{...f,key:f.id+"|regular",kind:"regular",label:f.name+" · Thường",value:f.regular});
+ byId.set(f.id+"|permanent",{...f,key:f.id+"|permanent",kind:"permanent",label:f.name+" · Vĩnh viễn",value:f.permanent});
+});
+const state={give:[],want:[]};
+const el=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat("vi-VN").format(Math.round(n))+" Beli";
+const short=n=>{if(n>=1e9)return (n/1e9).toLocaleString("vi-VN",{maximumFractionDigits:2})+"B";if(n>=1e6)return (n/1e6).toLocaleString("vi-VN",{maximumFractionDigits:2})+"M";if(n>=1e3)return (n/1e3).toLocaleString("vi-VN",{maximumFractionDigits:1})+"K";return String(Math.round(n))};
+const safe=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function populate(side){
+ const select=el(side==="give"?"tradeGiveSelect":"tradeWantSelect");
+ const search=el(side==="give"?"tradeGiveSearch":"tradeWantSearch").value.trim().toLocaleLowerCase("vi");
+ const current=select.value;
+ const options=Array.from(byId.values()).filter(x=>(x.label+" "+x.rarity).toLocaleLowerCase("vi").includes(search));
+ select.innerHTML='<option value="">Chọn vật phẩm...</option>'+options.map(x=>'<option value="'+x.key+'">'+safe(x.label)+' · '+short(x.value)+'</option>').join("");
+ if(options.some(x=>x.key===current))select.value=current;
+}
+function total(side){return state[side].reduce((n,x)=>n+byId.get(x.key).value*x.qty,0)}
+function renderSide(side){
+ const box=el(side==="give"?"tradeGiveItems":"tradeWantItems");
+ if(!state[side].length){box.innerHTML='<div class="trade-empty">'+(side==="give"?"Chưa chọn vật phẩm bạn đưa.":"Chưa chọn vật phẩm bạn nhận.")+'</div>'}
+ else box.innerHTML=state[side].map((x,i)=>{
+  const f=byId.get(x.key),sum=f.value*x.qty;
+  return '<div class="trade-item"><div><span class="trade-item-name">'+safe(f.name)+' <small>· '+(f.kind==="regular"?"Thường":"Vĩnh viễn")+'</small></span><span class="trade-item-meta">'+safe(f.rarity)+' · Nhu cầu '+f.demand+'/10 · '+short(f.value)+'/món</span><span class="trade-item-value">'+short(sum)+'</span></div><div class="trade-item-actions"><button type="button" data-trade-action="minus" data-side="'+side+'" data-index="'+i+'" aria-label="Giảm số lượng">−</button><span class="trade-qty">'+x.qty+'</span><button type="button" data-trade-action="plus" data-side="'+side+'" data-index="'+i+'" aria-label="Tăng số lượng">＋</button><button type="button" class="trade-remove" data-trade-action="remove" data-side="'+side+'" data-index="'+i+'" aria-label="Xóa vật phẩm">×</button></div></div>';
+ }).join("");
+ const sum=total(side);
+ el(side==="give"?"tradeGiveTotal":"tradeWantTotal").textContent=short(sum);
+ el(side==="give"?"tradeGiveKpi":"tradeWantKpi").textContent=short(sum);
+}
+function updateAnalysis(){
+ const give=total("give"),want=total("want"),badge=el("tradeResultBadge"),delta=el("tradeDelta"),note=el("tradeAnalysisNote"),diff=want-give;
+ el("tradeDiffKpi").textContent=state.give.length&&state.want.length?(diff>0?"+":"")+short(diff):"—";
+ if(!state.give.length&&!state.want.length){
+  badge.className="trade-result-badge";badge.textContent="⚖️ CHƯA CÓ GIAO DỊCH";delta.textContent="Thêm vật phẩm ở cả hai bên";note.textContent="Thêm vật phẩm ở cả hai bên để xem đánh giá. FAIR được xác định khi hai tổng giá trị chênh không quá 5%.";
+  el("tradeMeterMarker").style.left="50%";return;
+ }
+ if(!state.give.length||!state.want.length){
+  badge.className="trade-result-badge";badge.textContent="⏳ CHƯA ĐỦ DỮ LIỆU";delta.textContent="Cần thêm vật phẩm ở bên còn lại";note.textContent="Để so sánh Win / Fair / Loss, hãy thêm ít nhất một vật phẩm vào cả hai bên.";
+  el("tradeMeterMarker").style.left="50%";return;
+ }
+ const gap=Math.abs(diff)/Math.max(give,want);
+ const percent=diff/give*100;
+ const fair=gap<=0.05;
+ let label,klass,emoji;
+ if(fair){label="FAIR · GIAO DỊCH CÂN BẰNG";klass="fair";emoji="⚖️"}
+ else if(diff>0){label=percent<10?"SMALL WIN · LỜI NHẸ":"WIN · BẠN LỜI";klass="win";emoji="🎉"}
+ else{label=Math.abs(percent)<10?"SMALL LOSS · LỖ NHẸ":"LOSS · BẠN LỖ";klass="loss";emoji="⚠️"}
+ badge.className="trade-result-badge "+klass;badge.textContent=emoji+" "+label;
+ delta.textContent=(diff>0?"+":"")+percent.toLocaleString("vi-VN",{maximumFractionDigits:1})+"% so với giá trị bạn đưa";
+ const position=Math.max(5,Math.min(95,50+Math.max(-0.9,Math.min(0.9,diff/Math.max(give,want)))*50));
+ el("tradeMeterMarker").style.left=position+"%";
+ if(fair)note.textContent="Hai bên chênh khoảng "+(gap*100).toLocaleString("vi-VN",{maximumFractionDigits:1})+"%, nằm trong ngưỡng FAIR ±5%. Hãy cân nhắc thêm nhu cầu và xu hướng của từng trái.";
+ else if(diff>0)note.textContent="Bạn nhận nhiều hơn khoảng "+percent.toLocaleString("vi-VN",{maximumFractionDigits:1})+"% so với giá trị bạn đưa. Kết quả chỉ phản ánh tổng giá trị tham khảo, không bảo đảm người chơi kia sẽ đồng ý.";
+ else note.textContent="Bạn đưa nhiều hơn khoảng "+Math.abs(percent).toLocaleString("vi-VN",{maximumFractionDigits:1})+"% so với giá trị bạn nhận. Cân nhắc thương lượng thêm vật phẩm để cân bằng.";
+}
+function render(){renderSide("give");renderSide("want");updateAnalysis()}
+function add(side){
+ const select=el(side==="give"?"tradeGiveSelect":"tradeWantSelect"),qtyEl=el(side==="give"?"tradeGiveQty":"tradeWantQty"),key=select.value,qty=Math.max(1,Math.min(99,Number(qtyEl.value)||1));
+ if(!key||!byId.has(key)){alert("Hãy chọn một trái trong danh sách trước.");return}
+ const found=state[side].find(x=>x.key===key);
+ if(found)found.qty=Math.min(99,found.qty+qty);else state[side].push({key,qty});
+ qtyEl.value="1";render();
+}
+function change(side,index,action){
+ const x=state[side][index];if(!x)return;
+ if(action==="remove")state[side].splice(index,1);
+ else if(action==="plus")x.qty=Math.min(99,x.qty+1);
+ else if(action==="minus"){x.qty-=1;if(x.qty<=0)state[side].splice(index,1)}
+ render();
+}
+function summaryText(){
+ const lines=["HAI TAC STORE · KẾT QUẢ SO SÁNH TRADE BLOX FRUITS","BẠN ĐƯA:",...state.give.map(x=>{const f=byId.get(x.key);return "- "+f.label+" × "+x.qty+" = "+short(f.value*x.qty)}),"Tổng đưa: "+money(total("give")),"BẠN NHẬN:",...state.want.map(x=>{const f=byId.get(x.key);return "- "+f.label+" × "+x.qty+" = "+short(f.value*x.qty)}),"Tổng nhận: "+money(total("want")),el("tradeResultBadge").textContent,el("tradeDelta").textContent,el("tradeAnalysisNote").textContent,"Tham khảo giá trị cộng đồng; không phải giá chính thức."];
+ return lines.join("\n");
+}
+el("tradeGiveAdd").addEventListener("click",()=>add("give"));
+el("tradeWantAdd").addEventListener("click",()=>add("want"));
+el("tradeGiveSearch").addEventListener("input",()=>populate("give"));
+el("tradeWantSearch").addEventListener("input",()=>populate("want"));
+["tradeGiveItems","tradeWantItems"].forEach(id=>el(id).addEventListener("click",event=>{
+ const button=event.target.closest("[data-trade-action]");if(!button)return;
+ change(button.dataset.side,Number(button.dataset.index),button.dataset.tradeAction);
+}));
+el("tradeReset").addEventListener("click",()=>{state.give=[];state.want=[];render()});
+el("tradeCopy").addEventListener("click",async()=>{
+ const text=summaryText();
+ try{await navigator.clipboard.writeText(text);el("tradeCopy").textContent="✅ Đã sao chép";setTimeout(()=>el("tradeCopy").textContent="📋 Sao chép kết quả",1600)}
+ catch{const temp=document.createElement("textarea");temp.value=text;document.body.appendChild(temp);temp.select();document.execCommand("copy");temp.remove();el("tradeCopy").textContent="✅ Đã sao chép";setTimeout(()=>el("tradeCopy").textContent="📋 Sao chép kết quả",1600)}
+});
+populate("give");populate("want");render();
+})();
+</script></body></html>
