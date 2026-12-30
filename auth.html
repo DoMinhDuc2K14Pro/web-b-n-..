@@ -4,6 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b1020">
 <title>Tài khoản | HaiTacStore7S</title>
+<link rel="icon" type="image/webp" href="./assets/hai-tac-store-logo.webp">
 <style>
 *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:18px;background:radial-gradient(ellipse at 80% 0,#263a61,#0b1020 55%);color:#f3f6ff;font:15px/1.55 system-ui}
 main{width:min(470px,100%);background:#151f33;border:1px solid #405174;border-radius:22px;padding:26px;box-shadow:0 25px 70px #0008}
@@ -12,6 +13,7 @@ label{display:block;margin:13px 0 5px;color:#d9e2f3;font-size:12px;font-weight:8
 .check{display:flex;align-items:center;gap:8px;font-size:12px;color:#c5d0e4;margin:14px 0}.check input{width:auto}.submit,.secondary{width:100%;padding:13px;border:0;border-radius:11px;font-weight:950;cursor:pointer;margin-top:12px}.submit{background:#f6c453;color:#111827}.secondary{background:#253650;color:#e5efff;border:1px solid #425779}.submit:disabled,.secondary:disabled{opacity:.55;cursor:not-allowed}
 .msg{padding:11px 12px;border-radius:10px;background:#202e45;color:#d9e7ff;font-size:12px;margin-top:13px;display:none;white-space:pre-line}.msg.error{background:#482a35;color:#ffd9df}.msg.success{background:#1e3c35;color:#b7f3d6}.links{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px;font-size:12px}.back{display:block;text-align:center;margin-top:20px;font-size:12px}.hint{font-size:11px;color:#8fa1bf;margin:6px 0 0}
 </style>
+<style id="new-auth-brand">.auth-brand{display:flex;align-items:center;gap:14px;margin-bottom:10px}.auth-brand img{width:96px;height:96px;object-fit:cover;border-radius:16px;border:1px solid #d8aa58;box-shadow:0 0 18px #d8aa5844}.auth-brand h1{margin:0;font-size:24px}@media(max-width:420px){.auth-brand img{width:76px;height:76px}.auth-brand h1{font-size:20px}}</style>
 
 <style id="neon-skin">
 :root{--bg:#070a18;--panel:#10182d;--panel2:#151f3a;--line:#34446d;--text:#f5f7ff;--muted:#b5c2df;--gold:#ffe66d;--cyan:#48f1ff;--green:#67ffd0;--purple:#b77bff;--pink:#ff6de3}
@@ -94,7 +96,7 @@ button:focus-visible,.btn:focus-visible,.chip:focus-visible,.add:focus-visible,.
 </head>
 <body>
 <main>
-<h1>☠ HaiTacStore7S</h1>
+<div class="auth-brand"><img src="./assets/hai-tac-store-logo.webp" alt="Logo HẢI TẶC STORE" width="96" height="96"><h1>HaiTacStore7S</h1></div>
 <p>Đăng ký bằng tên đăng nhập và mật khẩu — không cần email.</p>
 <div class="tabs"><button id="loginTab" class="active" type="button">Đăng nhập</button><button id="registerTab" type="button">Đăng ký</button></div>
 <form id="form" novalidate>
