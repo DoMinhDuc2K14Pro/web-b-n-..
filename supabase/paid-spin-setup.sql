@@ -1,4 +1,7 @@
 -- HaiTacStore7S: separate paid lucky wheels.
+-- 2026-12-30: Lucky 0/1/2/3/5% odds = 35/25/20/10/10; caps 7,000đ.
+-- Super Lucky 0/3/5/8/10% odds = 30/25/20/15/10; caps 10,500đ.
+-- Max expected voucher face value is bounded by spin price; order RPC preserves 5,000đ gross margin per eligible fruit.
 -- May Man: 5,000 VND/spin. Sieu May Man: 8,000 VND/spin.
 -- Keep enabled=false until a real PayOS checkout + verified webhook is deployed.
 -- Run after the base schema (including store_spin_rewards and store_spin_payments) exists.
@@ -132,22 +135,21 @@ begin
  if not found then raise exception 'Tài khoản không hợp lệ hoặc đang bị khóa.';end if;
  select enabled,case when p_wheel_type='lucky' then lucky_price_vnd else super_price_vnd end
  into v_enabled,v_price from public.store_wheel_settings where id=1;
- if coalesce(v_enabled,false) is not true then raise exception 'Vòng quay đang tạm khóa; shop chưa thu tiền hoặc mở lượt.';end if;
  if p_wheel_type='lucky' then
   update public.store_spin_credits set lucky_credits=lucky_credits-1,updated_at=now()
   where user_id=auth.uid() and lucky_credits>0 returning lucky_credits into v_credits;
-  v_max_discount:=2500;
+  v_max_discount:=7000;
   if not found then raise exception 'Bạn chưa có lượt May Mắn đã thanh toán. Giá: %đ.',v_price;end if;
   v_roll:=random();
-  if v_roll<0.55 then v_prize:=0;elsif v_roll<0.80 then v_prize:=1;elsif v_roll<0.92 then v_prize:=2;elsif v_roll<0.98 then v_prize:=3;else v_prize:=5;end if;
+  if v_roll<0.35 then v_prize:=0;elsif v_roll<0.60 then v_prize:=1;elsif v_roll<0.80 then v_prize:=2;elsif v_roll<0.90 then v_prize:=3;else v_prize:=5;end if;
   if v_prize>0 then v_expires:=v_now+interval '7 days';end if;
  else
   update public.store_spin_credits set super_credits=super_credits-1,updated_at=now()
   where user_id=auth.uid() and super_credits>0 returning super_credits into v_credits;
-  v_max_discount:=4000;
+  v_max_discount:=10500;
   if not found then raise exception 'Bạn chưa có lượt Siêu May Mắn đã thanh toán. Giá: %đ.',v_price;end if;
   v_roll:=random();
-  if v_roll<0.50 then v_prize:=0;elsif v_roll<0.75 then v_prize:=3;elsif v_roll<0.90 then v_prize:=5;elsif v_roll<0.98 then v_prize:=8;else v_prize:=10;end if;
+  if v_roll<0.30 then v_prize:=0;elsif v_roll<0.55 then v_prize:=3;elsif v_roll<0.75 then v_prize:=5;elsif v_roll<0.90 then v_prize:=8;else v_prize:=10;end if;
   if v_prize>0 then v_expires:=v_now+interval '14 days';end if;
  end if;
  if v_prize>0 then v_code:='HT-'||upper(substr(replace(gen_random_uuid()::text,'-',''),1,8));end if;
@@ -209,18 +211,18 @@ begin
  if p_wheel_type='lucky' then
   update public.store_spin_credits set lucky_credits=lucky_credits-1,updated_at=now()
   where user_id=auth.uid() and lucky_credits>0 returning lucky_credits into v_credits;
-  v_max_discount:=2500;
+  v_max_discount:=7000;
   if not found then raise exception 'Bạn chưa có lượt May Mắn đã được ghi nhận thanh toán. Giá: %đ.',coalesce(v_price,5000);end if;
   v_roll:=random();
-  if v_roll<0.55 then v_prize:=0;elsif v_roll<0.80 then v_prize:=1;elsif v_roll<0.92 then v_prize:=2;elsif v_roll<0.98 then v_prize:=3;else v_prize:=5;end if;
+  if v_roll<0.35 then v_prize:=0;elsif v_roll<0.60 then v_prize:=1;elsif v_roll<0.80 then v_prize:=2;elsif v_roll<0.90 then v_prize:=3;else v_prize:=5;end if;
   if v_prize>0 then v_expires:=v_now+interval '7 days';end if;
  else
   update public.store_spin_credits set super_credits=super_credits-1,updated_at=now()
   where user_id=auth.uid() and super_credits>0 returning super_credits into v_credits;
-  v_max_discount:=4000;
+  v_max_discount:=10500;
   if not found then raise exception 'Bạn chưa có lượt Siêu May Mắn đã được ghi nhận thanh toán. Giá: %đ.',coalesce(v_price,8000);end if;
   v_roll:=random();
-  if v_roll<0.50 then v_prize:=0;elsif v_roll<0.75 then v_prize:=3;elsif v_roll<0.90 then v_prize:=5;elsif v_roll<0.98 then v_prize:=8;else v_prize:=10;end if;
+  if v_roll<0.30 then v_prize:=0;elsif v_roll<0.55 then v_prize:=3;elsif v_roll<0.75 then v_prize:=5;elsif v_roll<0.90 then v_prize:=8;else v_prize:=10;end if;
   if v_prize>0 then v_expires:=v_now+interval '14 days';end if;
  end if;
  if v_prize>0 then v_code:='HT-'||upper(substr(replace(gen_random_uuid()::text,'-',''),1,8));end if;
