@@ -618,24 +618,49 @@ function saveCart(){try{localStorage.setItem(CART_KEY,JSON.stringify(cart))}catc
 function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))}
 const fmt=n=>new Intl.NumberFormat("vi-VN").format(n)+"đ";
 const FRUIT_ART = Object.freeze({
- "buddha":"https://bloxdex.gg/media/e/17907/26e935b852e117fe-128.webp",
- "portal":"https://bloxdex.gg/media/e/17924/7718b2c819a318eb-512.webp",
- "shadow":"https://bloxdex.gg/media/e/17927/3bb1e0f81adda17c-128.webp",
- "blizzard":"https://bloxdex.gg/media/e/17930/48a5c4e4545347c4-128.webp",
- "dough":"https://bloxdex.gg/media/e/17915/f8e5c8172aa27d49-512.webp",
- "gas":"https://bloxdex.gg/media/e/17941/20b26681dda188c5-128.webp",
- "t-rex":"https://bloxdex.gg/media/e/17946/2a0e795cea532430-128.webp",
- "mammoth":"https://bloxdex.gg/media/e/17947/65f78ad6876e60b0-128.webp",
- "lightning":"https://bloxdex.gg/media/e/17909/2d132998c507a0cd-128.webp",
- "venom":"https://bloxdex.gg/media/e/17919/715296ee9302685d-512.webp",
- "yeti":"https://bloxdex.gg/media/e/17943/f194c42a01e10e88-512.webp",
- "kitsune":"https://bloxdex.gg/media/e/17938/be07ec067c6f44dd-512.webp",
- "magnet":"https://bloxdex.gg/media/e/17948/896b3a0f6578535a-512.webp",
- "gravity":"https://wiki-media.bloxodes.com/994732206/fruits/gravity-fdf048d6fc36ff5c.webp",
- "pain":"https://wiki-media.bloxodes.com/994732206/fruits/pain-de81d21cc8060837.webp",
- "spirit":"https://wiki-media.bloxodes.com/994732206/fruits/spirit-ac5edcd55fbe6411.webp",
- "tiger":"https://wiki-media.bloxodes.com/994732206/fruits/tiger-78947303bcd6952d.webp",
- "control":"https://wiki-media.bloxodes.com/994732206/fruits/control-9ff928f751839c63.webp"
+ "buddha":"https://blox-fruits.fandom.com/wiki/Special:FilePath/Buddha_Fruit.png",
+ "portal":"https://blox-fruits.fandom.com/wiki/Special:FilePath/Portal_Fruit.png",
+ "shadow":"https://blox-fruits.fandom.com/wiki/Special:FilePath/Shadow_Fruit.png",
+ "blizzard":"https://blox-fruits.fandom.com/wiki/Special:FilePath/Blizzard_Fruit.png",
+ "dough":"https://blox-fruits.fandom.com/wiki/Special:FilePath/Dough_Fruit.png",
+ "gas":"https://blox-fruits.fandom.com/wiki/Special:FilePath/Gas_Fruit.png",
+ "t-rex":"https://blox-fruits.fandom.com/wiki/Special:FilePath/T-Rex_Fruit.png",
+ "mammoth":"https://blox-fruits.fandom.com/wiki/Special:FilePath/Mammoth_Fruit.png",
+ "lightning":"https://blox-fruits.fandom.com/wiki/Special:FilePath/Lightning_Fruit.png",
+ "venom":"https://blox-fruits.fandom.com/wiki/Special:FilePath/Venom_Fruit.png",
+ "yeti":"https://blox-fruits.fandom.com/wiki/Special:FilePath/Yeti_Fruit.png",
+ "kitsune":"https://blox-fruits.fandom.com/wiki/Special:FilePath/Kitsune_Fruit.png",
+ "magnet":"https://blox-fruits.fandom.com/wiki/Special:FilePath/Magnet_Fruit.png",
+ "gravity":"https://blox-fruits.fandom.com/wiki/Special:FilePath/Gravity_Fruit.png",
+ "pain":"https://blox-fruits.fandom.com/wiki/Special:FilePath/Pain_Fruit.png",
+ "spirit":"https://blox-fruits.fandom.com/wiki/Special:FilePath/Spirit_Fruit.png",
+ "tiger":"https://blox-fruits.fandom.com/wiki/Special:FilePath/Tiger_Fruit.png",
+ "control":"https://blox-fruits.fandom.com/wiki/Special:FilePath/Control_Fruit.png",
+ "dragon-east":"https://blox-fruits.fandom.com/wiki/Special:FilePath/Dragon_(East)_Fruit.png",
+ "dragon-west":"https://blox-fruits.fandom.com/wiki/Special:FilePath/Dragon_(West)_Fruit.png",
+ "phoenix":"https://blox-fruits.fandom.com/wiki/Special:FilePath/Phoenix_Fruit.png",
+ "sound":"https://blox-fruits.fandom.com/wiki/Special:FilePath/Sound_Fruit.png",
+ "creation":"https://blox-fruits.fandom.com/wiki/Special:FilePath/Creation_Fruit.png",
+ "spider":"https://blox-fruits.fandom.com/wiki/Special:FilePath/Spider_Fruit.png",
+ "love":"https://blox-fruits.fandom.com/wiki/Special:FilePath/Love_Fruit.png",
+ "magma":"https://blox-fruits.fandom.com/wiki/Special:FilePath/Magma_Fruit.png",
+ "quake":"https://blox-fruits.fandom.com/wiki/Special:FilePath/Quake_Fruit.png",
+ "diamond":"https://blox-fruits.fandom.com/wiki/Special:FilePath/Diamond_Fruit.png",
+ "light":"https://blox-fruits.fandom.com/wiki/Special:FilePath/Light_Fruit.png",
+ "ghost":"https://blox-fruits.fandom.com/wiki/Special:FilePath/Ghost_Fruit.png",
+ "eagle":"https://blox-fruits.fandom.com/wiki/Special:FilePath/Eagle_Fruit.png",
+ "rubber":"https://blox-fruits.fandom.com/wiki/Special:FilePath/Rubber_Fruit.png",
+ "ice":"https://blox-fruits.fandom.com/wiki/Special:FilePath/Ice_Fruit.png",
+ "sand":"https://blox-fruits.fandom.com/wiki/Special:FilePath/Sand_Fruit.png",
+ "dark":"https://blox-fruits.fandom.com/wiki/Special:FilePath/Dark_Fruit.png",
+ "flame":"https://blox-fruits.fandom.com/wiki/Special:FilePath/Flame_Fruit.png",
+ "spike":"https://blox-fruits.fandom.com/wiki/Special:FilePath/Spike_Fruit.png",
+ "smoke":"https://blox-fruits.fandom.com/wiki/Special:FilePath/Smoke_Fruit.png",
+ "bomb":"https://blox-fruits.fandom.com/wiki/Special:FilePath/Bomb_Fruit.png",
+ "spring":"https://blox-fruits.fandom.com/wiki/Special:FilePath/Spring_Fruit.png",
+ "blade":"https://blox-fruits.fandom.com/wiki/Special:FilePath/Blade_Fruit.png",
+ "spin":"https://blox-fruits.fandom.com/wiki/Special:FilePath/Spin_Fruit.png",
+ "rocket":"https://blox-fruits.fandom.com/wiki/Special:FilePath/Rocket_Fruit.png"
 });
 const ITEM_ART = Object.freeze({
  "cursed-dual-katana":"https://bloxfruitsdatabase.com/item-images/cursed-dual-katana.webp",
@@ -678,6 +703,31 @@ function fruitVisual(p,large=false){
   else if(key.startsWith("spirit"))fruitKey="spirit";
   else if(key.startsWith("tiger"))fruitKey="tiger";
   else if(key.startsWith("control"))fruitKey="control";
+  else if(key.startsWith("dragon (east)")||key.startsWith("dragon east"))fruitKey="dragon-east";
+  else if(key.startsWith("dragon (west)")||key.startsWith("dragon west")||key.startsWith("dragon -"))fruitKey="dragon-west";
+  else if(key.startsWith("phoenix"))fruitKey="phoenix";
+  else if(key.startsWith("sound"))fruitKey="sound";
+  else if(key.startsWith("creation"))fruitKey="creation";
+  else if(key.startsWith("spider"))fruitKey="spider";
+  else if(key.startsWith("love"))fruitKey="love";
+  else if(key.startsWith("magma"))fruitKey="magma";
+  else if(key.startsWith("quake"))fruitKey="quake";
+  else if(key.startsWith("diamond"))fruitKey="diamond";
+  else if(key.startsWith("light"))fruitKey="light";
+  else if(key.startsWith("ghost"))fruitKey="ghost";
+  else if(key.startsWith("eagle"))fruitKey="eagle";
+  else if(key.startsWith("rubber"))fruitKey="rubber";
+  else if(key.startsWith("ice"))fruitKey="ice";
+  else if(key.startsWith("sand"))fruitKey="sand";
+  else if(key.startsWith("dark"))fruitKey="dark";
+  else if(key.startsWith("flame"))fruitKey="flame";
+  else if(key.startsWith("spike"))fruitKey="spike";
+  else if(key.startsWith("smoke"))fruitKey="smoke";
+  else if(key.startsWith("bomb"))fruitKey="bomb";
+  else if(key.startsWith("spring"))fruitKey="spring";
+  else if(key.startsWith("blade"))fruitKey="blade";
+  else if(key.startsWith("spin"))fruitKey="spin";
+  else if(key.startsWith("rocket"))fruitKey="rocket";
  }
  let src=fruitKey?FRUIT_ART[fruitKey]:"";
  if(p.c==="Kiếm"){
