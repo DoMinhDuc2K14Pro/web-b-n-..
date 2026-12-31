@@ -772,7 +772,7 @@ function copySpinCoupon(code){
  const value=String(code||"").toUpperCase();if(!/^HT-[A-F0-9]{8}$/.test(value))return;
  if(navigator.clipboard?.writeText)navigator.clipboard.writeText(value).then(()=>toast("Đã sao chép voucher "+value)).catch(()=>fallback(value));else fallback(value);
 }
-async async function animateLuckyWheel(type,prize,statusId){
+async function animateLuckyWheel(type,prize,statusId){
  const disc=$(type==="lucky"?"wheelLuckyDisc":"wheelSuperDisc");
  const pointer=$(type==="lucky"?"wheelLuckyPointer":"wheelSuperPointer");
  const button=$(type==="lucky"?"spinLuckyBtn":"spinSuperBtn");
