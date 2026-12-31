@@ -470,6 +470,23 @@ body.sale-modal-open{overflow:hidden}
  </div>
 </section>
 
+
+<section id="daily-stars" class="wheel-section">
+ <div class="wrap">
+  <div class="section-head"><div><div class="eyebrow">⭐ TÍCH LŨY ĐIỂM THÀNH VIÊN</div><h2>Nhiệm vụ hằng ngày</h2><p>Hoàn thành nhiệm vụ để nhận tối đa 1.000 sao mỗi ngày. Đủ 100.000 sao đổi voucher giảm 5.000đ.</p></div></div>
+  <div class="wheel-card neon-frame" style="max-width:850px;margin:auto">
+   <div style="display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;align-items:center">
+    <div><div class="wheel-subtitle">SỐ SAO HIỆN CÓ</div><div id="starBalance" style="font-size:clamp(30px,5vw,46px);font-weight:950;color:#ffe66d">— ⭐</div><div id="starProgressText" class="wheel-subtitle">Đăng nhập để xem số sao</div></div>
+    <div style="min-width:180px;flex:1;max-width:330px"><div style="height:12px;background:#0b1328;border:1px solid #40527f;border-radius:99px;overflow:hidden"><div id="starProgress" style="height:100%;width:0;background:linear-gradient(90deg,#ffe66d,#48f1ff);border-radius:99px"></div></div><p class="wheel-subtitle" style="margin:8px 0 0">Mốc đổi: 100.000 sao = voucher 5.000đ</p></div>
+   </div>
+   <div id="starMissionList" style="display:grid;gap:9px;margin-top:20px">
+    <div class="wheel-status">Đang tải nhiệm vụ...</div>
+   </div>
+   <div id="starMissionMessage" class="wheel-status" role="status" aria-live="polite">Đăng nhập để tích lũy sao.</div>
+   <p class="wheel-subtitle">Mỗi nhiệm vụ chỉ nhận thưởng một lần/ngày. Nhiệm vụ xem, tìm kiếm và chia sẻ hiện xác nhận bằng nút nhận sao; vui lòng thực hiện đúng nội dung nhiệm vụ. Nhiệm vụ đơn hàng được kiểm tra tự động từ đơn đã hoàn thành.</p>
+  </div>
+ </div>
+</section>
 <section class="wheel-section" id="vong-quay">
  <div class="wrap">
   <div class="section-head"><div><div class="eyebrow">🎁 QUÀ TẶNG THÀNH VIÊN</div><h2>Vòng quay may mắn</h2><p class="wheel-intro">Mỗi vòng có giá riêng và lượt chỉ dùng cho đúng vòng đó: May Mắn 5.000đ/lượt · Siêu May Mắn 8.000đ/lượt. Shop chưa mở thanh toán online; tài khoản đã được admin ghi nhận tiền nhận thực tế vẫn có thể quay bằng số lượt tương ứng.</p></div></div>
@@ -886,7 +903,47 @@ async function spinWheel(type){
    paintWheelStatus(statusId,"🎉 CHÚC MỪNG! Voucher giảm "+Number(data.prize_pct)+"%, tối đa "+cap+"đ/đơn: "+data.coupon_code+". Hạn dùng: "+wheelDate(data.expires_at)+". Không cộng dồn ưu đãi khác.",true);
    toast("Bạn trúng voucher giảm "+Number(data.prize_pct)+"%!");
   }else paintWheelStatus(statusId,"🍀 Lượt này chưa trúng voucher. Mỗi vòng có lượt riêng; bạn có thể quay khi còn lượt đã thanh toán.");
-  await refreshSpinStatus();
+  
+async function refreshStarMissions(){
+ const list=$("starMissionList"),msg=$("starMissionMessage");
+ if(!window.storeSupabase||!list)return;
+ try{
+  const {data:{session},error:sessionError}=await window.storeSupabase.auth.getSession();
+  if(sessionError)throw sessionError;
+  if(!session){$("starBalance").textContent="— ⭐";$("starProgressText").textContent="Đăng nhập để tích lũy sao";list.innerHTML='<div class="wheel-status">Hãy <a href="./auth.html" style="color:#48f1ff">đăng nhập</a> để tham gia nhiệm vụ hằng ngày.</div>';return}
+  const {data,error}=await window.storeSupabase.rpc("get_my_star_status");if(error)throw error;
+  const balance=Number(data.balance||0),target=100000,percent=Math.min(100,balance/target*100);
+  $("starBalance").textContent=balance.toLocaleString("vi-VN")+" ⭐";
+  $("starProgressText").textContent=balance.toLocaleString("vi-VN")+" / 100.000 sao · Còn "+Math.max(0,target-balance).toLocaleString("vi-VN")+" sao";
+  $("starProgress").style.width=percent+"%";
+  const claimed=new Set((data.claims||[]).map(x=>x.task_key));
+  const tasks=[
+   ["login","Đăng nhập cửa hàng","100 sao","Mỗi ngày đăng nhập một lần.",true],
+   ["browse","Xem 5 sản phẩm","100 sao","Mở xem ít nhất 5 sản phẩm trong bảng giá.",true],
+   ["search","Tìm kiếm 3 sản phẩm","100 sao","Sử dụng tìm kiếm để tìm 3 sản phẩm.",true],
+   ["details","Xem chi tiết 3 sản phẩm","150 sao","Mở trang chi tiết của 3 sản phẩm.",true],
+   ["share","Chia sẻ website","150 sao","Chia sẻ đường dẫn cửa hàng với bạn bè.",true],
+   ["order","Hoàn thành một đơn hàng","400 sao","Chỉ tính khi đơn hàng được shop xác nhận hoàn thành.",true]
+  ];
+  list.innerHTML=tasks.map(t=>'<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px;border:1px solid #344a78;border-radius:12px;background:#0c1425"><div style="min-width:180px;flex:1"><b>'+t[1]+'</b><div class="wheel-subtitle">'+t[3]+'</div></div><b style="color:#ffe66d;white-space:nowrap">'+t[2]+'</b><button type="button" class="btn small" data-star-task="'+t[0]+'" '+(claimed.has(t[0])?'disabled':'')+'>'+(claimed.has(t[0])?'✓ Đã nhận':'Nhận sao')+'</button></div>').join("");
+  list.querySelectorAll("[data-star-task]").forEach(button=>button.addEventListener("click",async()=>{
+   const key=button.dataset.starTask;button.disabled=true;button.textContent="Đang xác nhận...";
+   try{
+    const {data:result,error:claimError}=await window.storeSupabase.rpc("claim_daily_star_mission",{p_task_key:key});
+    if(claimError)throw claimError;
+    msg.textContent=result.already_claimed?"Nhiệm vụ này hôm nay đã được nhận rồi.":"Bạn vừa nhận "+Number(result.stars).toLocaleString("vi-VN")+" sao!";
+    await refreshStarMissions();
+   }catch(err){msg.textContent=err.message||"Chưa nhận được sao. Vui lòng thử lại.";button.disabled=false;button.textContent="Nhận sao"}
+  }));
+  msg.textContent="Mỗi nhiệm vụ chỉ nhận một lần/ngày. Tổng tối đa 1.000 sao/ngày.";
+ }catch(err){msg.textContent=err.message||"Không tải được nhiệm vụ sao."}
+}
+
+await refreshSpinStatus();
+await refreshStarMissions();
+const starSession=await window.storeSupabase?.auth.getSession();
+if(starSession?.data?.session){const {error:loginClaimError}=await window.storeSupabase.rpc('claim_daily_star_mission',{p_task_key:'login'});if(!loginClaimError)await refreshStarMissions();}
+
   if(Number(data.prize_pct)>0)$("spinRewardList")?.scrollIntoView({behavior:"smooth",block:"nearest"});
  }catch(e){paintWheelStatus(statusId,e?.message||"Không quay được lúc này. Hãy thử lại.");await refreshSpinStatus()}
  finally{await refreshSpinStatus()}
