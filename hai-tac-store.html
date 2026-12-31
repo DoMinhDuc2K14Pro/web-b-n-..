@@ -935,6 +935,30 @@ await refreshSpinStatus();
 if(new URLSearchParams(location.search).get("wheel")==="1")setTimeout(()=>$("vong-quay")?.scrollIntoView({behavior:"smooth",block:"start"}),350);
 if(new URLSearchParams(location.search).get("checkout")==="1")setTimeout(openCart,250);
 </script>
+<script id="catalog-rest-fallback">
+(async()=>{
+ const url="https://extryjfdqnvnpyfzjkub.supabase.co";
+ const key="sb_publishable_RotaHfdxrVxc67zDbTsJ5g_J-ERkiae";
+ try{
+  const response=await fetch(url+"/rest/v1/products?select=id,name,category,description,details,price_vnd,unit,emoji,promo_discount_cap,sort_order&active=eq.true&order=sort_order.asc,id.asc",{headers:{apikey:key,Authorization:"Bearer "+key}});
+  if(!response.ok)throw new Error("Supabase HTTP "+response.status+" "+(await response.text()).slice(0,220));
+  const rows=await response.json();
+  if(!Array.isArray(rows)||!rows.length)throw new Error("Cơ sở dữ liệu không trả về sản phẩm.");
+  products=rows.map(p=>({id:Number(p.id),c:p.category,n:p.name,p:Number(p.price_vnd||0),u:p.unit||"",e:p.emoji||"🎮",d:p.description||"",x:p.details||"",promoCap:Number(p.promo_discount_cap||0)}));
+  categories.splice(0,categories.length,"Tất cả",...new Set(products.map(p=>p.c)));
+  active="Tất cả";
+  renderFilters();renderGrid();renderCart();
+  $("productCount").textContent=products.length;
+  window.storeCatalogReady=true;
+  console.info("HaiTacStore catalog loaded:",products.length);
+ }catch(error){
+  console.error("Catalog REST fallback failed:",error);
+  const grid=$("grid");
+  if(grid)grid.innerHTML='<div class="empty">Chưa tải được sản phẩm từ máy chủ. Vui lòng tải lại trang sau ít phút hoặc liên hệ shop.</div>';
+  const count=$("productCount");if(count)count.textContent="!";
+ }
+})();
+</script>
 <script id="load-promo-banner">
 (async()=>{
  const files=[
