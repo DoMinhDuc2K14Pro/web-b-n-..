@@ -904,19 +904,23 @@ async function spinWheel(type){
    toast("Bạn trúng voucher giảm "+Number(data.prize_pct)+"%!");
   }else paintWheelStatus(statusId,"🍀 Lượt này chưa trúng voucher. Mỗi vòng có lượt riêng; bạn có thể quay khi còn lượt đã thanh toán.");
   
-async function refreshStarMissions(){
+async function refreshStarMissions(session){
  const list=$("starMissionList"),msg=$("starMissionMessage");
  if(!window.storeSupabase||!list)return;
  try{
-  const {data:{session},error:sessionError}=await window.storeSupabase.auth.getSession();
-  if(sessionError)throw sessionError;
   if(!session){$("starBalance").textContent="— ⭐";$("starProgressText").textContent="Đăng nhập để tích lũy sao";list.innerHTML='<div class="wheel-status">Hãy <a href="./auth.html" style="color:#48f1ff">đăng nhập</a> để tham gia nhiệm vụ hằng ngày.</div>';return}
   const {data,error}=await window.storeSupabase.rpc("get_my_star_status");if(error)throw error;
-  const balance=Number(data.balance||0),target=100000,percent=Math.min(100,balance/target*100);
+  let balance=Number(data.balance||0),target=100000;
+  const claimed=new Set((data.claims||[]).map(x=>x.task_key));
+  // Nhận thưởng đăng nhập ngay trong cùng lượt tải; không gọi lại getSession hay tải lại toàn bộ trạng thái.
+  if(!claimed.has("login")){
+   const {data:loginReward,error:loginError}=await window.storeSupabase.rpc("claim_daily_star_mission",{p_task_key:"login"});
+   if(!loginError&&!loginReward?.already_claimed){balance+=Number(loginReward?.stars||100);claimed.add("login");}
+  }
+  const percent=Math.min(100,balance/target*100);
   $("starBalance").textContent=balance.toLocaleString("vi-VN")+" ⭐";
   $("starProgressText").textContent=balance.toLocaleString("vi-VN")+" / 100.000 sao · Còn "+Math.max(0,target-balance).toLocaleString("vi-VN")+" sao";
   $("starProgress").style.width=percent+"%";
-  const claimed=new Set((data.claims||[]).map(x=>x.task_key));
   const tasks=[
    ["login","Đăng nhập cửa hàng","100 sao","Mỗi ngày đăng nhập một lần.",true],
    ["browse","Xem 5 sản phẩm","100 sao","Mở xem ít nhất 5 sản phẩm trong bảng giá.",true],
@@ -940,9 +944,9 @@ async function refreshStarMissions(){
 }
 
 await refreshSpinStatus();
-await refreshStarMissions();
-const starSession=await window.storeSupabase?.auth.getSession();
-if(starSession?.data?.session){const {error:loginClaimError}=await window.storeSupabase.rpc('claim_daily_star_mission',{p_task_key:'login'});if(!loginClaimError)await refreshStarMissions();}
+// Lấy phiên đăng nhập một lần; phần nhiệm vụ sao tự xử lý thưởng đăng nhập và chỉ tải trạng thái một lần.
+const starSessionResult=await window.storeSupabase?.auth.getSession();
+refreshStarMissions(starSessionResult?.data?.session||null);
 
   if(Number(data.prize_pct)>0)$("spinRewardList")?.scrollIntoView({behavior:"smooth",block:"nearest"});
  }catch(e){paintWheelStatus(statusId,e?.message||"Không quay được lúc này. Hãy thử lại.");await refreshSpinStatus()}
